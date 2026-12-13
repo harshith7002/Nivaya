@@ -50,10 +50,14 @@ Outcome reports (Phase 1):
 - `POST /api/reports` needs sign-in. It takes venue (or `other` + name), year, outcome, review weeks, total fee in ₹, college (or `other` + name), an optional DOI / IEEE Xplore / arXiv link and an optional comment of up to 300 characters.
   - Each user can report once per venue per year. A repeat returns 409.
   - The link must be a DOI, a DOI link on a known publisher, IEEE Xplore or arXiv. Other sites are rejected.
-  - If the DOI resolves on Crossref (`api.crossref.org/works/{doi}`), the report is **Verified**. Everything else is **Self-reported**. arXiv DOIs are registered with DataCite, not Crossref, so they stay self-reported.
+  - Verification has three levels, stored in `outcome_reports.verification`:
+    - **Verified author**: the DOI resolves on Crossref (`api.crossref.org/works/{doi}`) and the reporter's name is in its author list.
+    - **DOI found**: the DOI exists, but the name doesn't match any author. This counts as not verified.
+    - **Self-reported**: everything else (no link, IEEE Xplore or arXiv link, unknown DOI, Crossref down). arXiv DOIs are registered with DataCite, not Crossref, so they stay self-reported.
+  - Name matching (`backend/names.py`) is fuzzy. It handles initials (`K. Harshith`, `A.K. Sharma`), swapped given/family names, accents and small spelling differences (`Harshit`/`Harshith`). A shared surname alone never matches. The name used is the one stored in `profiles.full_name` at first Google sign-in, not the token's `user_metadata`, because users can edit that from the browser. A user can still rename their Google account before signing up, so "Verified author" is strong evidence, not proof.
   - Comments can't contain links, and a profanity filter (English + Hinglish, `backend/profanity.py`) blocks abusive ones.
   - Rate limits: 5 reports per hour per user and 10 per hour per IP. Failed validation doesn't count.
-- `GET /api/venues/stats?ids=a,b` returns aggregated stats per venue: acceptance rate (accepted ÷ accepted+rejected), median review weeks, median fee, verified count, and "N students from <college> published here" when a college has at least 2 acceptances. Numbers appear only once a venue has 3 visible reports. Stats are cached for 5 minutes, and the cache is cleared when a report is added or hidden. Comments and reporter identity are never included.
+- `GET /api/venues/stats?ids=a,b` returns aggregated stats per venue: acceptance rate (accepted ÷ accepted+rejected), median review weeks, median fee, the number of **Verified author** reports (DOI found doesn't count), and "N students from <college> published here" when a college has at least 2 acceptances. Numbers appear only once a venue has 3 visible reports. Stats are cached for 5 minutes, and the cache is cleared when a report is added or hidden. Comments and reporter identity are never included.
 - `GET /api/admin/reports` and `PATCH /api/admin/reports/<id>` with `{"hidden": true|false}` are admin-only (`profiles.is_admin`). Hidden reports drop out of the stats straight away, and nothing is deleted. The UI for this is at `/admin`.
 
 ## Run locally (Git Bash)
@@ -96,6 +100,7 @@ Without Supabase settings the app runs fine: the "Sign in" button is hidden, and
 
 1. **Create a project** at [supabase.com](https://supabase.com). The Mumbai (`ap-south-1`) region is closest to your users.
 2. **Create the tables.** Open **SQL Editor**, paste all of [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), and click **Run**. It creates `profiles`, `waitlist`, `outcome_reports` and `papers`, all with RLS on.
+   Then run [`0002_report_verification.sql`](supabase/migrations/0002_report_verification.sql) the same way. It adds the `verification` column, and it must run **before** you deploy a backend that writes to that column. Existing reports marked `verified` become `doi_found`, because the old check only confirmed that the DOI exists.
 3. **Copy the keys** from **Project Settings → API Keys**:
    - The Project URL goes in `SUPABASE_URL` (Render) and `VITE_SUPABASE_URL` (Cloudflare).
    - The publishable (or legacy anon) key goes in `VITE_SUPABASE_ANON_KEY` (Cloudflare).

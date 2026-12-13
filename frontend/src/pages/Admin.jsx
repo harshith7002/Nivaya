@@ -21,10 +21,12 @@ function ReportRow({ r, onToggle, busy }) {
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <Badge className={OUTCOME_CLS[r.outcome]}>{r.outcome}</Badge>
-            {r.verified ? (
+            {r.verification === "verified_author" ? (
               <Badge variant="outline" className="text-emerald-700">
-                <BadgeCheck /> DOI verified
+                <BadgeCheck /> Verified author
               </Badge>
+            ) : r.verification === "doi_found" ? (
+              <Badge variant="outline" className="text-amber-700">DOI found</Badge>
             ) : (
               <Badge variant="outline">Self-reported</Badge>
             )}

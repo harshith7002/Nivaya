@@ -28,7 +28,7 @@ export default function VenueStats({ stats }) {
         {stats.verified > 0 && (
           <span className="ml-1 inline-flex items-center gap-0.5 font-normal text-emerald-700">
             <BadgeCheck className="size-3.5" aria-hidden="true" />
-            {stats.verified} DOI-verified
+            {stats.verified} verified author{stats.verified === 1 ? "" : "s"}
           </span>
         )}
       </p>
@@ -47,7 +47,7 @@ export default function VenueStats({ stats }) {
           {stats.top_college.count} students from {stats.top_college.name} published here
         </p>
       )}
-      <p className="mt-1.5 text-[11px] text-slate-500">Self-reported by students unless DOI-verified.</p>
+      <p className="mt-1.5 text-[11px] text-slate-500">Self-reported by students. Verified author means Crossref lists the student on the DOI.</p>
     </div>
   );
 }

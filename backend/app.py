@@ -91,9 +91,12 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             if not ok:
                 return err("You've sent several reports recently. Try again later.", 429, retry_after=retry)
         try:
-            store.ensure_profile(g.user)  # reports reference profiles
+            # Reports reference profiles. Use the profile name (copied from Google at first sign-in,
+            # not client-writable) rather than token user_metadata, which users can edit themselves.
+            profile = store.ensure_profile(g.user)
             row["user_id"] = g.user["sub"]
-            row["verified"] = reports.verify_doi(row.get("doi"))
+            row["verification"] = reports.check_doi(row.get("doi"), profile.get("full_name"))
+            row["verified"] = row["verification"] == reports.VERIFIED_AUTHOR
             saved = store.add_report(row)
         except db.DuplicateError:
             return err(f"You've already reported this venue for {row['year']}. "
@@ -104,7 +107,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
 
         if saved.get("venue_id"):
             stats_cache.pop(saved["venue_id"], None)
-        public = {k: saved.get(k) for k in ("id", "venue_id", "venue_other", "year", "outcome", "verified")}
+        public = {k: saved.get(k) for k in ("id", "venue_id", "venue_other", "year", "outcome", "verified", "verification")}
         return jsonify({"report": public}), 201
 
     @app.get("/api/venues/stats")

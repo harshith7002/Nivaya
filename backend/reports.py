@@ -9,6 +9,7 @@ from urllib.parse import quote, urlparse
 import requests
 
 import config
+from names import is_author
 from profanity import contains_profanity
 
 OUTCOMES = ("accepted", "rejected", "withdrawn")
@@ -68,16 +69,33 @@ def _clean_doi(doi):
     return doi.rstrip(".,;)").lower()
 
 
-def verify_doi(doi, http=requests):
-    """True if Crossref knows this DOI. Network problems count as not verified (self-reported)."""
+SELF_REPORTED = "self_reported"   # no DOI, IEEE/arXiv link, unknown DOI or Crossref unreachable
+DOI_FOUND = "doi_found"           # Crossref knows the DOI, but the user's name isn't among its authors
+VERIFIED_AUTHOR = "verified_author"  # Crossref knows the DOI and lists the user as an author
+VERIFICATIONS = (SELF_REPORTED, DOI_FOUND, VERIFIED_AUTHOR)
+
+
+def crossref_work(doi, http=requests):
+    """The Crossref 'message' for a DOI, or None if unknown or unreachable."""
     if not doi:
-        return False
+        return None
     try:
         resp = http.get(f"https://api.crossref.org/works/{quote(doi, safe='/')}",
                         headers={"User-Agent": CROSSREF_UA}, timeout=8)
-    except requests.RequestException:
-        return False
-    return resp.status_code == 200
+        if resp.status_code != 200:
+            return None
+        msg = resp.json().get("message")
+    except (requests.RequestException, ValueError, AttributeError):
+        return None
+    return msg if isinstance(msg, dict) else None
+
+
+def check_doi(doi, user_name, http=requests):
+    """Verification level for a report: verified_author, doi_found or self_reported."""
+    work = crossref_work(doi, http=http)
+    if work is None:
+        return SELF_REPORTED
+    return VERIFIED_AUTHOR if is_author(user_name, work.get("author")) else DOI_FOUND
 
 
 # ---------------------------------------------------------------- validation
@@ -208,7 +226,7 @@ def venue_stats(rows):
         "acceptance_rate": round(outcomes["accepted"] / decided, 2) if decided else None,
         "median_review_weeks": _median(r.get("review_weeks") for r in rows),
         "median_fee_inr": int(fee) if fee is not None else None,
-        "verified": sum(1 for r in rows if r.get("verified")),
+        "verified": sum(1 for r in rows if r.get("verification") == VERIFIED_AUTHOR),  # author-matched only
         "top_college": top,
     }
 

@@ -28,9 +28,9 @@ PROFILE_FIELDS = [
 
 REPORT_FIELDS = [
     "id", "user_id", "venue_id", "venue_other", "year", "outcome", "review_weeks", "fee_inr", "college",
-    "doi", "link", "verified", "comment", "hidden", "created_at",
+    "doi", "link", "verified", "verification", "comment", "hidden", "created_at",
 ]
-STATS_FIELDS = ["venue_id", "outcome", "review_weeks", "fee_inr", "college", "verified"]
+STATS_FIELDS = ["venue_id", "outcome", "review_weeks", "fee_inr", "college", "verified", "verification"]
 
 
 class StoreError(Exception):
@@ -155,13 +155,19 @@ class SqliteStore:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS outcome_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL,"
             " venue_id TEXT, venue_other TEXT, year INTEGER NOT NULL, outcome TEXT NOT NULL, review_weeks REAL,"
-            " fee_inr INTEGER, college TEXT, doi TEXT, link TEXT, verified INTEGER NOT NULL DEFAULT 0, comment TEXT,"
+            " fee_inr INTEGER, college TEXT, doi TEXT, link TEXT, verified INTEGER NOT NULL DEFAULT 0,"
+            " verification TEXT NOT NULL DEFAULT 'self_reported', comment TEXT,"
             " hidden INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)"
         )
         conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS outcome_reports_one_per_venue_year ON outcome_reports"
             " (user_id, coalesce(venue_id, 'other:' || lower(venue_other)), year)"
         )
+        report_cols = {r[1] for r in conn.execute("PRAGMA table_info(outcome_reports)")}
+        if "verification" not in report_cols:  # pre-0002 local database
+            conn.execute("ALTER TABLE outcome_reports ADD COLUMN verification TEXT NOT NULL DEFAULT 'self_reported'")
+            conn.execute("UPDATE outcome_reports SET verification = 'doi_found', verified = 0 WHERE verified = 1")
+            conn.commit()
         cols = {r[1] for r in conn.execute("PRAGMA table_info(waitlist)")}
         if "source" not in cols:  # file created by the v1 schema
             conn.execute("ALTER TABLE waitlist ADD COLUMN source TEXT NOT NULL DEFAULT 'landing'")

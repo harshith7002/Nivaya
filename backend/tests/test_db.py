@@ -107,3 +107,19 @@ def test_supabase_hide_and_admin_list():
     assert s.set_report_hidden(4, True) is None
     rows = s.admin_list_reports(limit=5)
     assert rows == [{"id": 3, "reporter_email": "a@b.co", "reporter_name": "A"}]
+
+
+def test_sqlite_upgrades_old_reports_table(tmp_path):
+    import sqlite3
+    path = str(tmp_path / "old.db")
+    conn = sqlite3.connect(path)
+    conn.execute("CREATE TABLE outcome_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL,"
+                 " venue_id TEXT, venue_other TEXT, year INTEGER NOT NULL, outcome TEXT NOT NULL, review_weeks REAL,"
+                 " fee_inr INTEGER, college TEXT, doi TEXT, link TEXT, verified INTEGER NOT NULL DEFAULT 0,"
+                 " comment TEXT, hidden INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)")
+    conn.execute("INSERT INTO outcome_reports (user_id, venue_id, year, outcome, verified, created_at)"
+                 " VALUES ('u1', 'v', 2026, 'accepted', 1, 'x'), ('u2', 'v', 2026, 'accepted', 0, 'x')")
+    conn.commit()
+    conn.close()
+    rows = db.SqliteStore(path).reports_for_venues(["v"])
+    assert sorted((r["verification"], r["verified"]) for r in rows) == [("doi_found", False), ("self_reported", False)]

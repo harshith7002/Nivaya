@@ -7,6 +7,7 @@ import pytest
 import app as app_module
 import config
 import db
+import names
 import reports
 from profanity import contains_profanity
 
@@ -20,9 +21,10 @@ COLLEGES = ["IIT Bombay", "NIT Warangal"]
 TODAY = date.today()
 
 
-def token(sub, email=None):
+def token(sub, email=None, name=None):
     claims = {"sub": sub, "aud": "authenticated", "iss": f"{URL}/auth/v1", "role": "authenticated",
-              "email": email or f"{sub}@example.com", "exp": int(time.time()) + 3600, "user_metadata": {}}
+              "email": email or f"{sub}@example.com", "exp": int(time.time()) + 3600,
+              "user_metadata": {"full_name": name} if name else {}}
     return {"Authorization": "Bearer " + jwt.encode(claims, SECRET, algorithm="HS256")}
 
 
@@ -35,7 +37,9 @@ def store(tmp_path):
 def client(monkeypatch, store):
     monkeypatch.setattr(config, "SUPABASE_URL", URL)
     monkeypatch.setattr(config, "SUPABASE_JWT_SECRET", SECRET)
-    monkeypatch.setattr(reports, "verify_doi", lambda doi, http=None: doi == "10.1109/access.2024.1")
+    works = {"10.1109/access.2024.1": {"author": [{"given": "Asha", "family": "Rao"},
+                                                  {"given": "V. K.", "family": "Iyer"}]}}
+    monkeypatch.setattr(reports, "crossref_work", lambda doi, http=None: works.get(doi))
     return app_module.create_app(venues=VENUES, watchlist={}, store=store, colleges=COLLEGES).test_client()
 
 
@@ -85,31 +89,87 @@ def test_parse_link_rejects_other_sites(raw):
         reports.parse_link(raw)
 
 
-def test_verify_doi_uses_crossref_status():
-    class Resp:
-        def __init__(self, code):
-            self.status_code = code
+class FakeResp:
+    def __init__(self, code, body=None):
+        self.status_code, self.body = code, body
 
-    class Http:
-        def __init__(self, code):
-            self.code, self.urls = code, []
+    def json(self):
+        if self.body is None:
+            raise ValueError("no json")
+        return self.body
 
-        def get(self, url, headers, timeout):
-            self.urls.append(url)
-            assert "mailto:" in headers["User-Agent"]
-            return Resp(self.code)
 
-    ok = Http(200)
-    assert reports.verify_doi("10.1109/access.2024.1", http=ok) is True
-    assert ok.urls == ["https://api.crossref.org/works/10.1109/access.2024.1"]
-    assert reports.verify_doi("10.1109/nope", http=Http(404)) is False
-    assert reports.verify_doi(None) is False
+class FakeHttp:
+    def __init__(self, resp):
+        self.resp, self.urls = resp, []
+
+    def get(self, url, headers, timeout):
+        self.urls.append(url)
+        assert "mailto:" in headers["User-Agent"]
+        return self.resp
+
+
+WORK = {"message": {"author": [{"given": "K.", "family": "Harshith"}, {"given": "Priya", "family": "Sharma"},
+                               {"name": "IEEE Robotics Society"}]}}
+
+
+def test_check_doi_three_levels():
+    http = FakeHttp(FakeResp(200, WORK))
+    assert reports.check_doi("10.1109/access.2024.1", "Harshith Kumar", http=http) == reports.VERIFIED_AUTHOR
+    assert http.urls == ["https://api.crossref.org/works/10.1109/access.2024.1"]
+    assert reports.check_doi("10.1109/x", "Rahul Verma", http=FakeHttp(FakeResp(200, WORK))) == reports.DOI_FOUND
+    assert reports.check_doi("10.1109/x", None, http=FakeHttp(FakeResp(200, WORK))) == reports.DOI_FOUND
+    assert reports.check_doi("10.1109/nope", "Harshith Kumar", http=FakeHttp(FakeResp(404))) == reports.SELF_REPORTED
+    assert reports.check_doi("10.1109/x", "Harshith Kumar", http=FakeHttp(FakeResp(200))) == reports.SELF_REPORTED
+    assert reports.check_doi(None, "Harshith Kumar") == reports.SELF_REPORTED
 
     class Down:
         def get(self, *a, **k):
             raise reports.requests.ConnectionError()
 
-    assert reports.verify_doi("10.1/x", http=Down()) is False
+    assert reports.check_doi("10.1/x", "Harshith Kumar", http=Down()) == reports.SELF_REPORTED
+
+
+@pytest.mark.parametrize("user,given,family", [
+    ("Asha Rao", "Asha", "Rao"),                       # exact
+    ("Asha Rao", "A.", "Rao"),                         # initial
+    ("Asha Rao", "Rao", "Asha"),                       # swapped given/family
+    ("Asha Rao", "Asha K.", "Rao"),                    # extra middle initial
+    ("Harshith Kumar", "K.", "Harshith"),              # surname initial first (south Indian style)
+    ("Anil Kumar Sharma", "A.K.", "Sharma"),           # joined initials
+    ("Anil Kumar Sharma", "Anil", "Sharma"),           # middle name dropped
+    ("Harshith Reddy", "Harshit", "Reddy"),            # spelling variant
+    ("José Núñez", "Jose", "Nunez"),                   # accents
+    ("SHRUTI IYER", "shruti", "iyer"),                 # case
+    ("Venkatesh", "", "Venkatesh"),                    # single-name user and author
+    ("Kavya M", "Kavya", "M"),                         # Google name with surname initial
+    ("Kavya M", "Kavya", "Menon"),                     # user initial, author full surname
+    ("G. E. Hinton", "Geoffrey E.", "Hinton"),         # user's name written with initials
+])
+def test_name_matches(user, given, family):
+    assert names.is_author(user, [{"given": given, "family": family}])
+
+
+@pytest.mark.parametrize("user,given,family", [
+    ("Asha Rao", "Rahul", "Rao"),                      # same surname, different person
+    ("Asha Rao", "", "Rao"),                           # lone shared surname
+    ("Asha Rao", "B.", "Rao"),                         # wrong initial
+    ("Asha Rao", "Asha", "Reddy"),                     # same given name only
+    ("Harsha Rao", "Harshith", "Rao"),                 # similar but different given name
+    ("Venkatesh", "Venkatesh", "Prasad"),              # author has a surname the user doesn't
+    ("Kavya M", "Kavya", "Nair"),                      # initial doesn't fit the surname
+    ("G. Hinton", "Geoffrey", "Everest"),              # initials alone can't carry a match
+    ("Kavya M", "Kavya", ""),                          # user gave 2 tokens, author only shares one
+    ("", "Asha", "Rao"),
+    (None, "Asha", "Rao"),
+])
+def test_name_does_not_match(user, given, family):
+    assert not names.is_author(user, [{"given": given, "family": family}])
+
+
+def test_name_match_ignores_organisation_authors_and_bad_data():
+    assert not names.is_author("Asha Rao", [{"name": "Asha Rao Foundation"}, "Asha Rao", None])
+    assert not names.is_author("Asha Rao", None)
 
 
 # ---------------------------------------------------------------- validation
@@ -156,8 +216,9 @@ def test_other_venue_and_college_allowed():
 # ---------------------------------------------------------------- stats
 
 def rows(*specs):
-    return [{"venue_id": "v", "outcome": o, "review_weeks": w, "fee_inr": f, "college": c, "verified": vf}
-            for o, w, f, c, vf in specs]
+    level = {True: reports.VERIFIED_AUTHOR, False: reports.SELF_REPORTED, "doi": reports.DOI_FOUND}
+    return [{"venue_id": "v", "outcome": o, "review_weeks": w, "fee_inr": f, "college": c,
+             "verification": level[vf], "verified": vf is True} for o, w, f, c, vf in specs]
 
 
 def test_stats_hidden_below_threshold():
@@ -169,13 +230,13 @@ def test_stats_aggregates():
     s = reports.venue_stats(rows(
         ("accepted", 4, 8000, "IIT Bombay", True),
         ("accepted", 10, 12000, "iit bombay", False),
-        ("rejected", 6, None, "NIT Warangal", False),
+        ("rejected", 6, None, "NIT Warangal", "doi"),
         ("withdrawn", None, None, None, False),
     ))
     assert s["enough"] and s["n"] == 4
     assert s["acceptance_rate"] == round(2 / 3, 2)  # withdrawn doesn't count
     assert s["median_review_weeks"] == 6 and s["median_fee_inr"] == 10000
-    assert s["verified"] == 1
+    assert s["verified"] == 1  # only "Verified author"; "DOI found" doesn't count
     assert s["top_college"] == {"name": "IIT Bombay", "count": 2}
 
 
@@ -196,11 +257,27 @@ def test_report_options(client):
     assert d["colleges"] == COLLEGES and d["max_year"] == TODAY.year
 
 
-def test_submit_verified_and_self_reported(client):
-    r = client.post("/api/reports", json=report(link="10.1109/access.2024.1"), headers=token("u1"))
-    assert r.status_code == 201 and r.json["report"]["verified"] is True
-    r = client.post("/api/reports", json=report(link="https://arxiv.org/abs/2401.01234"), headers=token("u2"))
-    assert r.status_code == 201 and r.json["report"]["verified"] is False
+def test_submit_verification_levels(client, store):
+    doi = report(link="10.1109/access.2024.1")
+    r = client.post("/api/reports", json=doi, headers=token("u1", name="Asha Rao"))
+    assert r.status_code == 201 and r.json["report"]["verification"] == "verified_author"
+    assert r.json["report"]["verified"] is True
+    r = client.post("/api/reports", json=doi, headers=token("u2", name="Vikram Iyer"))  # V. K. Iyer
+    assert r.json["report"]["verification"] == "verified_author"
+    r = client.post("/api/reports", json=doi, headers=token("u3", name="Rohan Mehta"))
+    assert r.json["report"]["verification"] == "doi_found" and r.json["report"]["verified"] is False
+    r = client.post("/api/reports", json=report(link="https://arxiv.org/abs/2401.01234"), headers=token("u4", name="Asha Rao"))
+    assert r.json["report"]["verification"] == "self_reported"
+
+    s = client.get("/api/venues/stats?ids=ieee-access").json["stats"]["ieee-access"]
+    assert s["n"] == 4 and s["verified"] == 2
+
+
+def test_author_match_uses_stored_profile_name_not_token(client):
+    # First sign-in stores the Google name. A later token with edited user_metadata must not change the match.
+    client.get("/api/me", headers=token("u1", name="Rohan Mehta"))
+    r = client.post("/api/reports", json=report(link="10.1109/access.2024.1"), headers=token("u1", name="Asha Rao"))
+    assert r.json["report"]["verification"] == "doi_found"
 
 
 def test_one_report_per_venue_per_year(client):

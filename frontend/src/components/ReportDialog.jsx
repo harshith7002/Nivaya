@@ -234,7 +234,7 @@ function ReportForm({ initialVenueId, onDone }) {
       <Field
         id="rep-link"
         label="DOI, IEEE Xplore or arXiv link (optional)"
-        hint="A DOI that Crossref recognises marks your report as DOI-verified."
+        hint="If Crossref lists you (your Google name) as an author of this DOI, your report is marked Verified author."
         error={errors.link}
       >
         <Input id="rep-link" placeholder="10.1109/… or https://…" value={form.link} onChange={set("link")} maxLength={500} />
@@ -278,10 +278,12 @@ function Thanks({ report, onClose }) {
       <div>
         <p className="font-medium text-foreground">Thanks, your report is saved.</p>
         <p className="mt-1 text-sm text-muted-foreground">
-          {report.verified ? (
+          {report.verification === "verified_author" ? (
             <span className="inline-flex items-center gap-1 text-emerald-700">
-              <BadgeCheck className="size-4" /> DOI verified with Crossref
+              <BadgeCheck className="size-4" /> Verified author: Crossref lists you on this DOI.
             </span>
+          ) : report.verification === "doi_found" ? (
+            "DOI found on Crossref, but your name isn't in its author list, so it counts as not verified."
           ) : (
             "Marked as self-reported."
           )}{" "}
