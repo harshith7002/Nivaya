@@ -7,7 +7,7 @@ Nivaya ([nivaya.xyz](https://nivaya.xyz)) is a paper-publication copilot for Ind
 - Google Scholar queries for your literature review.
 
 ```
-frontend/   React + Vite + Tailwind  → Cloudflare Pages
+frontend/   React + Vite + Tailwind  → Cloudflare Workers
 backend/    Flask (Python 3.11)       → Render
   data/venues.json     curated venue list (edit by hand)
   data/watchlist.json  predatory publishers/domains/patterns (edit by hand)
@@ -67,24 +67,24 @@ In dev, Vite proxies `/api` to `127.0.0.1:5000`, so you don't need any frontend 
 1. Push this repo to GitHub.
 2. In Render, go to **New → Blueprint**, pick the repo, and it will read `render.yaml`.
 3. Set `GROQ_API_KEYS` in the service's **Environment** tab.
-4. Once your Pages URL is known, set `ALLOWED_ORIGINS` to it, comma-separated with any others.
+4. Once your Workers URL is known, set `ALLOWED_ORIGINS` to it, comma-separated with any others.
 5. Check `https://<service>.onrender.com/api/health`.
 
 Limitations on the free plan:
 - The service sleeps when idle. The first request after a sleep can take about 50 s, and the UI tells users this.
 - The disk is wiped on each redeploy and restart, so **waitlist emails in `/tmp/nivaya.db` are not durable**. Before you rely on the waitlist, either add a Render persistent disk (paid) and set `DB_PATH=/var/data/nivaya.db`, or move it to a hosted database.
 
-### Frontend on Cloudflare Pages
+### Frontend on Cloudflare Workers
 
-1. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+1. In Cloudflare, go to **Workers & Pages → Create → Workers → Connect to Git** (or deploy from `frontend/` with `npx wrangler deploy`) and pick the repo.
 2. Use these build settings:
    - Root directory: `frontend`
    - Build command: `npm run build`
-   - Output directory: `dist`
+   - Deploy command: `npx wrangler deploy`
    - Environment variables: `VITE_API_URL=https://<service>.onrender.com` and `NODE_VERSION=20`
-3. Under **Custom domains**, add `nivaya.xyz` and `www.nivaya.xyz`.
+3. Under **Settings → Domains & Routes**, add `nivaya.xyz` and `www.nivaya.xyz`.
 
-`public/_redirects` sends every path to `index.html` so that `/app` works on refresh.
+`wrangler.jsonc` configures static assets (`./dist`) with `not_found_handling: "single-page-application"` so that `/app` works on refresh.
 
 ## Editing the data
 
