@@ -8,6 +8,7 @@ from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 import auth
+import explore
 import config
 import db
 import llm
@@ -47,6 +48,8 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
     venue_by_id = {v["id"]: v for v in venues}
     stats_cache = {}  # venue_id -> (expires_at, stats)
     profile_limiter = RateLimiter(600)      # per IP; the Cloudflare worker shares a few IPs
+    explore_limiter = RateLimiter(600)
+    feed_cache = {}  # cache key -> (expires_at, payload); cleared whenever papers/profiles change
     og_cache = {}  # username -> (expires_at, png bytes)
     me_write_limiter = RateLimiter(60)      # profile edits per user per hour
     paper_limiter = RateLimiter(20)         # papers added per user per hour
@@ -81,6 +84,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
     def forget_profile(*usernames):
         for u in usernames:
             og_cache.pop(u, None)
+        feed_cache.clear()  # feed, leaderboard and venue pages show profile data
 
     @app.patch("/api/me")
     @auth.require_auth
@@ -227,6 +231,82 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             og_cache[username] = (now + 3600, png)
         return Response(png, mimetype="image/png", headers={"Cache-Control": "public, max-age=3600"})
 
+    # ------------------------------------------------------------ explore (Phase 3)
+    def cached(key, ttl, compute):
+        now = clock()
+        hit = feed_cache.get(key)
+        if hit and hit[0] > now:
+            return hit[1]
+        value = compute()
+        if len(feed_cache) > 500:
+            feed_cache.clear()
+        feed_cache[key] = (now + ttl, value)
+        return value
+
+    def explore_guard():
+        ok, retry = explore_limiter.hit(request.remote_addr or "unknown")
+        return None if ok else err("Too many requests. Try again later.", 429, retry_after=retry)
+
+    @app.get("/api/explore")
+    def explore_feed():
+        if (denied := explore_guard()):
+            return denied
+        try:
+            filters, page = explore.parse_filters(request.args, venue_by_id)
+        except explore.FilterError as exc:
+            return err(str(exc), 400, fields={exc.field: str(exc)})
+        key = ("feed", page, tuple(sorted((k, str(v)) for k, v in filters.items())))
+
+        def compute():
+            rows = store.feed(filters, limit=explore.PAGE_SIZE + 1, offset=(page - 1) * explore.PAGE_SIZE)
+            return {"papers": [explore.feed_item(r, venue_by_id) for r in rows[:explore.PAGE_SIZE]],
+                    "page": page, "page_size": explore.PAGE_SIZE, "has_more": len(rows) > explore.PAGE_SIZE}
+        try:
+            return jsonify(cached(key, 60, compute))
+        except db.StoreError as exc:
+            log.error("feed failed: %s", exc)
+            return err("Couldn't load papers right now.", 503)
+
+    @app.get("/api/leaderboard")
+    def college_leaderboard():
+        if (denied := explore_guard()):
+            return denied
+        this_year = date.today().year
+        try:
+            year = int(request.args.get("year") or this_year)
+            if not 2000 <= year <= this_year:
+                raise ValueError
+        except ValueError:
+            return err(f"Year must be between 2000 and {this_year}.", 400)
+
+        def compute():
+            rows = store.feed({"year": year, "verified_only": True}, limit=explore.LEADERBOARD_SCAN)
+            return {"year": year, "colleges": explore.leaderboard(rows)}
+        try:
+            return jsonify(cached(("leaderboard", year), 600, compute))
+        except db.StoreError as exc:
+            log.error("leaderboard failed: %s", exc)
+            return err("Couldn't load the leaderboard right now.", 503)
+
+    @app.get("/api/venues/<venue_id>")
+    def venue_page(venue_id):
+        if (denied := explore_guard()):
+            return denied
+        v = venue_by_id.get(venue_id)
+        if not v:
+            return err("Venue not found.", 404)
+
+        def compute():
+            papers = store.feed({"venue_id": venue_id}, limit=6)
+            stats = reports.stats_by_venue(store.reports_for_venues([venue_id]), [venue_id])[venue_id]
+            return {"venue": venue_card(v, watchlist), "stats": stats,
+                    "papers": [explore.feed_item(r, venue_by_id) for r in papers]}
+        try:
+            return jsonify(cached(("venue", venue_id), 120, compute))
+        except db.StoreError as exc:
+            log.error("venue page failed: %s", exc)
+            return err("Couldn't load this venue right now.", 503)
+
     # ------------------------------------------------------------ outcome reports
     @app.get("/api/report-options")
     def report_options():
@@ -264,6 +344,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
 
         if saved.get("venue_id"):
             stats_cache.pop(saved["venue_id"], None)
+            feed_cache.pop(("venue", saved["venue_id"]), None)
         public = {k: saved.get(k) for k in ("id", "venue_id", "venue_other", "year", "outcome", "verified", "verification")}
         return jsonify({"report": public}), 201
 
@@ -334,6 +415,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             return err("Report not found.", 404)
         if row.get("venue_id"):
             stats_cache.pop(row["venue_id"], None)
+            feed_cache.pop(("venue", row["venue_id"]), None)
         log.info("admin %s set report %s hidden=%s", g.user["sub"], report_id, body["hidden"])
         return jsonify({"report": {"id": row["id"], "hidden": row["hidden"]}})
 
@@ -373,26 +455,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             return err("Our AI service is busy. Please try again in a minute.", 503)
 
         matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues)
-        venue_out = []
-        for m in matches:
-            v = m["venue"]
-            venue_out.append({
-                "id": v["id"],
-                "name": v["name"],
-                "type": v["type"],
-                "publisher": v["publisher"],
-                "indexing": v.get("indexing", []),
-                "deadline": matcher.deadline_label(v),
-                "fees": _fee_label(v),
-                "url": v.get("url"),
-                "url_kind": v.get("url_kind", "official"),
-                "notes": v.get("notes", ""),
-                "selectivity": v.get("selectivity", "realistic"),
-                "match_score": m["match_score"],
-                "matched_keywords": m["matched_keywords"],
-                "fit_notes": m["fit_notes"],
-                "risk": risk.assess(v, watchlist),
-            })
+        venue_out = [venue_card(m["venue"], watchlist, m) for m in matches]
 
         try:
             outline = llm.generate_outline(idea, field, extraction)
@@ -436,6 +499,27 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         return err("Not found.", 404)
 
     return app
+
+
+def venue_card(v, watchlist, match=None):
+    """The venue JSON the VenueCard component renders. Without a match (venue page) there's no score."""
+    return {
+        "id": v["id"],
+        "name": v["name"],
+        "type": v["type"],
+        "publisher": v["publisher"],
+        "indexing": v.get("indexing", []),
+        "deadline": matcher.deadline_label(v),
+        "fees": _fee_label(v),
+        "url": v.get("url"),
+        "url_kind": v.get("url_kind", "official"),
+        "notes": v.get("notes", ""),
+        "selectivity": v.get("selectivity", "realistic"),
+        "match_score": match["match_score"] if match else None,
+        "matched_keywords": match["matched_keywords"] if match else [],
+        "fit_notes": match["fit_notes"] if match else [],
+        "risk": risk.assess(v, watchlist),
+    }
 
 
 def _fee_label(v):

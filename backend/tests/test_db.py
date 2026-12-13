@@ -143,3 +143,23 @@ def test_supabase_profile_and_paper_methods():
     assert s.delete_paper("u1", 5) is True
     assert s.http.calls[6][2]["params"] == {"id": "eq.5", "user_id": "eq.u1", "select": "id"}
     assert s.delete_paper("u2", 5) is False  # someone else's paper: nothing deleted
+
+
+def test_supabase_feed_query():
+    row = {"id": 1, "title": "T", "profiles": {"username": "a", "college": "X", "hide_college": False}}
+    s = store([FakeResp(200, [row]), FakeResp(500, {})])
+    rows = s.feed({"college": "NIT Warangal", "branch": "CSE", "venue_id": "ieee-access", "year": 2026,
+                   "terms": ["deep", "cnn"], "verified_only": True}, limit=21, offset=20)
+    assert rows[0]["student"]["username"] == "a" and "profiles" not in rows[0]
+    p = s.http.calls[0][2]["params"]
+    assert "profiles!inner(" in p["select"] and "email" not in p["select"]
+    assert p["outcome"] == "eq.accepted" and p["profiles.is_private"] == "is.false"
+    assert p["profiles.username"] == "not.is.null"
+    assert p["profiles.college"] == "eq.NIT Warangal" and p["profiles.hide_college"] == "is.false"
+    assert p["profiles.branch"] == "eq.CSE" and p["venue_id"] == "eq.ieee-access" and p["year"] == "eq.2026"
+    assert p["verification"] == "eq.verified_author"
+    assert p["and"] == "(title.ilike.*deep*,title.ilike.*cnn*)"
+    assert (p["limit"], p["offset"]) == ("21", "20")
+    assert p["order"] == "year.desc,created_at.desc,id.desc"
+    with pytest.raises(db.StoreError):
+        s.feed({}, limit=5)

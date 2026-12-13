@@ -109,3 +109,11 @@ export const addPaper = (token, body) => request("POST", "/api/me/papers", { tok
 export const deletePaper = (token, id) => request("DELETE", `/api/me/papers/${id}`, { token });
 export const analyze = (payload) => post("/api/analyze", payload);
 export const joinWaitlist = (email) => post("/api/waitlist", { email });
+
+// ---------------------------------------------------------------- explore (Phase 3)
+export const getExplore = (params) => {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null)).toString();
+  return request("GET", `/api/explore${qs ? `?${qs}` : ""}`);
+};
+export const getLeaderboard = (year) => request("GET", `/api/leaderboard${year ? `?year=${year}` : ""}`);
+export const getVenue = (id) => request("GET", `/api/venues/${encodeURIComponent(id)}`);

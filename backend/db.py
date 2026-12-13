@@ -13,7 +13,13 @@ Both stores expose the same methods:
   list_papers(user_id) -> [dict]        newest year first
   add_paper(row) -> dict                raises DuplicateError for the same DOI twice
   delete_paper(user_id, id) -> bool     only the owner's paper
+  feed(filters, limit, offset) -> [dict]  accepted papers from public profiles, by year then newest added, each with
+                                          a "student" dict (username, full_name, avatar_url, college,
+                                          branch, hide_college). Filters: college, branch, venue_id,
+                                          year, terms (title words), verified_only.
 """
+FEED_PAPER_FIELDS = ["id", "title", "venue_id", "venue_other", "year", "doi", "link", "verification", "created_at"]
+FEED_STUDENT_FIELDS = ["username", "full_name", "avatar_url", "college", "branch", "hide_college", "is_private"]
 import logging
 import os
 import sqlite3
@@ -144,6 +150,38 @@ class SupabaseStore:
         if resp.status_code != 200:
             raise StoreError(f"paper delete failed: HTTP {resp.status_code}")
         return bool(resp.json())
+
+    def feed(self, filters, limit, offset=0):
+        params = {
+            "select": ",".join(FEED_PAPER_FIELDS) + f",profiles!inner({','.join(FEED_STUDENT_FIELDS)})",
+            "outcome": "eq.accepted",
+            "profiles.is_private": "is.false",
+            "profiles.username": "not.is.null",
+            "order": "year.desc,created_at.desc,id.desc",
+            "limit": str(int(limit)),
+            "offset": str(int(offset)),
+        }
+        if filters.get("college"):
+            params["profiles.college"] = f"eq.{filters['college']}"
+            params["profiles.hide_college"] = "is.false"
+        if filters.get("branch"):
+            params["profiles.branch"] = f"eq.{filters['branch']}"
+        if filters.get("venue_id"):
+            params["venue_id"] = f"eq.{filters['venue_id']}"
+        if filters.get("year"):
+            params["year"] = f"eq.{int(filters['year'])}"
+        if filters.get("verified_only"):
+            params["verification"] = "eq.verified_author"
+        if filters.get("terms"):
+            # terms are [a-z0-9]+ only (explore.keyword_terms), so they are safe inside and=(...)
+            params["and"] = "(" + ",".join(f"title.ilike.*{t}*" for t in filters["terms"]) + ")"
+        resp = self._call("GET", "papers", params=params, headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"feed read failed: HTTP {resp.status_code}")
+        rows = resp.json()
+        for r in rows:
+            r["student"] = r.pop("profiles")
+        return rows
 
     # ------------------------------------------------------------ reports
     def add_report(self, row):
@@ -334,6 +372,42 @@ class SqliteStore:
             with conn:
                 cur = conn.execute("DELETE FROM papers WHERE id = ? AND user_id = ?", (paper_id, user_id))
             return cur.rowcount > 0
+        finally:
+            conn.close()
+
+    def feed(self, filters, limit, offset=0):
+        where = ["p.outcome = 'accepted'", "pr.is_private = 0", "pr.username IS NOT NULL"]
+        args = []
+        if filters.get("college"):
+            where += ["pr.college = ?", "pr.hide_college = 0"]
+            args.append(filters["college"])
+        if filters.get("branch"):
+            where.append("pr.branch = ?")
+            args.append(filters["branch"])
+        if filters.get("venue_id"):
+            where.append("p.venue_id = ?")
+            args.append(filters["venue_id"])
+        if filters.get("year"):
+            where.append("p.year = ?")
+            args.append(int(filters["year"]))
+        if filters.get("verified_only"):
+            where.append("p.verification = 'verified_author'")
+        for t in filters.get("terms") or []:
+            where.append("lower(p.title) LIKE ?")
+            args.append(f"%{t}%")
+        q = (f"SELECT {', '.join('p.' + c for c in FEED_PAPER_FIELDS)}, "
+             f"{', '.join('pr.' + c + ' AS s_' + c for c in FEED_STUDENT_FIELDS)} "
+             f"FROM papers p JOIN profiles pr ON pr.id = p.user_id WHERE {' AND '.join(where)} "
+             f"ORDER BY p.year DESC, p.created_at DESC, p.id DESC LIMIT ? OFFSET ?")
+        conn = self._connect()
+        try:
+            out = []
+            for r in conn.execute(q, [*args, int(limit), int(offset)]):
+                r = dict(r)
+                student = {c: r.pop("s_" + c) for c in FEED_STUDENT_FIELDS}
+                student["hide_college"] = bool(student["hide_college"])
+                out.append({**r, "student": student})
+            return out
         finally:
             conn.close()
 

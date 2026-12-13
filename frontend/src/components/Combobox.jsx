@@ -13,7 +13,17 @@ import {
 } from "@/components/ui/command.jsx";
 
 /** Searchable single-select. options: [{ value, label }] */
-export default function Combobox({ id, options, value, onChange, placeholder, searchPlaceholder, invalid }) {
+export default function Combobox({
+  id,
+  options,
+  value,
+  onChange,
+  placeholder,
+  searchPlaceholder,
+  invalid,
+  emptyText = 'No match. Choose "Other" instead.',
+  className,
+}) {
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => o.value === value);
   return (
@@ -26,7 +36,7 @@ export default function Combobox({ id, options, value, onChange, placeholder, se
           role="combobox"
           aria-expanded={open}
           aria-invalid={invalid || undefined}
-          className="h-8 w-full min-w-0 justify-between font-normal"
+          className={cn("h-8 w-full min-w-0 justify-between font-normal", className)}
         >
           <span className={cn("truncate", !selected && "text-muted-foreground")}>
             {selected ? selected.label : placeholder}
@@ -38,7 +48,7 @@ export default function Combobox({ id, options, value, onChange, placeholder, se
         <Command>
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
-            <CommandEmpty>No match. Choose "Other" instead.</CommandEmpty>
+            <CommandEmpty>{emptyText}</CommandEmpty>
             <CommandGroup>
               {options.map((o) => (
                 <CommandItem

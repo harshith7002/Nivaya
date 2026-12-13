@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, NavLink, Route, Routes } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
 import Privacy from "./pages/Privacy.jsx";
@@ -6,18 +6,30 @@ import Terms from "./pages/Terms.jsx";
 import Admin from "./pages/Admin.jsx";
 import Profile from "./pages/Profile.jsx";
 import Settings from "./pages/Settings.jsx";
+import Explore from "./pages/Explore.jsx";
+import Venue from "./pages/Venue.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 
 function Header() {
   return (
     <header className="border-b border-slate-100">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="flex items-center gap-2 font-semibold text-slate-900">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
-          Nivaya
+          <span className="max-[400px]:sr-only">Nivaya</span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <NavLink
+            to="/explore"
+            className={({ isActive }) =>
+              `rounded-md px-2 py-1.5 text-sm font-medium hover:bg-slate-50 hover:text-slate-900 ${
+                isActive ? "text-slate-900" : "text-slate-600"
+              }`
+            }
+          >
+            Explore
+          </NavLink>
           <Button asChild size="lg">
             <Link to="/app">Find venues</Link>
           </Button>
@@ -66,6 +78,8 @@ export default function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/u/:username" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
+          <Route path="/explore" element={<Explore />} />
+          <Route path="/venues/:id" element={<Venue />} />
           <Route
             path="*"
             element={

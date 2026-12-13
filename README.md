@@ -83,6 +83,22 @@ Profiles (Phase 2):
 
 The frontend has `/u/<username>` (the public page, with Share on LinkedIn / copy link) and `/settings` (profile form, privacy switches, add and remove papers). The account menu links to both.
 
+Explore (Phase 3), public and with no sign-in needed:
+- `GET /api/explore` is the feed.
+  - It lists accepted papers from public profiles that have a username: latest publication year first, then most recently added.
+  - Filters: `college`, `branch`, `venue` (a venue id), `year` and `q` (title keywords), plus `page`. A page has 20 papers, and the response has `has_more`.
+  - Keywords are cut down to letters and digits before they reach the database.
+  - A student who hides their college is shown without it and never matches a college filter.
+- `GET /api/leaderboard?year=` ranks the top 20 colleges for the year (default: this year).
+  - Only **Verified author** papers count, and colleges are ranked by paper count.
+  - A paper several students from the same college list (same DOI) counts once.
+  - Ties share a rank, with students as the tie-breaker. Hidden colleges never count.
+- `GET /api/venues/<id>` returns the venue page: the venue card, outcome stats and the latest student papers there.
+
+These responses are cached in memory for 1-10 minutes. The cache is cleared whenever a profile, paper or report changes.
+
+The frontend has `/explore` (search, filters kept in the URL so a filtered view can be shared, and the leaderboard; tapping a college filters the feed) and `/venues/<id>`. Venue names in the finder results and the feed link to the venue page. No new tables, env vars or migrations: the leaderboard uses the `papers_verified_accepted` index from `0003_profiles.sql`.
+
 ## Run locally (Git Bash)
 
 You need Python 3.11+ and Node 20+. Use two terminals.

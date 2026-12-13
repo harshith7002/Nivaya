@@ -1,0 +1,214 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { getExplore, getReportOptions } from "@/api.js";
+import { Button } from "@/components/ui/button.jsx";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group.jsx";
+import { Card, CardContent } from "@/components/ui/card.jsx";
+import { Skeleton } from "@/components/ui/skeleton.jsx";
+import Combobox from "@/components/Combobox.jsx";
+import FeedItem from "@/components/explore/FeedItem.jsx";
+import Leaderboard from "@/components/explore/Leaderboard.jsx";
+
+const FILTERS = ["q", "college", "branch", "venue", "year"];
+
+function FeedSkeleton() {
+  return (
+    <div className="grid gap-5" aria-busy="true" aria-label="Loading papers">
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="grid gap-2">
+          <Skeleton className="h-5 w-4/5" />
+          <Skeleton className="h-4 w-1/3" />
+          <Skeleton className="h-5 w-1/2" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Explore() {
+  const [params, setParams] = useSearchParams();
+  const filters = Object.fromEntries(FILTERS.map((k) => [k, params.get(k) || ""]));
+  const page = Math.max(1, Number(params.get("page")) || 1);
+  const [opts, setOpts] = useState(null);
+  const [q, setQ] = useState(filters.q);
+  const [state, setState] = useState({ status: "loading", data: null, error: "" });
+
+  useEffect(() => {
+    document.title = "Explore student publications · Nivaya";
+    getReportOptions().then(setOpts, () => setOpts({ venues: [], colleges: [], branches: [] }));
+  }, []);
+
+  // Push filter changes into the URL (shareable), always back to page 1.
+  function setFilter(key, value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    next.delete("page");
+    setParams(next);
+  }
+
+  // Debounced keyword search.
+  useEffect(() => {
+    if (q === filters.q) return undefined;
+    const t = setTimeout(() => setFilter("q", q.trim()), 400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q]);
+
+  const key = params.toString();
+  useEffect(() => {
+    let cancelled = false;
+    setState((s) => ({ ...s, status: "loading" }));
+    getExplore({ ...filters, page }).then(
+      (d) => !cancelled && setState({ status: "ok", data: d, error: "" }),
+      (e) => !cancelled && setState({ status: "error", data: null, error: e.message })
+    );
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+
+  const thisYear = new Date().getFullYear();
+  const options = useMemo(() => {
+    if (!opts) return null;
+    const any = (label) => ({ value: "", label });
+    return {
+      college: [any("Any college"), ...opts.colleges.map((c) => ({ value: c, label: c }))],
+      branch: [any("Any branch"), ...opts.branches.map((b) => ({ value: b, label: b }))],
+      venue: [any("Any venue"), ...opts.venues.map((v) => ({ value: v.id, label: v.name }))],
+      year: [any("Any year"), ...Array.from({ length: 11 }, (_, i) => String(thisYear + 1 - i)).map((y) => ({ value: y, label: y }))],
+    };
+  }, [opts, thisYear]);
+
+  const active = FILTERS.some((k) => filters[k]);
+  const goPage = (n) => {
+    const next = new URLSearchParams(params);
+    if (n > 1) next.set("page", String(n));
+    else next.delete("page");
+    setParams(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const papers = state.data?.papers || [];
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Explore student publications</h1>
+          <p className="mt-1 text-slate-600">Accepted papers from students on Nivaya, latest year first.</p>
+        </div>
+        <a href="#leaderboard" className="text-sm font-medium text-accent-600 hover:underline lg:hidden">
+          College leaderboard ↓
+        </a>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div id="feed" className="grid min-w-0 scroll-mt-4 gap-4">
+          <div className="grid gap-2">
+            <InputGroup>
+              <InputGroupAddon>
+                <Search aria-hidden="true" />
+              </InputGroupAddon>
+              <InputGroupInput
+                aria-label="Search paper titles"
+                placeholder="Topic keyword, e.g. federated learning"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                maxLength={80}
+              />
+            </InputGroup>
+            {options && (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  ["college", "Search colleges…"],
+                  ["branch", "Search branches…"],
+                  ["venue", "Search venues…"],
+                  ["year", "Year…"],
+                ].map(([k, search]) => (
+                  <Combobox
+                    key={k}
+                    id={`filter-${k}`}
+                    options={options[k]}
+                    value={filters[k]}
+                    onChange={(v) => setFilter(k, v)}
+                    placeholder={options[k][0].label}
+                    searchPlaceholder={search}
+                    emptyText="No match."
+                    className={filters[k] ? "border-accent-300 bg-accent-50/50" : ""}
+                  />
+                ))}
+              </div>
+            )}
+            {active && (
+              <div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="-ml-2 text-slate-600"
+                  onClick={() => {
+                    setQ("");
+                    setParams(new URLSearchParams());
+                  }}
+                >
+                  <X /> Clear filters
+                </Button>
+              </div>
+            )}
+          </div>
+
+          <Card>
+            <CardContent>
+              {state.status === "loading" && !state.data ? (
+                <FeedSkeleton />
+              ) : state.status === "error" ? (
+                <p className="text-sm text-destructive">{state.error}</p>
+              ) : papers.length === 0 ? (
+                <div className="py-6 text-center">
+                  <p className="font-medium text-slate-900">{active ? "No papers match these filters." : "No papers yet."}</p>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Published something?{" "}
+                    <Link to="/settings#papers" className="font-medium text-accent-600 underline">
+                      Add it to your profile
+                    </Link>
+                    .
+                  </p>
+                </div>
+              ) : (
+                <ul className={`divide-y divide-slate-100 ${state.status === "loading" ? "opacity-60" : ""}`}>
+                  {papers.map((p) => (
+                    <FeedItem key={p.id} paper={p} />
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+
+          {(page > 1 || state.data?.has_more) && (
+            <nav className="flex items-center justify-between" aria-label="Pagination">
+              <Button variant="outline" disabled={page <= 1} onClick={() => goPage(page - 1)}>
+                <ChevronLeft /> Previous
+              </Button>
+              <span className="text-sm text-slate-600">Page {page}</span>
+              <Button variant="outline" disabled={!state.data?.has_more} onClick={() => goPage(page + 1)}>
+                Next <ChevronRight />
+              </Button>
+            </nav>
+          )}
+        </div>
+
+        <aside className="lg:sticky lg:top-4">
+          <Leaderboard
+            activeCollege={filters.college}
+            onPickCollege={(c) => {
+              setFilter("college", filters.college === c ? "" : c);
+              // On phones the board sits under the feed: bring the filtered list into view.
+              document.getElementById("feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
+        </aside>
+      </div>
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Megaphone } from "lucide-react";
 import RiskBadge from "./RiskBadge.jsx";
 import VenueStats from "./VenueStats.jsx";
@@ -21,19 +22,31 @@ function fitLabel(rank, score) {
   return { label: "Possible fit", cls: "text-slate-600" };
 }
 
-export default function VenueCard({ v, rank, stats, onReport }) {
-  const fit = fitLabel(rank, v.match_score);
+// rank/match_score are absent on the venue page (no idea to match against): no fit label there.
+export default function VenueCard({ v, rank, stats, onReport, isPage = false }) {
+  const fit = rank != null && v.match_score != null ? fitLabel(rank, v.match_score) : null;
+  const Heading = isPage ? "h1" : "h3";
   const sel = SELECTIVITY_META[v.selectivity] || SELECTIVITY_META.realistic;
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <RiskBadge level={v.risk.level} />
-        <span className={`text-xs font-medium ${fit.cls}`}>
-          #{rank} · {fit.label}
-        </span>
+        {fit && (
+          <span className={`text-xs font-medium ${fit.cls}`}>
+            #{rank} · {fit.label}
+          </span>
+        )}
       </div>
 
-      <h3 className="mt-3 font-semibold leading-snug text-slate-900">{v.name}</h3>
+      <Heading className={`mt-3 font-semibold leading-snug text-slate-900 ${isPage ? "text-xl sm:text-2xl" : ""}`}>
+        {isPage ? (
+          v.name
+        ) : (
+          <Link to={`/venues/${v.id}`} className="hover:text-accent-700 hover:underline">
+            {v.name}
+          </Link>
+        )}
+      </Heading>
       <p className="mt-0.5 text-sm text-slate-500">
         {TYPE_LABEL[v.type] || v.type} · {v.publisher}
       </p>
@@ -71,7 +84,7 @@ export default function VenueCard({ v, rank, stats, onReport }) {
       <details className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-sm" open={v.risk.level === "red"}>
         <summary className="cursor-pointer font-medium text-slate-700">Why this badge?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600">
-          <li key="score">Match score: {v.match_score}%</li>
+          {v.match_score != null && <li key="score">Match score: {v.match_score}%</li>}
           {v.risk.reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
