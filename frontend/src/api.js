@@ -1,15 +1,23 @@
 const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
-async function post(path, body) {
+async function post(path, body, timeoutMs = 90000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res;
   try {
     res = await fetch(`${BASE}${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal: controller.signal,
     });
-  } catch {
+  } catch (err) {
+    if (err?.name === "AbortError") {
+      throw new Error("The server took too long to respond. Please try again.");
+    }
     throw new Error("Couldn't reach the server. Check your connection and try again.");
+  } finally {
+    clearTimeout(timer);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

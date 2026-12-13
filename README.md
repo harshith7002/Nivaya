@@ -18,7 +18,7 @@ render.yaml
 ## How it works
 
 1. `POST /api/analyze` validates the input. The idea must be 50–1500 characters, and field, budget and timeline must each be one of the allowed values.
-2. **The LLM is only used to extract keywords.** Groq (`openai/gpt-oss-120b` by default) returns strict JSON with `domain`, `subdomains` and `keywords`. That output is checked against a schema and retried once if it doesn't match.
+2. **The LLM is only used to extract keywords.** Groq (`openai/gpt-oss-20b` by default) returns strict JSON with `domain`, `subdomains` and `keywords`. That output is checked against a schema and retried once if it doesn't match.
 3. **Matching uses only local data** (`matcher.py`):
    - Keywords are matched against each venue's `topics` as phrases and as tokens.
    - Venues are filtered by field and by budget.
@@ -28,7 +28,7 @@ render.yaml
    - **Red**: watchlist publisher or domain, guaranteed or fast-acceptance claims, fake-metric providers, or a high fee with no indexing.
    - **Yellow**: unverified details, missing indexing, unknown publisher, or a link that only shows past editions.
    - **Green**: verified, indexed and from a known publisher.
-5. A second LLM call writes the outline and the 5 Scholar queries.
+5. A second LLM call (`openai/gpt-oss-120b` by default) writes the outline and the 5 Scholar queries.
 
 Other endpoints: `GET /api/health` and `POST /api/waitlist` (stores emails in SQLite). `/api/analyze` is rate-limited to 10 requests per hour per IP. CORS allows only `nivaya.xyz`, `www.nivaya.xyz`, `localhost:5173` and anything in `ALLOWED_ORIGINS`.
 

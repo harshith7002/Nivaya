@@ -77,10 +77,10 @@ function Loading() {
   return (
     <div className="mt-10 flex flex-col items-center gap-3 text-center" role="status">
       <span className="h-8 w-8 animate-spin rounded-full border-2 border-accent-100 border-t-accent-600" />
-      <p className="text-sm text-slate-600">Reading your idea and matching venues…</p>
+      <p className="text-sm text-slate-600">Waking up the server / analyzing… (can take up to a minute)</p>
       {slow && (
         <p className="max-w-sm text-xs text-slate-500">
-          Taking a while? Our free server sleeps when idle and can take up to a minute to wake up.
+          Still working — our free server wakes from sleep on the first request.
         </p>
       )}
     </div>

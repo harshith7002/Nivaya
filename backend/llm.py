@@ -8,6 +8,7 @@ import itertools
 import json
 import logging
 import threading
+import time
 
 import requests
 
@@ -50,23 +51,33 @@ def _get_rotator():
     return _rotator
 
 
-def chat_json(system, user, temperature=0.2, max_tokens=1500, rotator=None, post=requests.post):
+def chat_json(
+    system,
+    user,
+    temperature=0.2,
+    max_completion_tokens=1500,
+    model=None,
+    rotator=None,
+    post=requests.post,
+):
     """Call Groq in JSON mode, trying each key until one succeeds."""
     rotator = rotator or _get_rotator()
     keys = rotator.order()
     if not keys:
         raise LLMError("No GROQ_API_KEYS configured")
 
+    model = model or config.GROQ_OUTLINE_MODEL
     payload = {
-        "model": config.GROQ_MODEL,
+        "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         "temperature": temperature,
-        "max_tokens": max_tokens,
+        "max_completion_tokens": max_completion_tokens,
         "response_format": {"type": "json_object"},
         "reasoning_effort": "low",
     }
     last_error = None
     for key in keys:
+        t0 = time.monotonic()
         try:
             resp = post(
                 GROQ_URL,
@@ -76,15 +87,20 @@ def chat_json(system, user, temperature=0.2, max_tokens=1500, rotator=None, post
             )
         except requests.RequestException as exc:
             last_error = f"network error: {exc.__class__.__name__}"
+            log.warning("Groq %s network error after %.2fs: %s", model, time.monotonic() - t0, exc.__class__.__name__)
             continue
+        elapsed = time.monotonic() - t0
         if resp.status_code in RETRYABLE or resp.status_code == 401:
             last_error = f"HTTP {resp.status_code}"
+            log.warning("Groq %s returned HTTP %s in %.2fs", model, resp.status_code, elapsed)
             continue
         if resp.status_code == 404:
-            log.error("Groq model not found (HTTP 404): %s", config.GROQ_MODEL)
-            raise LLMError(f"Groq model not found (HTTP 404): {config.GROQ_MODEL}")
+            log.error("Groq model not found (HTTP 404) in %.2fs: %s", elapsed, model)
+            raise LLMError(f"Groq model not found (HTTP 404): {model}")
         if resp.status_code != 200:
+            log.warning("Groq %s returned HTTP %s in %.2fs", model, resp.status_code, elapsed)
             raise LLMError(f"Groq returned HTTP {resp.status_code}")
+        log.info("Groq %s succeeded in %.2fs", model, elapsed)
         try:
             # Reasoning models may include a `reasoning` field on message; only parse `content`.
             content = resp.json()["choices"][0]["message"]["content"]
@@ -194,10 +210,21 @@ def extract_keywords(idea, field):
     if config.FAKE_LLM:
         return _fake_extraction(idea)
     user = f"Engineering branch: {field}\nProject idea:\n\"\"\"{idea}\"\"\""
+    t0 = time.monotonic()
     last = None
     for _ in range(2):  # one retry if the model's JSON is off-schema
         try:
-            return validate_extraction(chat_json(EXTRACT_SYSTEM, user, temperature=0.1, max_tokens=400))
+            res = validate_extraction(
+                chat_json(
+                    EXTRACT_SYSTEM,
+                    user,
+                    temperature=0.1,
+                    max_completion_tokens=800,
+                    model=config.GROQ_EXTRACT_MODEL,
+                )
+            )
+            log.info("extract_keywords (%s) completed in %.2fs", config.GROQ_EXTRACT_MODEL, time.monotonic() - t0)
+            return res
         except LLMError as exc:
             last = exc
             if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc) or "model not found" in str(exc):
@@ -212,10 +239,21 @@ def generate_outline(idea, field, extraction):
         f"Engineering branch: {field}\nDomain: {extraction['domain']}\n"
         f"Keywords: {', '.join(extraction['keywords'])}\nProject idea:\n\"\"\"{idea}\"\"\""
     )
+    t0 = time.monotonic()
     last = None
     for _ in range(2):
         try:
-            return validate_outline(chat_json(OUTLINE_SYSTEM, user, temperature=0.4, max_tokens=1800))
+            res = validate_outline(
+                chat_json(
+                    OUTLINE_SYSTEM,
+                    user,
+                    temperature=0.4,
+                    max_completion_tokens=2500,
+                    model=config.GROQ_OUTLINE_MODEL,
+                )
+            )
+            log.info("generate_outline (%s) completed in %.2fs", config.GROQ_OUTLINE_MODEL, time.monotonic() - t0)
+            return res
         except LLMError as exc:
             last = exc
             if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc) or "model not found" in str(exc):

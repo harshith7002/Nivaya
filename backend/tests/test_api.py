@@ -89,7 +89,7 @@ def test_key_rotation_falls_back_on_429():
         llm.chat_json("s", "u", rotator=rot_all_bad, post=fake_post)
 
 
-def test_reasoning_effort_and_ignores_reasoning_field():
+def test_reasoning_effort_and_ignores_reasoning_field(caplog):
     seen = {}
 
     class Resp:
@@ -103,8 +103,13 @@ def test_reasoning_effort_and_ignores_reasoning_field():
         return Resp()
 
     rot = llm.KeyRotator(["k1"])
-    assert llm.chat_json("s", "u", rotator=rot, post=fake_post) == {"ok": True}
+    with caplog.at_level("INFO", logger="nivaya.llm"):
+        assert llm.chat_json("s", "u", max_completion_tokens=800, model="openai/gpt-oss-20b", rotator=rot, post=fake_post) == {"ok": True}
     assert seen["reasoning_effort"] == "low"
+    assert seen["max_completion_tokens"] == 800
+    assert seen["model"] == "openai/gpt-oss-20b"
+    assert "max_tokens" not in seen
+    assert "succeeded in" in caplog.text
 
 
 def test_404_logs_model_not_found(caplog):
