@@ -1,0 +1,41 @@
+{
+  "_readme": "Predatory-signal watchlist used by risk.py. Add entries; no code changes needed. Matches are case-insensitive. Every entry should have a 'source' so the reason shown to students can be traced. A match produces a RED badge with the reason text; it is a risk signal, not a verdict.",
+  "_schema": {
+    "publishers": "[{name: str, aliases: [str], source: str, added: 'YYYY-MM-DD'}] matched as substrings of venue.publisher",
+    "domains": "[str] hostnames; subdomains also match (e.g. 'example.org' matches 'conf.example.org')",
+    "text_patterns": "[{pattern: regex, reason: str}] searched in venue name, notes and claims",
+    "fake_metric_providers": "[str] names of metric providers that are not recognised impact factors"
+  },
+  "publishers": [],
+  "domains": [],
+  "text_patterns": [
+    {
+      "pattern": "accept(ed|ance)?\\s*(with)?in\\s*(24|48|72)\\s*(hours|hrs)",
+      "reason": "Promises acceptance within hours; genuine peer review takes weeks"
+    },
+    {
+      "pattern": "(acceptance|publication)\\s*(with)?in\\s*[1-7]\\s*days?",
+      "reason": "Promises acceptance or publication within days"
+    },
+    {
+      "pattern": "guaranteed\\s+(acceptance|publication)|100\\s*%\\s*acceptance",
+      "reason": "Guarantees acceptance; legitimate venues never do"
+    },
+    {
+      "pattern": "scopus\\s+indexed\\s+guaranteed|guaranteed\\s+scopus",
+      "reason": "Guarantees Scopus indexing; only Scopus decides indexing"
+    },
+    {
+      "pattern": "publish\\s+(in|within)\\s+(one|1|two|2)\\s+weeks?",
+      "reason": "Promises publication within a week or two"
+    }
+  ],
+  "fake_metric_providers": [
+    "Global Impact Factor",
+    "Universal Impact Factor",
+    "International Impact Factor Services",
+    "Journal Impact Factor (JIF) by JIFACTOR",
+    "Scientific Journal Impact Factor",
+    "Index Copernicus Value"
+  ]
+}

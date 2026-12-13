@@ -1,0 +1,3507 @@
+{
+  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate.",
+  "venues": [
+    {
+      "id": "ieee-indicon",
+      "name": "IEEE India Council International Conference (INDICON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=INDICON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-tencon",
+      "name": "IEEE Region 10 Conference (TENCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=TENCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-tensymp",
+      "name": "IEEE Region 10 Symposium (TENSYMP)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=TENSYMP",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-conecct",
+      "name": "IEEE International Conference on Electronics, Computing and Communication Technologies (CONECCT)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=CONECCT",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-indiscon",
+      "name": "IEEE India Council International Subsections Conference (INDISCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=INDISCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ncc",
+      "name": "National Conference on Communications (NCC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "communication systems",
+        "computer networks",
+        "image processing",
+        "information theory",
+        "internet of things",
+        "machine learning for communication",
+        "network security",
+        "optical communication",
+        "radar",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=National%20Conference%20on%20Communications",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-spcom",
+      "name": "IEEE International Conference on Signal Processing and Communications (SPCOM)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "audio processing",
+        "biomedical signal processing",
+        "communication systems",
+        "image processing",
+        "information theory",
+        "machine learning",
+        "radar",
+        "signal processing",
+        "speech processing"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=SPCOM",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-ants",
+      "name": "IEEE International Conference on Advanced Networks and Telecommunications Systems (ANTS)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "computer networks",
+        "edge computing",
+        "internet of things",
+        "network protocols",
+        "network security",
+        "optical networks",
+        "software defined networking",
+        "telecommunication",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ANTS%20Advanced%20Networks%20Telecommunications",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-hipc",
+      "name": "IEEE International Conference on High Performance Computing, Data, and Analytics (HiPC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "big data",
+        "cloud computing",
+        "data science",
+        "databases",
+        "distributed systems",
+        "gpu computing",
+        "high performance computing",
+        "machine learning systems",
+        "parallel computing",
+        "scientific computing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://hipc.org",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "vlsid",
+      "name": "International Conference on VLSI Design and Embedded Systems (VLSID)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "analog circuits",
+        "digital design",
+        "electronic design automation",
+        "embedded systems",
+        "fpga",
+        "hardware security",
+        "low power design",
+        "semiconductor devices",
+        "system on chip",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=VLSI%20Design%20Embedded%20Systems%20VLSID",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "ieee-pedes",
+      "name": "IEEE International Conference on Power Electronics, Drives and Energy Systems (PEDES)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "control systems",
+        "converters",
+        "electric vehicles",
+        "energy storage",
+        "motor drives",
+        "power electronics",
+        "power systems",
+        "renewable energy",
+        "smart grid"
+      ],
+      "fields": [
+        "EEE",
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=PEDES",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site."
+    },
+    {
+      "id": "npsc",
+      "name": "National Power Systems Conference (NPSC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "control systems",
+        "electric vehicles",
+        "energy markets",
+        "grid integration",
+        "power electronics",
+        "power system protection",
+        "power systems",
+        "renewable energy",
+        "smart grid"
+      ],
+      "fields": [
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=National%20Power%20Systems%20Conference",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-incap",
+      "name": "IEEE Indian Conference on Antennas and Propagation (InCAP)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "antennas",
+        "electromagnetics",
+        "metamaterials",
+        "microwave engineering",
+        "propagation",
+        "rf circuits"
+      ],
+      "fields": [
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=InCAP%20Antennas%20Propagation",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-mapcon",
+      "name": "IEEE Microwaves, Antennas, and Propagation Conference (MAPCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "antennas",
+        "electromagnetics",
+        "microwave engineering",
+        "propagation",
+        "radar",
+        "rf circuits"
+      ],
+      "fields": [
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=MAPCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "icccnt",
+      "name": "International Conference on Computing, Communication and Networking Technologies (ICCCNT)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICCCNT",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-i2ct",
+      "name": "IEEE International Conference for Convergence in Technology (I2CT)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=I2CT%20Convergence%20in%20Technology",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-icaccs",
+      "name": "International Conference on Advanced Computing and Communication Systems (ICACCS)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICACCS",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-icoei",
+      "name": "International Conference on Trends in Electronics and Informatics (ICOEI)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "radar",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICOEI",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-iciccs",
+      "name": "International Conference on Intelligent Computing and Control Systems (ICICCS)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "robotics",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICICCS",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-iccmc",
+      "name": "International Conference on Computing Methodologies and Communication (ICCMC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICCMC",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-icesc",
+      "name": "International Conference on Electronics and Sustainable Communication Systems (ICESC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "communication systems",
+        "computer networks",
+        "digital design",
+        "embedded systems",
+        "fpga",
+        "green communication",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "network security",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICESC",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-icirca",
+      "name": "International Conference on Inventive Research in Computing Applications (ICIRCA)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICIRCA",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-asiancon",
+      "name": "Asian Conference on Innovation in Technology (ASIANCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "renewable energy",
+        "smart grid",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ASIANCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-gcat",
+      "name": "IEEE Global Conference for Advancement in Technology (GCAT)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "radar",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=GCAT%20Advancement%20in%20Technology",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-mysurucon",
+      "name": "IEEE Mysore Sub Section International Conference (MysuruCon)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=MysuruCon",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-punecon",
+      "name": "IEEE Pune Section International Conference (PuneCon)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=PuneCon",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-delcon",
+      "name": "IEEE Delhi Section Conference (DELCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=DELCON%20Delhi%20Section",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-upcon",
+      "name": "IEEE Uttar Pradesh Section International Conference (UPCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=UPCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-calcon",
+      "name": "IEEE Calcutta Conference (CALCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=CALCON%20Calcutta%20Conference",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-silcon",
+      "name": "IEEE Silchar Subsection Conference (SILCON)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=SILCON",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-ocit",
+      "name": "International Conference on Information Technology (OCIT)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=OCIT%20Information%20Technology",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-wiecon",
+      "name": "IEEE International WIE Conference on Electrical and Computer Engineering (WIECON-ECE)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=WIECON-ECE",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "ieee-ises",
+      "name": "IEEE International Symposium on Smart Electronic Systems (iSES)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "analog circuits",
+        "biomedical",
+        "digital design",
+        "edge computing",
+        "embedded systems",
+        "fpga",
+        "hardware security",
+        "healthcare",
+        "internet of things",
+        "low power design",
+        "medical imaging",
+        "sensors",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE",
+        "CS"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Smart%20Electronic%20Systems%20iSES",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "icacci",
+      "name": "International Conference on Advances in Computing, Communications and Informatics (ICACCI)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "radar",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICACCI",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP."
+    },
+    {
+      "id": "icvgip",
+      "name": "Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)",
+      "type": "conference",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM",
+        "Scopus"
+      ],
+      "topics": [
+        "computer graphics",
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "pattern recognition",
+        "video analysis"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=ICVGIP",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Long-running Indian vision conference; proceedings in ACM Digital Library. Selective."
+    },
+    {
+      "id": "cods-comad",
+      "name": "ACM India Joint International Conference on Data Science and Management of Data (CODS-COMAD)",
+      "type": "conference",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM",
+        "Scopus"
+      ],
+      "topics": [
+        "big data",
+        "cloud computing",
+        "data management",
+        "data mining",
+        "data science",
+        "databases",
+        "distributed systems",
+        "information retrieval",
+        "machine learning"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=COMAD",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "ACM India's data science conference; has research and young-researcher tracks."
+    },
+    {
+      "id": "acm-compute",
+      "name": "ACM India COMPUTE Conference",
+      "type": "conference",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM"
+      ],
+      "topics": [
+        "computing education",
+        "educational technology",
+        "learning analytics",
+        "programming education"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=ACM%20COMPUTE%20conference",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Computing-education focus. Check whether the current edition publishes in ACM DL."
+    },
+    {
+      "id": "ncvpripg",
+      "name": "National Conference on Computer Vision, Pattern Recognition, Image Processing and Graphics (NCVPRIPG)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "computer graphics",
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=NCVPRIPG",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Recent editions published in Springer CCIS; confirm for the current year."
+    },
+    {
+      "id": "cvip",
+      "name": "International Conference on Computer Vision and Image Processing (CVIP)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "biometrics",
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "medical imaging",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=CVIP%20Computer%20Vision%20Image%20Processing",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Hosted by IITs/IIITs; proceedings in Springer CCIS in past years."
+    },
+    {
+      "id": "premi",
+      "name": "International Conference on Pattern Recognition and Machine Intelligence (PReMI)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "fuzzy systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "pattern recognition",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://dblp.org/search?q=PReMI",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Biennial, ISI Kolkata lineage; proceedings in Springer LNCS."
+    },
+    {
+      "id": "icdcit",
+      "name": "International Conference on Distributed Computing and Internet Technology (ICDCIT)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "algorithms",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "data science",
+        "databases",
+        "distributed computing",
+        "distributed systems",
+        "internet technology",
+        "security"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=ICDCIT",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Held at KIIT Bhubaneswar; proceedings in Springer LNCS."
+    },
+    {
+      "id": "iciss",
+      "name": "International Conference on Information Systems Security (ICISS)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "access control",
+        "blockchain",
+        "cryptography",
+        "cyber security",
+        "information security",
+        "malware analysis",
+        "network security",
+        "privacy",
+        "security protocols"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dblp.org/search?q=ICISS%20Information%20Systems%20Security",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "India's main security research conference; proceedings in Springer LNCS."
+    },
+    {
+      "id": "springer-lncs",
+      "name": "Lecture Notes in Computer Science (LNCS)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "algorithms",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "human computer interaction",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software engineering",
+        "theory of computation"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/bookseries/558",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee."
+    },
+    {
+      "id": "springer-lnns",
+      "name": "Lecture Notes in Networks and Systems (LNNS)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "electric vehicles",
+        "image processing",
+        "intelligent systems",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "renewable energy",
+        "smart grid",
+        "soft computing",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT",
+        "Mech"
+      ],
+      "url": "https://link.springer.com/bookseries/15179",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee."
+    },
+    {
+      "id": "springer-lnee",
+      "name": "Lecture Notes in Electrical Engineering (LNEE)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "communication engineering",
+        "communication systems",
+        "computer networks",
+        "control systems",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "network security",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://link.springer.com/bookseries/7818",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee."
+    },
+    {
+      "id": "springer-ccis",
+      "name": "Communications in Computer and Information Science (CCIS)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/bookseries/7899",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee."
+    },
+    {
+      "id": "springer-sist",
+      "name": "Smart Innovation, Systems and Technologies (SIST)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "decision support",
+        "deep learning",
+        "image processing",
+        "intelligent systems",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "smart systems",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://link.springer.com/bookseries/8767",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee."
+    },
+    {
+      "id": "springer-aisc",
+      "name": "Advances in Intelligent Systems and Computing (AISC)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "evolutionary computation",
+        "fuzzy systems",
+        "image processing",
+        "intelligent systems",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://link.springer.com/bookseries/11156",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Older series widely used by Indian conferences; new volumes largely moved to LNNS. Check current status and indexing."
+    },
+    {
+      "id": "springer-ais",
+      "name": "Algorithms for Intelligent Systems (AIS)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "algorithms",
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "image processing",
+        "intelligent systems",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://link.springer.com/search?query=Algorithms%20for%20Intelligent%20Systems",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Springer series used by several Indian conferences. Indexing not verified by Nivaya."
+    },
+    {
+      "id": "springer-lndect",
+      "name": "Lecture Notes on Data Engineering and Communications Technologies (LNDECT)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "5g",
+        "big data",
+        "cloud computing",
+        "communication technologies",
+        "computer networks",
+        "data engineering",
+        "data science",
+        "databases",
+        "distributed systems",
+        "internet of things",
+        "network security",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://link.springer.com/search?query=Lecture%20Notes%20on%20Data%20Engineering%20and%20Communications%20Technologies",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Springer series. Indexing not verified by Nivaya; check the series page."
+    },
+    {
+      "id": "springer-lnme",
+      "name": "Lecture Notes in Mechanical Engineering (LNME)",
+      "type": "proceedings_series",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "additive manufacturing",
+        "automobile engineering",
+        "cad cam",
+        "design engineering",
+        "fluid mechanics",
+        "manufacturing",
+        "materials",
+        "mechatronics",
+        "robotics",
+        "thermal engineering"
+      ],
+      "fields": [
+        "Mech"
+      ],
+      "url": "https://link.springer.com/search?query=Lecture%20Notes%20in%20Mechanical%20Engineering",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Common for Indian mechanical engineering conferences. Indexing not verified by Nivaya."
+    },
+    {
+      "id": "procedia-cs",
+      "name": "Procedia Computer Science",
+      "type": "proceedings_series",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "information systems",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "soft computing",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/procedia-computer-science",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Open-access proceedings; fees are paid via the conference. Confirm the conference is listed by Elsevier."
+    },
+    {
+      "id": "aip-cp",
+      "name": "AIP Conference Proceedings",
+      "type": "proceedings_series",
+      "publisher": "AIP Publishing",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "applied science",
+        "engineering",
+        "manufacturing",
+        "materials",
+        "physics",
+        "renewable energy"
+      ],
+      "fields": [
+        "Mech",
+        "EEE",
+        "Civil",
+        "ECE"
+      ],
+      "url": "https://pubs.aip.org/aip/acp",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Used by many Indian multidisciplinary conferences. Check current Scopus coverage and the specific conference."
+    },
+    {
+      "id": "iop-mse",
+      "name": "IOP Conference Series: Materials Science and Engineering",
+      "type": "proceedings_series",
+      "publisher": "IOP Publishing",
+      "indexing": [],
+      "topics": [
+        "cad cam",
+        "civil engineering",
+        "fluid mechanics",
+        "manufacturing",
+        "materials",
+        "materials science",
+        "robotics",
+        "thermal engineering"
+      ],
+      "fields": [
+        "Mech",
+        "Civil"
+      ],
+      "url": "https://iopscience.iop.org/journal/1757-899X",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Scopus coverage reportedly ended for newer volumes. Verify current indexing before relying on it."
+    },
+    {
+      "id": "mtp",
+      "name": "Materials Today: Proceedings",
+      "type": "proceedings_series",
+      "publisher": "Elsevier",
+      "indexing": [],
+      "topics": [
+        "cad cam",
+        "fluid mechanics",
+        "manufacturing",
+        "materials",
+        "materials science",
+        "nanotechnology",
+        "robotics",
+        "thermal engineering"
+      ],
+      "fields": [
+        "Mech",
+        "Civil"
+      ],
+      "url": "https://www.sciencedirect.com/journal/materials-today-proceedings",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Scopus coverage of recent volumes has reportedly changed. Verify current indexing before relying on it."
+    },
+    {
+      "id": "ieee-access",
+      "name": "IEEE Access",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "digital design",
+        "distributed systems",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "privacy",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT",
+        "Mech"
+      ],
+      "url": "https://ieeeaccess.ieee.org",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": 170000,
+      "verified": true,
+      "notes": "Gold open access, fast review. APC shown is an approximate INR conversion of the USD fee; check site."
+    },
+    {
+      "id": "ieee-sensors-j",
+      "name": "IEEE Sensors Journal",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "instrumentation",
+        "internet of things",
+        "mems",
+        "sensors",
+        "signal processing",
+        "wearable devices"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=IEEE%20Sensors%20Journal",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid journal: free to publish on the subscription route. Competitive."
+    },
+    {
+      "id": "ieee-iotj",
+      "name": "IEEE Internet of Things Journal",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "cyber physical systems",
+        "edge computing",
+        "internet of things",
+        "network security",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=IEEE%20Internet%20of%20Things%20Journal",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid, high-impact and selective. Better for strong, well-evaluated work."
+    },
+    {
+      "id": "sadhana",
+      "name": "Sadhana",
+      "type": "journal",
+      "publisher": "Springer (Indian Academy of Sciences)",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "cad cam",
+        "communication systems",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "engineering sciences",
+        "fluid mechanics",
+        "image processing",
+        "machine learning",
+        "manufacturing",
+        "materials",
+        "natural language processing",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "robotics",
+        "signal processing",
+        "smart grid",
+        "speech processing",
+        "thermal engineering"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "Mech",
+        "Civil",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/12046",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Indian Academy of Sciences engineering journal; no charge on the subscription route."
+    },
+    {
+      "id": "iete-jr",
+      "name": "IETE Journal of Research",
+      "type": "journal",
+      "publisher": "Taylor & Francis",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.tandfonline.com/toc/tijr20/current",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "IETE journal; popular with Indian ECE researchers."
+    },
+    {
+      "id": "iete-tr",
+      "name": "IETE Technical Review",
+      "type": "journal",
+      "publisher": "Taylor & Francis",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "radar",
+        "review articles",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "survey",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS"
+      ],
+      "url": "https://www.tandfonline.com/toc/titr20/current",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Favours review and tutorial-style papers."
+    },
+    {
+      "id": "dsj",
+      "name": "Defence Science Journal",
+      "type": "journal",
+      "publisher": "DESIDOC (DRDO)",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "communication systems",
+        "control systems",
+        "defence technology",
+        "electronics",
+        "image processing",
+        "materials",
+        "radar",
+        "sensors",
+        "signal processing",
+        "speech processing"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "Mech",
+        "CS"
+      ],
+      "url": "https://publications.drdo.gov.in/ojs/index.php/dsj",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "DRDO's open-access journal with no author charges."
+    },
+    {
+      "id": "jie-b",
+      "name": "Journal of The Institution of Engineers (India): Series B",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/40031",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Covers electrical, electronics, telecom and computer engineering. Subscription route available."
+    },
+    {
+      "id": "jie-c",
+      "name": "Journal of The Institution of Engineers (India): Series C",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "aerospace",
+        "cad cam",
+        "fluid mechanics",
+        "manufacturing",
+        "materials",
+        "mechatronics",
+        "production engineering",
+        "robotics",
+        "thermal engineering"
+      ],
+      "fields": [
+        "Mech"
+      ],
+      "url": "https://link.springer.com/journal/40032",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Mechanical, production and aerospace engineering."
+    },
+    {
+      "id": "ijit",
+      "name": "International Journal of Information Technology",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software defined networking",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/41870",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Published for the Bharati Vidyapeeth Institute; popular with Indian CS authors."
+    },
+    {
+      "id": "sncs",
+      "name": "SN Computer Science",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer networks",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "internet of things",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software defined networking",
+        "software engineering",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/42979",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Broad-scope CS journal; subscription route has no charge."
+    },
+    {
+      "id": "nca",
+      "name": "Neural Computing and Applications",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "evolutionary computation",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://link.springer.com/journal/521",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route. Competitive."
+    },
+    {
+      "id": "soft-computing",
+      "name": "Soft Computing",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "evolutionary computation",
+        "fuzzy systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/500",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route."
+    },
+    {
+      "id": "mtap",
+      "name": "Multimedia Tools and Applications",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "multimedia",
+        "steganography",
+        "video processing",
+        "watermarking"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://link.springer.com/journal/11042",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": false,
+      "notes": "Web of Science status reportedly changed in 2024. Verify current indexing."
+    },
+    {
+      "id": "wpc",
+      "name": "Wireless Personal Communications",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "antennas",
+        "communication systems",
+        "computer networks",
+        "image processing",
+        "internet of things",
+        "mobile communication",
+        "network security",
+        "radar",
+        "signal processing",
+        "software defined networking",
+        "speech processing",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "CS"
+      ],
+      "url": "https://link.springer.com/journal/11277",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": false,
+      "notes": "Popular with Indian ECE authors. Verify current WoS/Scopus status."
+    },
+    {
+      "id": "cssp",
+      "name": "Circuits, Systems, and Signal Processing",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "analog circuits",
+        "circuit theory",
+        "communication systems",
+        "digital design",
+        "embedded systems",
+        "filter design",
+        "fpga",
+        "image processing",
+        "low power design",
+        "radar",
+        "signal processing",
+        "speech processing",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://link.springer.com/journal/34",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route."
+    },
+    {
+      "id": "cluster",
+      "name": "Cluster Computing",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "big data",
+        "cloud computing",
+        "data science",
+        "databases",
+        "distributed systems",
+        "edge computing",
+        "fog computing",
+        "parallel computing",
+        "scheduling"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/10586",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route."
+    },
+    {
+      "id": "supercomputing",
+      "name": "The Journal of Supercomputing",
+      "type": "journal",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "big data",
+        "cloud computing",
+        "data science",
+        "databases",
+        "distributed systems",
+        "gpu computing",
+        "high performance computing",
+        "parallel computing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://link.springer.com/journal/11227",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route."
+    },
+    {
+      "id": "eswa",
+      "name": "Expert Systems with Applications",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "decision support",
+        "deep learning",
+        "expert systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization",
+        "recommender systems"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/expert-systems-with-applications",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route. High-volume but selective."
+    },
+    {
+      "id": "asoc",
+      "name": "Applied Soft Computing",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "data mining",
+        "deep learning",
+        "evolutionary computation",
+        "fuzzy systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization",
+        "soft computing"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/applied-soft-computing",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; free subscription route."
+    },
+    {
+      "id": "compeleceng",
+      "name": "Computers & Electrical Engineering",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "5g",
+        "analog circuits",
+        "artificial intelligence",
+        "communication systems",
+        "computer networks",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "digital design",
+        "electric vehicles",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "internet of things",
+        "low power design",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "power electronics",
+        "power systems",
+        "radar",
+        "renewable energy",
+        "signal processing",
+        "smart grid",
+        "software defined networking",
+        "speech processing",
+        "vlsi",
+        "wireless communication",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/computers-and-electrical-engineering",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid; broad scope across computing and electrical engineering."
+    },
+    {
+      "id": "prl",
+      "name": "Pattern Recognition Letters",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "biometrics",
+        "computer vision",
+        "image processing",
+        "machine learning",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/pattern-recognition-letters",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Short-paper format; hybrid."
+    },
+    {
+      "id": "eaai",
+      "name": "Engineering Applications of Artificial Intelligence",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization",
+        "predictive maintenance",
+        "robotics"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "EEE",
+        "Mech",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "AI applied to engineering problems; hybrid."
+    },
+    {
+      "id": "bspc",
+      "name": "Biomedical Signal Processing and Control",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "biomedical",
+        "deep learning",
+        "ecg",
+        "eeg",
+        "healthcare",
+        "medical image analysis",
+        "medical imaging",
+        "signal processing"
+      ],
+      "fields": [
+        "ECE",
+        "CS",
+        "EEE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/biomedical-signal-processing-and-control",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid."
+    },
+    {
+      "id": "aeu",
+      "name": "AEU - International Journal of Electronics and Communications",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "analog circuits",
+        "antennas",
+        "communication systems",
+        "digital design",
+        "embedded systems",
+        "fpga",
+        "image processing",
+        "low power design",
+        "microwave engineering",
+        "radar",
+        "rf circuits",
+        "signal processing",
+        "speech processing",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/aeu-international-journal-of-electronics-and-communications",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid."
+    },
+    {
+      "id": "iot-elsevier",
+      "name": "Internet of Things (Elsevier)",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "cyber physical systems",
+        "edge computing",
+        "internet of things",
+        "smart cities",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/internet-of-things",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Hybrid."
+    },
+    {
+      "id": "measurement-sensors",
+      "name": "Measurement: Sensors",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "instrumentation",
+        "internet of things",
+        "measurement",
+        "sensors"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/measurement-sensors",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Open access with an APC. Indexing and fee not verified by Nivaya; check site."
+    },
+    {
+      "id": "eprime",
+      "name": "e-Prime - Advances in Electrical Engineering, Electronics and Energy",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [],
+      "topics": [
+        "analog circuits",
+        "control systems",
+        "digital design",
+        "electric vehicles",
+        "electronics",
+        "embedded systems",
+        "fpga",
+        "low power design",
+        "power electronics",
+        "power systems",
+        "renewable energy",
+        "smart grid",
+        "vlsi"
+      ],
+      "fields": [
+        "EEE",
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/e-prime-advances-in-electrical-engineering-electronics-and-energy",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Newer open-access journal. Indexing and fee not verified by Nivaya; check site."
+    },
+    {
+      "id": "array",
+      "name": "Array",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [],
+      "topics": [
+        "algorithms",
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer vision",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "software engineering"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/array",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Open-access CS journal. Indexing and fee not verified by Nivaya; check site."
+    },
+    {
+      "id": "sci-reports",
+      "name": "Scientific Reports",
+      "type": "journal",
+      "publisher": "Springer Nature",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "biomedical",
+        "cad cam",
+        "computer vision",
+        "control systems",
+        "data mining",
+        "deep learning",
+        "electric vehicles",
+        "engineering",
+        "fluid mechanics",
+        "healthcare",
+        "image processing",
+        "machine learning",
+        "manufacturing",
+        "materials",
+        "medical imaging",
+        "natural language processing",
+        "neural networks",
+        "physics",
+        "power electronics",
+        "power systems",
+        "renewable energy",
+        "robotics",
+        "smart grid",
+        "thermal engineering"
+      ],
+      "fields": [
+        "All"
+      ],
+      "url": "https://www.nature.com/srep",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": 230000,
+      "verified": true,
+      "notes": "Multidisciplinary open access. APC is an approximate INR conversion of the USD fee; check site."
+    },
+    {
+      "id": "peerj-cs",
+      "name": "PeerJ Computer Science",
+      "type": "journal",
+      "publisher": "PeerJ",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "big data",
+        "blockchain",
+        "cloud computing",
+        "computer vision",
+        "cryptography",
+        "cyber security",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "network security",
+        "neural networks",
+        "privacy",
+        "software engineering"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://peerj.com/computer-science/",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "verified": true,
+      "notes": "Open access with an APC; fee not recorded here, check site."
+    },
+    {
+      "id": "current-science",
+      "name": "Current Science",
+      "type": "journal",
+      "publisher": "Current Science Association",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "applied science",
+        "engineering",
+        "research",
+        "science",
+        "technology"
+      ],
+      "fields": [
+        "All"
+      ],
+      "url": "https://www.currentscience.ac.in",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "verified": true,
+      "notes": "Indian multidisciplinary science journal. Engineering papers need clear scientific contribution."
+    },
+    {
+      "id": "jbd",
+      "name": "Journal of Big Data",
+      "type": "journal",
+      "publisher": "SpringerOpen",
+      "indexing": [
+        "Springer"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "big data",
+        "cloud computing",
+        "computer vision",
+        "data mining",
+        "data science",
+        "databases",
+        "deep learning",
+        "distributed systems",
+        "image processing",
+        "machine learning",
+        "natural language processing",
+        "neural networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://journalofbigdata.springeropen.com",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "verified": false,
+      "notes": "Open access with an APC. Indexing and fee not verified by Nivaya; check site."
+    }
+  ]
+}
