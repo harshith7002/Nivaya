@@ -3,7 +3,7 @@ import re
 import time
 from datetime import date
 
-from flask import Flask, g, jsonify, request
+from flask import Flask, Response, g, jsonify, request
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -12,6 +12,8 @@ import config
 import db
 import llm
 import matcher
+import og
+import profiles
 import reports
 import risk
 from ratelimit import RateLimiter
@@ -44,6 +46,10 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
     college_set = set(colleges)
     venue_by_id = {v["id"]: v for v in venues}
     stats_cache = {}  # venue_id -> (expires_at, stats)
+    profile_limiter = RateLimiter(600)      # per IP; the Cloudflare worker shares a few IPs
+    og_cache = {}  # username -> (expires_at, png bytes)
+    me_write_limiter = RateLimiter(60)      # profile edits per user per hour
+    paper_limiter = RateLimiter(20)         # papers added per user per hour
 
     def err(msg, status, **extra):
         return jsonify({"error": msg, **extra}), status
@@ -71,12 +77,163 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             return err("Couldn't load your profile. Try again shortly.", 503)
         return jsonify({"profile": profile})
 
+    # ------------------------------------------------------------ profiles (Phase 2)
+    def forget_profile(*usernames):
+        for u in usernames:
+            og_cache.pop(u, None)
+
+    @app.patch("/api/me")
+    @auth.require_auth
+    def update_me():
+        ok, retry = me_write_limiter.hit(f"u:{g.user['sub']}")
+        if not ok:
+            return err("Too many changes. Try again later.", 429, retry_after=retry)
+        fields, errors = profiles.validate_profile_update(request.get_json(silent=True), college_set)
+        if errors:
+            return err("Please fix the highlighted fields.", 400, fields=errors)
+        try:
+            before = store.ensure_profile(g.user)
+            profile = store.update_profile(g.user["sub"], fields)
+        except db.DuplicateError:
+            return err("That username is taken.", 409, fields={"username": "That username is taken."})
+        except db.StoreError as exc:
+            log.error("profile update failed: %s", exc)
+            return err("Couldn't save your profile. Try again shortly.", 503)
+        forget_profile(before.get("username"), profile.get("username"))
+        return jsonify({"profile": profile})
+
+    @app.get("/api/username-available")
+    @auth.require_auth
+    def username_available():
+        ok, retry = me_limiter.hit(f"u:{g.user['sub']}")
+        if not ok:
+            return err("Too many requests.", 429, retry_after=retry)
+        name = (request.args.get("u") or "").strip().lower()
+        if (msg := profiles.username_error(name)):
+            return jsonify({"available": False, "error": msg})
+        try:
+            owner = store.get_profile_by_username(name)
+        except db.StoreError:
+            return err("Couldn't check right now.", 503)
+        mine = owner is not None and owner["id"] == g.user["sub"]
+        return jsonify({"available": owner is None or mine, "error": None if owner is None or mine
+                        else "That username is taken."})
+
+    @app.get("/api/me/papers")
+    @auth.require_auth
+    def my_papers():
+        try:
+            papers = store.list_papers(g.user["sub"])
+        except db.StoreError:
+            return err("Couldn't load your papers.", 503)
+        return jsonify({"papers": [{**profiles.public_paper(p, venue_by_id), "venue_other": p.get("venue_other")}
+                                   for p in profiles.sort_papers(papers)]})
+
+    @app.post("/api/me/papers")
+    @auth.require_auth
+    def add_my_paper():
+        row, errors = profiles.validate_paper(request.get_json(silent=True), venue_by_id)
+        if errors:
+            return err("Please fix the highlighted fields.", 400, fields=errors)
+        ok, retry = paper_limiter.hit(f"u:{g.user['sub']}")
+        if not ok:
+            return err("You've added several papers recently. Try again later.", 429, retry_after=retry)
+        try:
+            profile = store.ensure_profile(g.user)
+            if len(store.list_papers(g.user["sub"])) >= profiles.MAX_PAPERS:
+                return err(f"You can list up to {profiles.MAX_PAPERS} papers.", 400)
+            profiles.verify_paper(row, profile.get("full_name"))  # name from profile, not editable token metadata
+            if not row.get("title"):
+                return err("Please fix the highlighted fields.", 400,
+                           fields={"title": "Crossref has no title for this DOI. Please type it."
+                                   if row["verification"] != reports.SELF_REPORTED
+                                   else "Crossref doesn't recognise this DOI, so please type the title."})
+            saved = store.add_paper({**row, "user_id": g.user["sub"]})
+        except db.DuplicateError:
+            return err("This DOI is already on your profile.", 409, fields={"link": "Already on your profile."})
+        except db.StoreError as exc:
+            log.error("paper insert failed: %s", exc)
+            return err("Couldn't save the paper. Try again shortly.", 503)
+        forget_profile(profile.get("username"))
+        return jsonify({"paper": profiles.public_paper(saved, venue_by_id)}), 201
+
+    @app.delete("/api/me/papers/<int:paper_id>")
+    @auth.require_auth
+    def delete_my_paper(paper_id):
+        try:
+            deleted = store.delete_paper(g.user["sub"], paper_id)
+            profile = store.ensure_profile(g.user)
+        except db.StoreError:
+            return err("Couldn't delete the paper.", 503)
+        if not deleted:
+            return err("Paper not found.", 404)
+        forget_profile(profile.get("username"))
+        return jsonify({"deleted": paper_id})
+
+    def load_public_profile(username, viewer=None):
+        """(public dict, raw profile) or (None, None). Private profiles are visible only to their owner."""
+        if not profiles.USERNAME_RE.match(username or ""):
+            return None, None
+        profile = store.get_profile_by_username(username)
+        if not profile:
+            return None, None
+        is_owner = bool(viewer) and viewer.get("sub") == profile["id"]
+        if profile.get("is_private") and not is_owner:
+            return None, None
+        public = profiles.public_profile(profile, store.list_papers(profile["id"]), venue_by_id)
+        return public, {**profile, "is_owner": is_owner}
+
+    @app.get("/api/profiles/<username>")
+    def get_profile(username):
+        ok, retry = profile_limiter.hit(request.remote_addr or "unknown")
+        if not ok:
+            return err("Too many requests.", 429, retry_after=retry)
+        try:
+            public, raw = load_public_profile(username.lower(), auth.optional_user())
+        except db.StoreError as exc:
+            log.error("profile read failed: %s", exc)
+            return err("Couldn't load this profile.", 503)
+        if not public:
+            # Same answer for "no such user" and "private", so private profiles can't be discovered.
+            return err("Profile not found.", 404)
+        if raw["is_owner"]:
+            public["is_owner"], public["is_private"] = True, raw["is_private"]
+        return jsonify({"profile": public})
+
+    @app.get("/api/og/default.png")
+    def og_default():
+        png = og_cache.get("") or og.render_profile(None)
+        og_cache[""] = png
+        return Response(png, mimetype="image/png", headers={"Cache-Control": "public, max-age=86400"})
+
+    @app.get("/api/og/u/<username>.png")
+    def og_image(username):
+        ok, retry = profile_limiter.hit(request.remote_addr or "unknown")
+        if not ok:
+            return err("Too many requests.", 429, retry_after=retry)
+        username = username.lower()
+        now = clock()
+        hit = og_cache.get(username)
+        if hit and hit[0] > now:
+            png = hit[1]
+        else:
+            try:
+                public, _ = load_public_profile(username)
+            except db.StoreError:
+                public = None  # still return the generic card
+            png = og.render_profile(public)
+            if len(og_cache) > 500:
+                og_cache.clear()
+            og_cache[username] = (now + 3600, png)
+        return Response(png, mimetype="image/png", headers={"Cache-Control": "public, max-age=3600"})
+
     # ------------------------------------------------------------ outcome reports
     @app.get("/api/report-options")
     def report_options():
         opts = sorted(({"id": v["id"], "name": v["name"], "type": v["type"]} for v in venues),
                       key=lambda o: o["name"].lower())
         return jsonify({"venues": opts, "colleges": colleges, "outcomes": list(reports.OUTCOMES),
+                        "branches": profiles.BRANCHES,
                         "min_year": 2000, "max_year": date.today().year})
 
     @app.post("/api/reports")

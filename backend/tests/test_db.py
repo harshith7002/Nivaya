@@ -123,3 +123,23 @@ def test_sqlite_upgrades_old_reports_table(tmp_path):
     conn.close()
     rows = db.SqliteStore(path).reports_for_venues(["v"])
     assert sorted((r["verification"], r["verified"]) for r in rows) == [("doi_found", False), ("self_reported", False)]
+
+
+def test_supabase_profile_and_paper_methods():
+    s = store([FakeResp(200, [{"id": "u1", "username": "asha"}]), FakeResp(200, []),
+               FakeResp(409, {"code": "23505"}), FakeResp(200, [{"id": "u1", "username": "new"}]),
+               FakeResp(201, [{"id": 5}]), FakeResp(409, {}), FakeResp(200, [{"id": 5}]), FakeResp(200, [])])
+    assert s.get_profile_by_username("asha")["id"] == "u1"
+    assert s.http.calls[0][2]["params"]["username"] == "eq.asha"
+    assert s.get_profile_by_username("ghost") is None
+    with pytest.raises(db.DuplicateError):
+        s.update_profile("u1", {"username": "taken"})
+    assert s.update_profile("u1", {"username": "new"})["username"] == "new"
+    method, url, kw = s.http.calls[3]
+    assert method == "PATCH" and kw["params"]["id"] == "eq.u1" and kw["json"] == {"username": "new"}
+    assert s.add_paper({"title": "T"}) == {"id": 5}
+    with pytest.raises(db.DuplicateError):
+        s.add_paper({"title": "T"})
+    assert s.delete_paper("u1", 5) is True
+    assert s.http.calls[6][2]["params"] == {"id": "eq.5", "user_id": "eq.u1", "select": "id"}
+    assert s.delete_paper("u2", 5) is False  # someone else's paper: nothing deleted

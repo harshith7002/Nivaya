@@ -8,6 +8,11 @@ Both stores expose the same methods:
   reports_for_venues(ids) -> [dict]     visible reports for those venue ids (stats only)
   admin_list_reports(limit) -> [dict]   newest first, including hidden, with reporter email
   set_report_hidden(id, hidden) -> dict|None
+  get_profile_by_username(name) -> dict|None
+  update_profile(user_id, fields) -> dict   raises DuplicateError if the username is taken
+  list_papers(user_id) -> [dict]        newest year first
+  add_paper(row) -> dict                raises DuplicateError for the same DOI twice
+  delete_paper(user_id, id) -> bool     only the owner's paper
 """
 import logging
 import os
@@ -30,6 +35,8 @@ REPORT_FIELDS = [
     "id", "user_id", "venue_id", "venue_other", "year", "outcome", "review_weeks", "fee_inr", "college",
     "doi", "link", "verified", "verification", "comment", "hidden", "created_at",
 ]
+PAPER_FIELDS = ["id", "user_id", "title", "venue_id", "venue_other", "year", "outcome", "doi", "link",
+                "verified", "verification", "created_at"]
 STATS_FIELDS = ["venue_id", "outcome", "review_weeks", "fee_inr", "college", "verified", "verification"]
 
 
@@ -95,6 +102,48 @@ class SupabaseStore:
         if resp.status_code != 200 or not resp.json():
             raise StoreError(f"profile read failed: HTTP {resp.status_code}")
         return resp.json()[0]
+
+    # ------------------------------------------------------------ profiles & papers
+    def get_profile_by_username(self, username):
+        params = {"username": f"eq.{username}", "select": ",".join(PROFILE_FIELDS)}
+        resp = self._call("GET", "profiles", params=params, headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"profile lookup failed: HTTP {resp.status_code}")
+        rows = resp.json()
+        return rows[0] if rows else None
+
+    def update_profile(self, user_id, fields):
+        params = {"id": f"eq.{user_id}", "select": ",".join(PROFILE_FIELDS)}
+        resp = self._call("PATCH", "profiles", params=params, json=fields,
+                          headers=self._headers("return=representation"))
+        if resp.status_code == 409:
+            raise DuplicateError("username taken")
+        if resp.status_code != 200 or not resp.json():
+            raise StoreError(f"profile update failed: HTTP {resp.status_code}")
+        return resp.json()[0]
+
+    def list_papers(self, user_id):
+        params = {"user_id": f"eq.{user_id}", "select": ",".join(PAPER_FIELDS), "order": "year.desc,id.desc"}
+        resp = self._call("GET", "papers", params=params, headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"paper list failed: HTTP {resp.status_code}")
+        return resp.json()
+
+    def add_paper(self, row):
+        resp = self._call("POST", "papers", params={"select": ",".join(PAPER_FIELDS)}, json=row,
+                          headers=self._headers("return=representation"))
+        if resp.status_code == 409:
+            raise DuplicateError("paper already listed")
+        if resp.status_code not in (200, 201):
+            raise StoreError(f"paper insert failed: HTTP {resp.status_code}")
+        return resp.json()[0]
+
+    def delete_paper(self, user_id, paper_id):
+        params = {"id": f"eq.{int(paper_id)}", "user_id": f"eq.{user_id}", "select": "id"}
+        resp = self._call("DELETE", "papers", params=params, headers=self._headers("return=representation"))
+        if resp.status_code != 200:
+            raise StoreError(f"paper delete failed: HTTP {resp.status_code}")
+        return bool(resp.json())
 
     # ------------------------------------------------------------ reports
     def add_report(self, row):
@@ -177,6 +226,14 @@ class SqliteStore:
             " github_url TEXT, is_private INTEGER NOT NULL DEFAULT 0, hide_college INTEGER NOT NULL DEFAULT 0,"
             " hide_rejected INTEGER NOT NULL DEFAULT 0, is_admin INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)"
         )
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS papers (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL,"
+            " report_id INTEGER, title TEXT NOT NULL, venue_id TEXT, venue_other TEXT, year INTEGER NOT NULL,"
+            " outcome TEXT NOT NULL, doi TEXT, link TEXT, verified INTEGER NOT NULL DEFAULT 0,"
+            " verification TEXT NOT NULL DEFAULT 'self_reported', created_at TEXT NOT NULL)"
+        )
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS papers_one_doi_per_user ON papers (user_id, doi)"
+                     " WHERE doi IS NOT NULL")
         return conn
 
     def add_waitlist(self, email, source="landing"):
@@ -211,9 +268,74 @@ class SqliteStore:
             row = dict(conn.execute("SELECT * FROM profiles WHERE id = ?", (seed["id"],)).fetchone())
         finally:
             conn.close()
+        return self._profile(row)
+
+    @staticmethod
+    def _profile(row):
+        row = dict(row)
         for k in ("is_private", "hide_college", "hide_rejected", "is_admin"):
             row[k] = bool(row[k])
         return {k: row.get(k) for k in PROFILE_FIELDS}
+
+    def get_profile_by_username(self, username):
+        conn = self._connect()
+        try:
+            row = conn.execute("SELECT * FROM profiles WHERE username = ?", (username,)).fetchone()
+            return self._profile(row) if row else None
+        finally:
+            conn.close()
+
+    def update_profile(self, user_id, fields):
+        cols = ", ".join(f"{k} = ?" for k in fields)
+        values = [int(v) if isinstance(v, bool) else v for v in fields.values()]
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute(f"UPDATE profiles SET {cols} WHERE id = ?", [*values, user_id])
+            row = conn.execute("SELECT * FROM profiles WHERE id = ?", (user_id,)).fetchone()
+        except sqlite3.IntegrityError as exc:
+            raise DuplicateError("username taken") from exc
+        finally:
+            conn.close()
+        if not row:
+            raise StoreError("profile not found")
+        return self._profile(row)
+
+    @staticmethod
+    def _paper(row):
+        r = dict(row)
+        r["verified"] = bool(r["verified"])
+        return {k: r.get(k) for k in PAPER_FIELDS}
+
+    def list_papers(self, user_id):
+        conn = self._connect()
+        try:
+            q = "SELECT * FROM papers WHERE user_id = ? ORDER BY year DESC, id DESC"
+            return [self._paper(r) for r in conn.execute(q, (user_id,))]
+        finally:
+            conn.close()
+
+    def add_paper(self, row):
+        data = {**row, "created_at": datetime.now(timezone.utc).isoformat()}
+        conn = self._connect()
+        try:
+            with conn:
+                cur = conn.execute(f"INSERT INTO papers ({', '.join(data)}) VALUES ({', '.join('?' * len(data))})",
+                                   [int(v) if isinstance(v, bool) else v for v in data.values()])
+            return self._paper(conn.execute("SELECT * FROM papers WHERE id = ?", (cur.lastrowid,)).fetchone())
+        except sqlite3.IntegrityError as exc:
+            raise DuplicateError("paper already listed") from exc
+        finally:
+            conn.close()
+
+    def delete_paper(self, user_id, paper_id):
+        conn = self._connect()
+        try:
+            with conn:
+                cur = conn.execute("DELETE FROM papers WHERE id = ? AND user_id = ?", (paper_id, user_id))
+            return cur.rowcount > 0
+        finally:
+            conn.close()
 
     def set_admin(self, user_id, is_admin=True):
         """Dev/test helper. In Supabase, set profiles.is_admin in the SQL editor instead."""

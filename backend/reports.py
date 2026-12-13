@@ -112,6 +112,43 @@ def _num(value, lo, hi, integer=False):
     return int(round(n)) if integer else round(n, 1)
 
 
+def _text(body, key):
+    v = body.get(key)
+    return v.strip() if isinstance(v, str) else ""
+
+
+def clean_venue(body, venue_ids, row, errors):
+    """venue_id from the list, or 'other' + venue_other. Writes row/errors in place."""
+    venue_id, venue_other = body.get("venue_id"), _text(body, "venue_other")
+    if venue_id == "other" or not venue_id:
+        if not 3 <= len(venue_other) <= 200:
+            errors["venue"] = "Pick a venue, or choose Other and type its name (3-200 characters)."
+        elif contains_profanity(venue_other):
+            errors["venue"] = "Please use the venue's real name."
+        row["venue_id"], row["venue_other"] = None, venue_other
+    elif venue_id in venue_ids:
+        row["venue_id"], row["venue_other"] = venue_id, None
+    else:
+        errors["venue"] = "Unknown venue."
+
+
+def clean_college(body, colleges, row, errors):
+    """college from the list, 'other' + college_other, or empty (None)."""
+    college, college_other = body.get("college"), _text(body, "college_other")
+    if college == "other":
+        if not 3 <= len(college_other) <= 150:
+            errors["college"] = "Type your college name (3-150 characters)."
+        elif contains_profanity(college_other):
+            errors["college"] = "Please use your college's real name."
+        row["college"] = college_other
+    elif college in colleges:
+        row["college"] = college
+    elif not college:
+        row["college"] = None
+    else:
+        errors["college"] = "Pick a college from the list, or Other."
+
+
 def validate_report(body, venue_ids, colleges, today=None):
     """Return (clean_row, errors). The row has no user_id/verified yet."""
     today = today or date.today()
@@ -119,16 +156,7 @@ def validate_report(body, venue_ids, colleges, today=None):
     if not isinstance(body, dict):
         return None, {"_": "Send a JSON body."}
 
-    venue_id = body.get("venue_id")
-    venue_other = (body.get("venue_other") or "").strip() if isinstance(body.get("venue_other"), str) else ""
-    if venue_id == "other" or not venue_id:
-        if not 3 <= len(venue_other) <= 200:
-            errors["venue"] = "Pick a venue, or choose Other and type its name (3-200 characters)."
-        row["venue_id"], row["venue_other"] = None, venue_other
-    elif venue_id in venue_ids:
-        row["venue_id"], row["venue_other"] = venue_id, None
-    else:
-        errors["venue"] = "Unknown venue."
+    clean_venue(body, venue_ids, row, errors)
 
     try:
         year = int(body.get("year"))
@@ -152,20 +180,7 @@ def validate_report(body, venue_ids, colleges, today=None):
     except ValueError:
         errors["fee_inr"] = "Fee must be between ₹0 and ₹5,00,000."
 
-    college = body.get("college")
-    college_other = (body.get("college_other") or "").strip() if isinstance(body.get("college_other"), str) else ""
-    if college == "other":
-        if not 3 <= len(college_other) <= 150:
-            errors["college"] = "Type your college name (3-150 characters)."
-        elif contains_profanity(college_other):
-            errors["college"] = "Please use your college's real name."
-        row["college"] = college_other
-    elif college in colleges:
-        row["college"] = college
-    elif not college:
-        row["college"] = None
-    else:
-        errors["college"] = "Pick a college from the list, or Other."
+    clean_college(body, colleges, row, errors)
 
     try:
         row.update({k: v for k, v in parse_link(body.get("link")).items() if k in ("link", "doi")})

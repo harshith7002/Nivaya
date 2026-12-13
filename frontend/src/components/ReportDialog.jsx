@@ -16,27 +16,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog.jsx";
 import Combobox from "@/components/Combobox.jsx";
+import Field from "@/components/Field.jsx";
 
 export const PENDING_REPORT_KEY = "nivaya:pendingReport";
 const OTHER = "other";
 const COMMENT_MAX = 300;
 const OUTCOME_LABELS = { accepted: "Accepted", rejected: "Rejected", withdrawn: "Withdrawn" };
-
-function Field({ id, label, hint, error, children }) {
-  return (
-    <div className="grid min-w-0 gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
-      {children}
-      {error ? (
-        <p className="text-xs text-destructive" role="alert">
-          {error}
-        </p>
-      ) : (
-        hint && <p className="text-xs text-muted-foreground">{hint}</p>
-      )}
-    </div>
-  );
-}
 
 function SignInPrompt({ venueId }) {
   const { signIn, enabled } = useAuth();
@@ -67,7 +52,7 @@ function SignInPrompt({ venueId }) {
 }
 
 function ReportForm({ initialVenueId, onDone }) {
-  const { token } = useAuth();
+  const { token, profile } = useAuth();
   const [opts, setOpts] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [form, setForm] = useState({
@@ -86,7 +71,17 @@ function ReportForm({ initialVenueId, onDone }) {
   const [status, setStatus] = useState({ state: "idle", msg: "" });
 
   useEffect(() => {
-    getReportOptions().then(setOpts, (e) => setLoadError(e.message));
+    getReportOptions().then((o) => {
+      setOpts(o);
+      // Start from the college saved on the profile, if any.
+      const saved = profile?.college;
+      if (saved) {
+        setForm((f) =>
+          f.college ? f : o.colleges.includes(saved) ? { ...f, college: saved } : { ...f, college: "other", college_other: saved }
+        );
+      }
+    }, (e) => setLoadError(e.message));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const venueOptions = useMemo(

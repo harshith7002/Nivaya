@@ -60,6 +60,29 @@ Outcome reports (Phase 1):
 - `GET /api/venues/stats?ids=a,b` returns aggregated stats per venue: acceptance rate (accepted ÷ accepted+rejected), median review weeks, median fee, the number of **Verified author** reports (DOI found doesn't count), and "N students from <college> published here" when a college has at least 2 acceptances. Numbers appear only once a venue has 3 visible reports. Stats are cached for 5 minutes, and the cache is cleared when a report is added or hidden. Comments and reporter identity are never included.
 - `GET /api/admin/reports` and `PATCH /api/admin/reports/<id>` with `{"hidden": true|false}` are admin-only (`profiles.is_admin`). Hidden reports drop out of the stats straight away, and nothing is deleted. The UI for this is at `/admin`.
 
+Profiles (Phase 2):
+- `PATCH /api/me` updates your own profile. You can send just the fields you're changing:
+  - `username`: 3-30 characters, `a-z 0-9 _`. Some names are reserved, and a taken name returns 409.
+  - `college` (or `other` + `college_other`), `branch` (or `other` + `branch_other`) and `grad_year`.
+  - `linkedin_url` and `github_url`. These are normalised to `https://www.linkedin.com/in/…` and `https://github.com/…`, and links to other sites are rejected.
+  - `is_private`, `hide_college` and `hide_rejected`.
+
+  Your name and photo always come from Google. The name isn't editable, because it's what we match against paper authors.
+- `GET /api/username-available?u=` (signed in) gives a live availability check for the settings page.
+- `GET/POST /api/me/papers` and `DELETE /api/me/papers/<id>` manage your own papers.
+  - A paper has a title, venue (or other), year, outcome and an optional DOI / IEEE Xplore / arXiv link. Links only, never PDFs.
+  - With a DOI, the title can be left empty and is filled in from Crossref.
+  - Papers get the same three verification levels as reports.
+  - The same DOI can't be listed twice, and a profile can have up to 50 papers.
+- `GET /api/profiles/<username>` returns the public profile. Privacy is enforced on the server:
+  - `hide_college` removes the college.
+  - `hide_rejected` drops rejected papers, and the counts with them.
+  - A private profile returns exactly the same 404 as a username that doesn't exist, so private profiles can't be discovered. The only exception is the owner, who sees their own private profile when signed in.
+  - Email, user id and admin flag are never included.
+- `GET /api/og/u/<username>.png` is a 1200×630 share card drawn with Pillow. It shows name, college (unless hidden), branch, year, paper counts and the latest accepted paper. Private or unknown profiles get the generic card from `/api/og/default.png`.
+
+The frontend has `/u/<username>` (the public page, with Share on LinkedIn / copy link) and `/settings` (profile form, privacy switches, add and remove papers). The account menu links to both.
+
 ## Run locally (Git Bash)
 
 You need Python 3.11+ and Node 20+. Use two terminals.
@@ -78,7 +101,7 @@ python app.py           # http://127.0.0.1:5000/api/health
 
 If you don't have a Groq key yet, run `FAKE_LLM=1 python app.py` to get placeholder keywords and outline instead.
 
-Tests: `python -m pytest -q`
+Tests: `python -m pytest -q` (backend). The Cloudflare worker has its own tests: `npm run test:worker` from `frontend/`.
 
 **Frontend (terminal 2)**
 
@@ -101,6 +124,7 @@ Without Supabase settings the app runs fine: the "Sign in" button is hidden, and
 1. **Create a project** at [supabase.com](https://supabase.com). The Mumbai (`ap-south-1`) region is closest to your users.
 2. **Create the tables.** Open **SQL Editor**, paste all of [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), and click **Run**. It creates `profiles`, `waitlist`, `outcome_reports` and `papers`, all with RLS on.
    Then run [`0002_report_verification.sql`](supabase/migrations/0002_report_verification.sql) the same way. It adds the `verification` column, and it must run **before** you deploy a backend that writes to that column. Existing reports marked `verified` become `doi_found`, because the old check only confirmed that the DOI exists.
+   Then run [`0003_profiles.sql`](supabase/migrations/0003_profiles.sql), again **before** deploying the Phase 2 backend. It adds `papers.verification`, a one-DOI-per-profile unique index and an index for Phase 3.
 3. **Copy the keys** from **Project Settings → API Keys**:
    - The Project URL goes in `SUPABASE_URL` (Render) and `VITE_SUPABASE_URL` (Cloudflare).
    - The publishable (or legacy anon) key goes in `VITE_SUPABASE_ANON_KEY` (Cloudflare).
@@ -170,7 +194,13 @@ On the free plan the service sleeps when idle, so the first request after a slee
      `VITE_*` values are baked into the JavaScript at build time, so redeploy after changing them.
 3. Under **Settings → Domains & Routes**, add `nivaya.xyz` and `www.nivaya.xyz`.
 
-`wrangler.jsonc` configures static assets (`./dist`) with `not_found_handling: "single-page-application"` so that `/app` works on refresh.
+`wrangler.jsonc` serves `./dist` as static assets with `not_found_handling: "single-page-application"`, so `/app` works on refresh. It also runs a small worker (`frontend/worker/index.js`) first, but only for two kinds of path:
+- **`/u/<username>`**: LinkedIn, WhatsApp and X don't run JavaScript. The worker fetches the profile from the backend (2.5 s timeout) and writes its Open Graph tags into `index.html`. If the backend is asleep or the profile is private, the page is served unchanged with the default tags.
+- **`/og/*.png`**: proxies the share image from the backend and caches it at Cloudflare's edge for an hour. Previews then keep loading while the Render free instance sleeps.
+
+The worker reads the backend URL from `vars.API_URL` in `wrangler.jsonc`. It isn't a secret. Set it to the same value as `VITE_API_URL`. `wrangler deploy` uses the value in the file, so change it there, not in the dashboard.
+
+To check how a profile link will look, paste it into LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/). That also refreshes LinkedIn's cache.
 
 ## Editing the data
 

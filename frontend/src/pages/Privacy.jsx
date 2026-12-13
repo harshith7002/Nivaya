@@ -19,6 +19,17 @@ export default function Privacy() {
             "acceptance rate at this venue"), and you choose what goes in them.
           </li>
           <li>
+            <strong>Your public profile</strong>, if you set one up: username, college, branch, graduation year,
+            LinkedIn and GitHub links, and the papers you list (title, venue, year, outcome and a DOI, IEEE Xplore or
+            arXiv link). This is public at nivaya.xyz/u/your-username, including your Google name and picture,
+            unless you make the profile private. You can also hide your college or rejected papers. We never
+            host PDFs.
+          </li>
+          <li>
+            <strong>DOI checks</strong>: when you add a DOI, we look it up on Crossref's public API (only the DOI is
+            sent) and compare the listed authors with your Google name to mark "Verified author".
+          </li>
+          <li>
             <strong>Waitlist emails</strong> you give us on the home page.
           </li>
           <li>

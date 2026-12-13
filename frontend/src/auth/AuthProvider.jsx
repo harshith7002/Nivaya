@@ -73,6 +73,7 @@ export function AuthProvider({ children }) {
     user: session?.user ?? null,
     token: session?.access_token ?? null,
     profile,
+    setProfile, // after PATCH /api/me, so the header menu and pages see the new username at once
     error,
     signIn,
     signOut,

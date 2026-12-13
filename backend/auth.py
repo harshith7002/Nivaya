@@ -88,6 +88,17 @@ def bearer_token():
     return None
 
 
+def optional_user():
+    """Verified claims if a valid bearer token was sent, else None (never raises)."""
+    token = bearer_token()
+    if not token:
+        return None
+    try:
+        return verify_token(token)
+    except AuthError:
+        return None
+
+
 def require_auth(fn):
     """Flask decorator: puts verified claims in g.user, or returns 401."""
 

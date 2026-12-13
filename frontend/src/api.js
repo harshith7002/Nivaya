@@ -97,5 +97,15 @@ export const adminSetHidden = (token, id, hidden) =>
   request("PATCH", `/api/admin/reports/${id}`, { token, body: { hidden } });
 
 export const getMe = (token) => get("/api/me", token);
+
+// ---------------------------------------------------------------- profiles (Phase 2)
+export const updateMe = (token, body) => request("PATCH", "/api/me", { token, body });
+export const checkUsername = (token, u) =>
+  request("GET", `/api/username-available?u=${encodeURIComponent(u)}`, { token });
+export const getProfile = (username, token) =>
+  request("GET", `/api/profiles/${encodeURIComponent(username)}`, { token });
+export const getMyPapers = (token) => request("GET", "/api/me/papers", { token });
+export const addPaper = (token, body) => request("POST", "/api/me/papers", { token, body });
+export const deletePaper = (token, id) => request("DELETE", `/api/me/papers/${id}`, { token });
 export const analyze = (payload) => post("/api/analyze", payload);
 export const joinWaitlist = (email) => post("/api/waitlist", { email });

@@ -26,7 +26,7 @@ export default function Combobox({ id, options, value, onChange, placeholder, se
           role="combobox"
           aria-expanded={open}
           aria-invalid={invalid || undefined}
-          className="h-9 w-full min-w-0 justify-between font-normal"
+          className="h-8 w-full min-w-0 justify-between font-normal"
         >
           <span className={cn("truncate", !selected && "text-muted-foreground")}>
             {selected ? selected.label : placeholder}

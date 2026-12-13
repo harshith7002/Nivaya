@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { LogOut, Settings, ShieldCheck, UserRound } from "lucide-react";
 import { useAuth } from "@/auth/AuthProvider.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.jsx";
@@ -62,6 +62,20 @@ export default function UserMenu() {
           <p className="truncate text-xs text-muted-foreground">{user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {profile?.username && (
+          <DropdownMenuItem asChild>
+            <Link to={`/u/${profile.username}`}>
+              <UserRound />
+              Your public profile
+            </Link>
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem asChild>
+          <Link to="/settings">
+            <Settings />
+            {profile?.username ? "Edit profile & papers" : "Set up your profile"}
+          </Link>
+        </DropdownMenuItem>
         {profile?.is_admin && (
           <DropdownMenuItem asChild>
             <Link to="/admin">
