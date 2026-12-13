@@ -1,6 +1,8 @@
 import { Link, Route, Routes } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import Terms from "./pages/Terms.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 
@@ -27,8 +29,22 @@ function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-100">
       <div className="mx-auto max-w-5xl px-4 py-6 text-xs text-slate-500">
-        Nivaya shows risk signals, not verdicts. Always confirm indexing, fees and deadlines on the venue's
-        official site. © {new Date().getFullYear()} nivaya.xyz
+        <p>
+          Nivaya shows risk signals, not verdicts. Always confirm indexing, fees and deadlines on the venue's
+          official site.
+        </p>
+        <nav aria-label="Legal" className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span>© {new Date().getFullYear()} nivaya.xyz</span>
+          <Link to="/privacy" className="hover:text-slate-800 hover:underline">
+            Privacy
+          </Link>
+          <Link to="/terms" className="hover:text-slate-800 hover:underline">
+            Terms
+          </Link>
+          <a href="mailto:support@nivaya.xyz" className="hover:text-slate-800 hover:underline">
+            support@nivaya.xyz
+          </a>
+        </nav>
       </div>
     </footer>
   );
@@ -42,6 +58,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<Tool />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route
             path="*"
             element={
