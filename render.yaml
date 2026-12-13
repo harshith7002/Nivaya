@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: nivaya-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # One worker so the in-memory per-IP rate limit is shared by all requests.
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GROQ_API_KEYS
+        sync: false # set in the Render dashboard, comma-separated
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: RATE_LIMIT_PER_HOUR
+        value: "10"
+      - key: ALLOWED_ORIGINS
+        value: https://nivaya.pages.dev
+      - key: DB_PATH
+        value: /tmp/nivaya.db
