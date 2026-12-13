@@ -87,3 +87,35 @@ def test_key_rotation_falls_back_on_429():
     rot_all_bad = llm.KeyRotator(["k1"])
     with pytest.raises(llm.LLMError):
         llm.chat_json("s", "u", rotator=rot_all_bad, post=fake_post)
+
+
+def test_reasoning_effort_and_ignores_reasoning_field():
+    seen = {}
+
+    class Resp:
+        status_code = 200
+
+        def json(self):
+            return {"choices": [{"message": {"content": '{"ok": true}', "reasoning": "thinking..."}}]}
+
+    def fake_post(url, headers, json, timeout):
+        seen.update(json)
+        return Resp()
+
+    rot = llm.KeyRotator(["k1"])
+    assert llm.chat_json("s", "u", rotator=rot, post=fake_post) == {"ok": True}
+    assert seen["reasoning_effort"] == "low"
+
+
+def test_404_logs_model_not_found(caplog):
+    class Resp:
+        status_code = 404
+
+    def fake_post(url, headers, json, timeout):
+        return Resp()
+
+    rot = llm.KeyRotator(["k1"])
+    with caplog.at_level("ERROR", logger="nivaya.llm"):
+        with pytest.raises(llm.LLMError, match="model not found"):
+            llm.chat_json("s", "u", rotator=rot, post=fake_post)
+    assert "model not found" in caplog.text.lower()

@@ -64,7 +64,10 @@ def create_app(venues=None, watchlist=None, rate_limit=None):
         try:
             extraction = llm.extract_keywords(idea, field)
         except llm.LLMError as exc:
-            log.warning("keyword extraction failed: %s", exc)
+            if "model not found" in str(exc):
+                log.error("Groq model not found: %s", exc)
+            else:
+                log.warning("keyword extraction failed: %s", exc)
             return err("Our AI service is busy. Please try again in a minute.", 503)
 
         matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues)

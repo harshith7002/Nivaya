@@ -28,7 +28,7 @@ def groq_keys():
     return keys
 
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 ALLOWED_ORIGINS = DEFAULT_ORIGINS + _split(os.getenv("ALLOWED_ORIGINS"))
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "10"))
 DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "nivaya.db"))

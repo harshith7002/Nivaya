@@ -6,11 +6,14 @@ The LLM is never asked for venues. Only two calls exist:
 """
 import itertools
 import json
+import logging
 import threading
 
 import requests
 
 import config
+
+log = logging.getLogger("nivaya.llm")
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 RETRYABLE = {429, 500, 502, 503, 504}
@@ -60,6 +63,7 @@ def chat_json(system, user, temperature=0.2, max_tokens=1500, rotator=None, post
         "temperature": temperature,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
+        "reasoning_effort": "low",
     }
     last_error = None
     for key in keys:
@@ -76,12 +80,16 @@ def chat_json(system, user, temperature=0.2, max_tokens=1500, rotator=None, post
         if resp.status_code in RETRYABLE or resp.status_code == 401:
             last_error = f"HTTP {resp.status_code}"
             continue
+        if resp.status_code == 404:
+            log.error("Groq model not found (HTTP 404): %s", config.GROQ_MODEL)
+            raise LLMError(f"Groq model not found (HTTP 404): {config.GROQ_MODEL}")
         if resp.status_code != 200:
             raise LLMError(f"Groq returned HTTP {resp.status_code}")
         try:
+            # Reasoning models may include a `reasoning` field on message; only parse `content`.
             content = resp.json()["choices"][0]["message"]["content"]
             return json.loads(content)
-        except (KeyError, IndexError, ValueError) as exc:
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
             raise LLMError("Groq returned malformed JSON") from exc
     raise LLMError(f"All Groq keys failed ({last_error})")
 
@@ -192,7 +200,7 @@ def extract_keywords(idea, field):
             return validate_extraction(chat_json(EXTRACT_SYSTEM, user, temperature=0.1, max_tokens=400))
         except LLMError as exc:
             last = exc
-            if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc):
+            if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc) or "model not found" in str(exc):
                 raise
     raise last
 
@@ -210,7 +218,7 @@ def generate_outline(idea, field, extraction):
             return validate_outline(chat_json(OUTLINE_SYSTEM, user, temperature=0.4, max_tokens=1800))
         except LLMError as exc:
             last = exc
-            if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc):
+            if "All Groq keys failed" in str(exc) or "No GROQ" in str(exc) or "model not found" in str(exc):
                 raise
     raise last
 

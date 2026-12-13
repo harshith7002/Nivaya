@@ -18,7 +18,7 @@ render.yaml
 ## How it works
 
 1. `POST /api/analyze` validates the input. The idea must be 50–1500 characters, and field, budget and timeline must each be one of the allowed values.
-2. **The LLM is only used to extract keywords.** Groq returns strict JSON with `domain`, `subdomains` and `keywords`. That output is checked against a schema and retried once if it doesn't match.
+2. **The LLM is only used to extract keywords.** Groq (`openai/gpt-oss-120b` by default) returns strict JSON with `domain`, `subdomains` and `keywords`. That output is checked against a schema and retried once if it doesn't match.
 3. **Matching uses only local data** (`matcher.py`):
    - Keywords are matched against each venue's `topics` as phrases and as tokens.
    - Venues are filtered by field and by budget.
