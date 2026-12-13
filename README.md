@@ -45,6 +45,17 @@ Other endpoints:
 - `POST /api/waitlist` saves an email.
 - `GET /api/me` needs `Authorization: Bearer <Supabase access token>`. It creates your profile on first sign-in and returns it. `/api/analyze` is rate-limited to 10 requests per hour per IP. CORS allows only `nivaya.xyz`, `www.nivaya.xyz`, `localhost:5173` and anything in `ALLOWED_ORIGINS`.
 
+Outcome reports (Phase 1):
+- `GET /api/report-options` returns the venue list, colleges (`backend/data/colleges.json`), outcomes and the allowed year range for the form.
+- `POST /api/reports` needs sign-in. It takes venue (or `other` + name), year, outcome, review weeks, total fee in ₹, college (or `other` + name), an optional DOI / IEEE Xplore / arXiv link and an optional comment of up to 300 characters.
+  - Each user can report once per venue per year. A repeat returns 409.
+  - The link must be a DOI, a DOI link on a known publisher, IEEE Xplore or arXiv. Other sites are rejected.
+  - If the DOI resolves on Crossref (`api.crossref.org/works/{doi}`), the report is **Verified**. Everything else is **Self-reported**. arXiv DOIs are registered with DataCite, not Crossref, so they stay self-reported.
+  - Comments can't contain links, and a profanity filter (English + Hinglish, `backend/profanity.py`) blocks abusive ones.
+  - Rate limits: 5 reports per hour per user and 10 per hour per IP. Failed validation doesn't count.
+- `GET /api/venues/stats?ids=a,b` returns aggregated stats per venue: acceptance rate (accepted ÷ accepted+rejected), median review weeks, median fee, verified count, and "N students from <college> published here" when a college has at least 2 acceptances. Numbers appear only once a venue has 3 visible reports. Stats are cached for 5 minutes, and the cache is cleared when a report is added or hidden. Comments and reporter identity are never included.
+- `GET /api/admin/reports` and `PATCH /api/admin/reports/<id>` with `{"hidden": true|false}` are admin-only (`profiles.is_admin`). Hidden reports drop out of the stats straight away, and nothing is deleted. The UI for this is at `/admin`.
+
 ## Run locally (Git Bash)
 
 You need Python 3.11+ and Node 20+. Use two terminals.
@@ -99,6 +110,16 @@ Without Supabase settings the app runs fine: the "Sign in" button is hidden, and
 6. **Token verification needs no extra setup** for new projects. They sign tokens with asymmetric keys, and the backend fetches the public keys automatically. Older projects on the legacy HS256 secret have two options:
    - Set `SUPABASE_JWT_SECRET` (from **Project Settings → JWT Keys**).
    - Leave it empty. The backend then checks each token with Supabase Auth, which is slightly slower.
+
+### Making yourself an admin
+
+Sign in on the site once so your profile exists. Then run this in the Supabase **SQL Editor**:
+
+```sql
+update profiles set is_admin = true where email = 'you@example.com';
+```
+
+"Moderate reports" then shows up in your account menu and links to `/admin`.
 
 ### Migrating old waitlist emails
 

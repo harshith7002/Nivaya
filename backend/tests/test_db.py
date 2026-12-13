@@ -78,3 +78,32 @@ def test_waitlist_endpoint_returns_503_when_store_down():
 def test_health_reports_storage(tmp_path):
     c = app_module.create_app(store=db.SqliteStore(str(tmp_path / "x.db"))).test_client()
     assert c.get("/api/health").json["storage"] == "sqlite"
+
+
+def test_supabase_add_report_and_duplicate():
+    saved = {"id": 7, "venue_id": "ieee-access", "year": 2026}
+    s = store([FakeResp(201, [saved]), FakeResp(409, {"code": "23505"})])
+    assert s.add_report({"venue_id": "ieee-access"}) == saved
+    assert "return=representation" in s.http.calls[0][2]["headers"]["Prefer"]
+    with pytest.raises(db.DuplicateError):
+        s.add_report({"venue_id": "ieee-access"})
+
+
+def test_supabase_reports_for_venues_filters_hidden():
+    s = store([FakeResp(200, [{"venue_id": "a", "outcome": "accepted"}])])
+    assert s.reports_for_venues(["a", "b-c"]) == [{"venue_id": "a", "outcome": "accepted"}]
+    params = s.http.calls[0][2]["params"]
+    assert params["hidden"] == "is.false" and params["venue_id"] == "in.(a,b-c)"
+    assert "comment" not in params["select"] and "user_id" not in params["select"]  # stats never read private fields
+    assert store([]).reports_for_venues([]) == []
+
+
+def test_supabase_hide_and_admin_list():
+    s = store([FakeResp(200, [{"id": 3, "hidden": True}]), FakeResp(200, []),
+               FakeResp(200, [{"id": 3, "profiles": {"email": "a@b.co", "full_name": "A"}}])])
+    assert s.set_report_hidden(3, True) == {"id": 3, "hidden": True}
+    method, url, kw = s.http.calls[0]
+    assert method == "PATCH" and url.endswith("outcome_reports?id=eq.3") and kw["json"] == {"hidden": True}
+    assert s.set_report_hidden(4, True) is None
+    rows = s.admin_list_reports(limit=5)
+    assert rows == [{"id": 3, "reporter_email": "a@b.co", "reporter_name": "A"}]

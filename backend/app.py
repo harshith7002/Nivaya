@@ -1,5 +1,7 @@
 import logging
 import re
+import time
+from datetime import date
 
 from flask import Flask, g, jsonify, request
 from flask_cors import CORS
@@ -10,14 +12,18 @@ import config
 import db
 import llm
 import matcher
+import reports
 import risk
 from ratelimit import RateLimiter
+
+STATS_TTL_SECONDS = 300
+VENUE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 
 log = logging.getLogger("nivaya")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 
 
-def create_app(venues=None, watchlist=None, rate_limit=None, store=None):
+def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic):
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -29,7 +35,15 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None):
     analyze_limiter = RateLimiter(limit)
     waitlist_limiter = RateLimiter(5)
     me_limiter = RateLimiter(120)
+    report_user_limiter = RateLimiter(5)    # per signed-in user, per hour
+    report_ip_limiter = RateLimiter(10)     # per IP, per hour
+    stats_limiter = RateLimiter(300)
+    admin_limiter = RateLimiter(600)
     store = store or db.make_store()
+    colleges = colleges if colleges is not None else reports.load_colleges()
+    college_set = set(colleges)
+    venue_by_id = {v["id"]: v for v in venues}
+    stats_cache = {}  # venue_id -> (expires_at, stats)
 
     def err(msg, status, **extra):
         return jsonify({"error": msg, **extra}), status
@@ -56,6 +70,112 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None):
             log.error("profile load failed: %s", exc)
             return err("Couldn't load your profile. Try again shortly.", 503)
         return jsonify({"profile": profile})
+
+    # ------------------------------------------------------------ outcome reports
+    @app.get("/api/report-options")
+    def report_options():
+        opts = sorted(({"id": v["id"], "name": v["name"], "type": v["type"]} for v in venues),
+                      key=lambda o: o["name"].lower())
+        return jsonify({"venues": opts, "colleges": colleges, "outcomes": list(reports.OUTCOMES),
+                        "min_year": 2000, "max_year": date.today().year})
+
+    @app.post("/api/reports")
+    @auth.require_auth
+    def create_report():
+        # Validate first so fixing a typo doesn't use up the rate limit.
+        row, errors = reports.validate_report(request.get_json(silent=True), venue_by_id, college_set)
+        if errors:
+            return err("Please fix the highlighted fields.", 400, fields=errors)
+        for limiter, key in ((report_user_limiter, f"u:{g.user['sub']}"), (report_ip_limiter, request.remote_addr or "?")):
+            ok, retry = limiter.hit(key)
+            if not ok:
+                return err("You've sent several reports recently. Try again later.", 429, retry_after=retry)
+        try:
+            store.ensure_profile(g.user)  # reports reference profiles
+            row["user_id"] = g.user["sub"]
+            row["verified"] = reports.verify_doi(row.get("doi"))
+            saved = store.add_report(row)
+        except db.DuplicateError:
+            return err(f"You've already reported this venue for {row['year']}. "
+                       "Email support@nivaya.xyz if you need to change it.", 409)
+        except db.StoreError as exc:
+            log.error("report insert failed: %s", exc)
+            return err("Couldn't save your report right now. Please try again.", 503)
+
+        if saved.get("venue_id"):
+            stats_cache.pop(saved["venue_id"], None)
+        public = {k: saved.get(k) for k in ("id", "venue_id", "venue_other", "year", "outcome", "verified")}
+        return jsonify({"report": public}), 201
+
+    @app.get("/api/venues/stats")
+    def venue_stats():
+        ok, retry = stats_limiter.hit(request.remote_addr or "unknown")
+        if not ok:
+            return err("Too many requests. Try again later.", 429, retry_after=retry)
+        ids = [i for i in (request.args.get("ids") or "").split(",") if i][:20]
+        ids = list(dict.fromkeys(i for i in ids if VENUE_ID_RE.match(i) and i in venue_by_id))
+        now = clock()
+        fresh = {i: stats_cache[i][1] for i in ids if i in stats_cache and stats_cache[i][0] > now}
+        missing = [i for i in ids if i not in fresh]
+        if missing:
+            try:
+                computed = reports.stats_by_venue(store.reports_for_venues(missing), missing)
+            except db.StoreError as exc:
+                log.error("stats read failed: %s", exc)
+                return err("Stats are unavailable right now.", 503)
+            for i, s in computed.items():
+                stats_cache[i] = (now + STATS_TTL_SECONDS, s)
+            fresh.update(computed)
+        return jsonify({"stats": fresh, "min_reports": reports.MIN_REPORTS_FOR_STATS})
+
+    def admin_profile():
+        """Return (profile, None) for admins, or (None, error_response)."""
+        ok, retry = admin_limiter.hit(f"u:{g.user['sub']}")
+        if not ok:
+            return None, err("Too many requests.", 429, retry_after=retry)
+        try:
+            profile = store.ensure_profile(g.user)
+        except db.StoreError:
+            return None, err("Couldn't check your account. Try again shortly.", 503)
+        if not profile.get("is_admin"):
+            return None, err("Admins only.", 403)
+        return profile, None
+
+    @app.get("/api/admin/reports")
+    @auth.require_auth
+    def admin_reports():
+        _, denied = admin_profile()
+        if denied:
+            return denied
+        try:
+            rows = store.admin_list_reports(limit=min(int(request.args.get("limit", 100)), 500))
+        except (ValueError, db.StoreError) as exc:
+            log.error("admin list failed: %s", exc)
+            return err("Couldn't load reports.", 503)
+        for r in rows:
+            r["venue_name"] = venue_by_id.get(r.get("venue_id"), {}).get("name") or r.get("venue_other")
+        return jsonify({"reports": rows})
+
+    @app.patch("/api/admin/reports/<int:report_id>")
+    @auth.require_auth
+    def admin_hide_report(report_id):
+        _, denied = admin_profile()
+        if denied:
+            return denied
+        body = request.get_json(silent=True) or {}
+        if not isinstance(body.get("hidden"), bool):
+            return err("Send {\"hidden\": true|false}.", 400)
+        try:
+            row = store.set_report_hidden(report_id, body["hidden"])
+        except db.StoreError as exc:
+            log.error("hide failed: %s", exc)
+            return err("Couldn't update the report.", 503)
+        if not row:
+            return err("Report not found.", 404)
+        if row.get("venue_id"):
+            stats_cache.pop(row["venue_id"], None)
+        log.info("admin %s set report %s hidden=%s", g.user["sub"], report_id, body["hidden"])
+        return jsonify({"report": {"id": row["id"], "hidden": row["hidden"]}})
 
     @app.post("/api/analyze")
     def analyze():

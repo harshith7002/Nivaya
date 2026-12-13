@@ -3,6 +3,7 @@ import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
 import Privacy from "./pages/Privacy.jsx";
 import Terms from "./pages/Terms.jsx";
+import Admin from "./pages/Admin.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/app" element={<Tool />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/admin" element={<Admin />} />
           <Route
             path="*"
             element={

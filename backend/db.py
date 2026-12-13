@@ -4,6 +4,10 @@ SQLite for local development when Supabase isn't configured.
 Both stores expose the same methods:
   add_waitlist(email) -> bool           True if added, False if already present
   ensure_profile(user) -> dict          create the profile row on first sign-in, return it
+  add_report(row) -> dict               raises DuplicateError for a 2nd report (same venue/year)
+  reports_for_venues(ids) -> [dict]     visible reports for those venue ids (stats only)
+  admin_list_reports(limit) -> [dict]   newest first, including hidden, with reporter email
+  set_report_hidden(id, hidden) -> dict|None
 """
 import logging
 import os
@@ -22,7 +26,18 @@ PROFILE_FIELDS = [
 ]
 
 
+REPORT_FIELDS = [
+    "id", "user_id", "venue_id", "venue_other", "year", "outcome", "review_weeks", "fee_inr", "college",
+    "doi", "link", "verified", "comment", "hidden", "created_at",
+]
+STATS_FIELDS = ["venue_id", "outcome", "review_weeks", "fee_inr", "college", "verified"]
+
+
 class StoreError(Exception):
+    pass
+
+
+class DuplicateError(StoreError):
     pass
 
 
@@ -81,6 +96,46 @@ class SupabaseStore:
             raise StoreError(f"profile read failed: HTTP {resp.status_code}")
         return resp.json()[0]
 
+    # ------------------------------------------------------------ reports
+    def add_report(self, row):
+        resp = self._call("POST", "outcome_reports", json=row, headers=self._headers("return=representation"))
+        if resp.status_code == 409:
+            raise DuplicateError("already reported")
+        if resp.status_code not in (200, 201):
+            raise StoreError(f"report insert failed: HTTP {resp.status_code}")
+        return resp.json()[0]
+
+    def reports_for_venues(self, venue_ids):
+        if not venue_ids:
+            return []
+        # ids are validated against venues.json ([a-z0-9-]) before they reach here.
+        params = {"select": ",".join(STATS_FIELDS), "hidden": "is.false",
+                  "venue_id": f"in.({','.join(venue_ids)})"}
+        resp = self._call("GET", "outcome_reports", params=params, headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"report read failed: HTTP {resp.status_code}")
+        return resp.json()
+
+    def admin_list_reports(self, limit=100):
+        params = {"select": ",".join(REPORT_FIELDS) + ",profiles(email,full_name)",
+                  "order": "created_at.desc", "limit": str(limit)}
+        resp = self._call("GET", "outcome_reports", params=params, headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"admin report list failed: HTTP {resp.status_code}")
+        rows = resp.json()
+        for r in rows:
+            p = r.pop("profiles", None) or {}
+            r["reporter_email"], r["reporter_name"] = p.get("email"), p.get("full_name")
+        return rows
+
+    def set_report_hidden(self, report_id, hidden):
+        resp = self._call("PATCH", f"outcome_reports?id=eq.{int(report_id)}", json={"hidden": bool(hidden)},
+                          headers=self._headers("return=representation"))
+        if resp.status_code != 200:
+            raise StoreError(f"report update failed: HTTP {resp.status_code}")
+        rows = resp.json()
+        return rows[0] if rows else None
+
 
 class SqliteStore:
     """Local development only. Mirrors the Supabase tables this phase uses."""
@@ -96,6 +151,16 @@ class SqliteStore:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS waitlist (id INTEGER PRIMARY KEY AUTOINCREMENT,"
             " email TEXT NOT NULL UNIQUE, source TEXT NOT NULL DEFAULT 'landing', created_at TEXT NOT NULL)"
+        )
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS outcome_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT NOT NULL,"
+            " venue_id TEXT, venue_other TEXT, year INTEGER NOT NULL, outcome TEXT NOT NULL, review_weeks REAL,"
+            " fee_inr INTEGER, college TEXT, doi TEXT, link TEXT, verified INTEGER NOT NULL DEFAULT 0, comment TEXT,"
+            " hidden INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL)"
+        )
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS outcome_reports_one_per_venue_year ON outcome_reports"
+            " (user_id, coalesce(venue_id, 'other:' || lower(venue_other)), year)"
         )
         cols = {r[1] for r in conn.execute("PRAGMA table_info(waitlist)")}
         if "source" not in cols:  # file created by the v1 schema
@@ -143,6 +208,66 @@ class SqliteStore:
         for k in ("is_private", "hide_college", "hide_rejected", "is_admin"):
             row[k] = bool(row[k])
         return {k: row.get(k) for k in PROFILE_FIELDS}
+
+    def set_admin(self, user_id, is_admin=True):
+        """Dev/test helper. In Supabase, set profiles.is_admin in the SQL editor instead."""
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute("UPDATE profiles SET is_admin = ? WHERE id = ?", (int(is_admin), user_id))
+        finally:
+            conn.close()
+
+    @staticmethod
+    def _report(row):
+        r = dict(row)
+        r["verified"], r["hidden"] = bool(r["verified"]), bool(r["hidden"])
+        return r
+
+    def add_report(self, row):
+        data = {**row, "created_at": datetime.now(timezone.utc).isoformat()}
+        cols = ", ".join(data)
+        conn = self._connect()
+        try:
+            with conn:
+                cur = conn.execute(f"INSERT INTO outcome_reports ({cols}) VALUES ({', '.join('?' * len(data))})",
+                                   [int(v) if isinstance(v, bool) else v for v in data.values()])
+            return self._report(conn.execute("SELECT * FROM outcome_reports WHERE id = ?",
+                                             (cur.lastrowid,)).fetchone())
+        except sqlite3.IntegrityError as exc:
+            raise DuplicateError("already reported") from exc
+        finally:
+            conn.close()
+
+    def reports_for_venues(self, venue_ids):
+        if not venue_ids:
+            return []
+        conn = self._connect()
+        try:
+            q = (f"SELECT {', '.join(STATS_FIELDS)} FROM outcome_reports WHERE hidden = 0"
+                 f" AND venue_id IN ({', '.join('?' * len(venue_ids))})")
+            return [self._report({**dict(r), "hidden": 0}) for r in conn.execute(q, list(venue_ids))]
+        finally:
+            conn.close()
+
+    def admin_list_reports(self, limit=100):
+        conn = self._connect()
+        try:
+            q = ("SELECT r.*, p.email AS reporter_email, p.full_name AS reporter_name FROM outcome_reports r"
+                 " LEFT JOIN profiles p ON p.id = r.user_id ORDER BY r.id DESC LIMIT ?")
+            return [self._report(r) for r in conn.execute(q, (limit,))]
+        finally:
+            conn.close()
+
+    def set_report_hidden(self, report_id, hidden):
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute("UPDATE outcome_reports SET hidden = ? WHERE id = ?", (int(bool(hidden)), report_id))
+            row = conn.execute("SELECT * FROM outcome_reports WHERE id = ?", (report_id,)).fetchone()
+            return self._report(row) if row else None
+        finally:
+            conn.close()
 
 
 def make_store():

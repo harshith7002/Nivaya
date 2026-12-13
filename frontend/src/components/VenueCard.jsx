@@ -1,4 +1,7 @@
+import { Megaphone } from "lucide-react";
 import RiskBadge from "./RiskBadge.jsx";
+import VenueStats from "./VenueStats.jsx";
+import { Button } from "@/components/ui/button.jsx";
 
 const TYPE_LABEL = { conference: "Conference", journal: "Journal", proceedings_series: "Proceedings series" };
 
@@ -18,7 +21,7 @@ function fitLabel(rank, score) {
   return { label: "Possible fit", cls: "text-slate-600" };
 }
 
-export default function VenueCard({ v, rank }) {
+export default function VenueCard({ v, rank, stats, onReport }) {
   const fit = fitLabel(rank, v.match_score);
   const sel = SELECTIVITY_META[v.selectivity] || SELECTIVITY_META.realistic;
   return (
@@ -63,6 +66,8 @@ export default function VenueCard({ v, rank }) {
         )}
       </dl>
 
+      <VenueStats stats={stats} />
+
       <details className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-sm" open={v.risk.level === "red"}>
         <summary className="cursor-pointer font-medium text-slate-700">Why this badge?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600">
@@ -78,16 +83,24 @@ export default function VenueCard({ v, rank }) {
         <p className="mt-2 text-xs text-slate-500">Risk signals only. Verify on the official site.</p>
       </details>
 
-      {v.url && (
-        <a
-          href={v.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent-600 hover:underline"
-        >
-          {v.url_kind === "search" ? "See past editions" : "Official site"} ↗
-        </a>
-      )}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        {v.url && (
+          <a
+            href={v.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm font-medium text-accent-600 hover:underline"
+          >
+            {v.url_kind === "search" ? "See past editions" : "Official site"} ↗
+          </a>
+        )}
+        {onReport && (
+          <Button variant="ghost" size="sm" onClick={() => onReport(v.id)} className="-mx-2 text-slate-600">
+            <Megaphone />
+            Published here? Report your result
+          </Button>
+        )}
+      </div>
     </article>
   );
 }

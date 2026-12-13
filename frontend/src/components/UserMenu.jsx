@@ -1,4 +1,5 @@
-import { LogOut } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LogOut, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/auth/AuthProvider.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.jsx";
@@ -61,6 +62,14 @@ export default function UserMenu() {
           <p className="truncate text-xs text-muted-foreground">{user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {profile?.is_admin && (
+          <DropdownMenuItem asChild>
+            <Link to="/admin">
+              <ShieldCheck />
+              Moderate reports
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={signOut}>
           <LogOut />
           Sign out

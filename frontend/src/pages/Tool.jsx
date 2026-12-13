@@ -1,5 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { analyze } from "../api.js";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Megaphone } from "lucide-react";
+import { analyze, getVenueStats } from "../api.js";
+import { useAuth } from "@/auth/AuthProvider.jsx";
+import { Button } from "@/components/ui/button.jsx";
+import ReportDialog, { PENDING_REPORT_KEY } from "@/components/ReportDialog.jsx";
 import VenueCard from "../components/VenueCard.jsx";
 import OutlineView, { useCopy } from "../components/OutlineView.jsx";
 import { RISK } from "../components/RiskBadge.jsx";
@@ -25,6 +29,24 @@ const TIMELINES = [
 ];
 const MIN = 50;
 const MAX = 1500;
+// Keeps the last result across the Google sign-in redirect (same tab only).
+const LAST_RESULT_KEY = "nivaya:lastResult";
+
+function readSession(key) {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) || "null");
+  } catch {
+    return null;
+  }
+}
+function writeSession(key, value) {
+  try {
+    if (value == null) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage full or blocked: not critical */
+  }
+}
 
 function Pills({ name, options, value, onChange }) {
   return (
@@ -88,13 +110,17 @@ function Loading() {
 }
 
 export default function Tool() {
-  const [idea, setIdea] = useState("");
-  const [field, setField] = useState("CS");
-  const [budget, setBudget] = useState("any");
-  const [timeline, setTimeline] = useState(3);
+  const [saved] = useState(() => readSession(LAST_RESULT_KEY));
+  const [idea, setIdea] = useState(saved?.idea ?? "");
+  const [field, setField] = useState(saved?.field ?? "CS");
+  const [budget, setBudget] = useState(saved?.budget ?? "any");
+  const [timeline, setTimeline] = useState(saved?.timeline ?? 3);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(saved?.result ?? null);
+  const [stats, setStats] = useState({});
+  const [report, setReport] = useState({ open: false, venueId: null });
+  const { user } = useAuth();
   const [realisticFirst, setRealisticFirst] = useState(true);
   const [copied, copy] = useCopy();
   const resultsRef = useRef(null);
@@ -111,6 +137,7 @@ export default function Tool() {
     try {
       const data = await analyze({ idea: idea.trim(), field, budget, timeline_months: timeline });
       setResult(data);
+      writeSession(LAST_RESULT_KEY, { result: data, idea, field, budget, timeline });
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } catch (err) {
       const fieldMsgs = err.fields ? Object.values(err.fields).join(" ") : "";
@@ -119,6 +146,26 @@ export default function Tool() {
       setLoading(false);
     }
   }
+
+  const venueIds = result ? result.venues.map((v) => v.id).join(",") : "";
+  const loadStats = useCallback(() => {
+    if (!venueIds) return;
+    getVenueStats(venueIds.split(","))
+      .then((d) => setStats(d.stats || {}))
+      .catch(() => setStats({})); // stats are a bonus; never block results
+  }, [venueIds]);
+  useEffect(loadStats, [loadStats]);
+
+  // Back from Google sign-in with a report in progress: reopen the form.
+  useEffect(() => {
+    const pending = user && readSession(PENDING_REPORT_KEY);
+    if (pending) {
+      writeSession(PENDING_REPORT_KEY, null);
+      setReport({ open: true, venueId: pending === "other" ? null : pending });
+    }
+  }, [user]);
+
+  const openReport = (venueId = null) => setReport({ open: true, venueId });
 
   const displayedVenues = result
     ? realisticFirst
@@ -246,7 +293,7 @@ export default function Tool() {
           {displayedVenues.length ? (
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {displayedVenues.map((v, i) => (
-                <VenueCard key={v.id} v={v} rank={i + 1} />
+                <VenueCard key={v.id} v={v} rank={i + 1} stats={stats[v.id]} onReport={openReport} />
               ))}
             </div>
           ) : (
@@ -255,11 +302,31 @@ export default function Tool() {
             </p>
           )}
 
+          <div className="mt-6 flex flex-col items-start gap-3 rounded-xl border border-dashed border-slate-300 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-medium text-slate-900">Published somewhere already?</p>
+              <p className="text-sm text-slate-600">
+                Report your result, accepted or not. It helps the next student pick a venue with real numbers.
+              </p>
+            </div>
+            <Button variant="outline" size="lg" onClick={() => openReport(null)} className="shrink-0">
+              <Megaphone />
+              Report your result
+            </Button>
+          </div>
+
           <div className="mt-10">
             <OutlineView outline={result.outline} markdown={result.outline_markdown} />
           </div>
         </section>
       )}
+
+      <ReportDialog
+        open={report.open}
+        venueId={report.venueId}
+        onOpenChange={(open) => setReport((r) => ({ ...r, open }))}
+        onReported={loadStats}
+      />
     </div>
   );
 }
