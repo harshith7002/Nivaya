@@ -7,13 +7,23 @@ Nivaya ([nivaya.xyz](https://nivaya.xyz)) is a paper-publication copilot for Ind
 - Google Scholar queries for your literature review.
 
 ```
-frontend/   React + Vite + Tailwind  → Cloudflare Workers
-backend/    Flask (Python 3.11)       → Render
+frontend/   React + Vite + Tailwind + shadcn/ui  → Cloudflare Workers
+backend/    Flask (Python 3.11)                  → Render
   data/venues.json     curated venue list (edit by hand)
   data/watchlist.json  predatory publishers/domains/patterns (edit by hand)
-  scripts/fetch_wikicfp.py  CFP-deadline ingestion stub (not used in v1)
+  auth.py              verifies Supabase sign-in tokens (JWTs)
+  db.py                Supabase storage (SQLite fallback for local dev)
+  scripts/fetch_wikicfp.py    CFP-deadline ingestion stub (not used yet)
+  scripts/migrate_waitlist.py copies old SQLite waitlist emails into Supabase
+supabase/migrations/   SQL to run in the Supabase SQL Editor
 render.yaml
 ```
+
+Data lives in **Supabase**, which gives Postgres and Auth on a free plan:
+
+- **Sign-in is Google only.** The browser uses the Supabase publishable (anon) key just to sign in.
+- **Every API call goes to Flask.** Flask verifies the user's token and reads and writes the database with the secret (service) key.
+- **The browser can't touch the tables directly.** Row Level Security is on for every table and no policies are defined, so the publishable key can't read or write any table even if someone uses it outside the app.
 
 ## How it works
 
@@ -30,7 +40,10 @@ render.yaml
    - **Green**: verified, indexed and from a known publisher.
 5. A second LLM call (`openai/gpt-oss-120b` by default) writes the outline and the 5 Scholar queries.
 
-Other endpoints: `GET /api/health` and `POST /api/waitlist` (stores emails in SQLite). `/api/analyze` is rate-limited to 10 requests per hour per IP. CORS allows only `nivaya.xyz`, `www.nivaya.xyz`, `localhost:5173` and anything in `ALLOWED_ORIGINS`.
+Other endpoints:
+- `GET /api/health` reports `storage: supabase|sqlite` and whether auth is configured.
+- `POST /api/waitlist` saves an email.
+- `GET /api/me` needs `Authorization: Bearer <Supabase access token>`. It creates your profile on first sign-in and returns it. `/api/analyze` is rate-limited to 10 requests per hour per IP. CORS allows only `nivaya.xyz`, `www.nivaya.xyz`, `localhost:5173` and anything in `ALLOWED_ORIGINS`.
 
 ## Run locally (Git Bash)
 
@@ -58,7 +71,47 @@ Tests: `python -m pytest -q`
 cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
-In dev, Vite proxies `/api` to `127.0.0.1:5000`, so you don't need any frontend env vars.
+In dev, Vite proxies `/api` to `127.0.0.1:5000`, so you don't need `VITE_API_URL`.
+
+**Sign-in locally**
+
+Without Supabase settings the app runs fine: the "Sign in" button is hidden, and the waitlist goes to `backend/nivaya.db`. To test Google sign-in locally:
+
+1. Put `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` in `backend/.env`.
+2. Create `frontend/.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+3. Restart both servers.
+
+## Supabase setup (one time)
+
+1. **Create a project** at [supabase.com](https://supabase.com). The Mumbai (`ap-south-1`) region is closest to your users.
+2. **Create the tables.** Open **SQL Editor**, paste all of [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), and click **Run**. It creates `profiles`, `waitlist`, `outcome_reports` and `papers`, all with RLS on.
+3. **Copy the keys** from **Project Settings → API Keys**:
+   - The Project URL goes in `SUPABASE_URL` (Render) and `VITE_SUPABASE_URL` (Cloudflare).
+   - The publishable (or legacy anon) key goes in `VITE_SUPABASE_ANON_KEY` (Cloudflare).
+   - The secret (or legacy service_role) key goes in `SUPABASE_SERVICE_KEY` (**Render only**). Never put it in the frontend or in git.
+4. **Turn on Google sign-in.**
+   - In Google Cloud Console, go to **APIs & Services → Credentials → Create credentials → OAuth client ID**. Choose **Web application**, and add the authorized redirect URI `https://<project-ref>.supabase.co/auth/v1/callback`.
+   - In Supabase, go to **Authentication → Sign In / Providers → Google**. Turn it on and paste the client ID and secret.
+   - In the same Providers list, turn off **Email** so Google is the only way to sign in.
+5. **Set the redirect URLs.** In **Authentication → URL Configuration**:
+   - Site URL: `https://nivaya.xyz`
+   - Redirect URLs: `https://nivaya.xyz/**`, `https://www.nivaya.xyz/**`, `http://localhost:5173/**` and your `*.workers.dev` URL.
+6. **Token verification needs no extra setup** for new projects. They sign tokens with asymmetric keys, and the backend fetches the public keys automatically. Older projects on the legacy HS256 secret have two options:
+   - Set `SUPABASE_JWT_SECRET` (from **Project Settings → JWT Keys**).
+   - Leave it empty. The backend then checks each token with Supabase Auth, which is slightly slower.
+
+### Migrating old waitlist emails
+
+If you have a `backend/nivaya.db` from before Supabase, copy its emails over. Run these from `backend/` with the Supabase variables in `.env`. The migration is safe to re-run, because duplicates are skipped.
+
+```bash
+python scripts/migrate_waitlist.py nivaya.db --dry-run
+```
+```bash
+python scripts/migrate_waitlist.py nivaya.db
+```
+
+The old Render `/tmp/nivaya.db` was wiped on every deploy, so download any emails you still need from it before you switch.
 
 ## Deploy
 
@@ -66,13 +119,14 @@ In dev, Vite proxies `/api` to `127.0.0.1:5000`, so you don't need any frontend 
 
 1. Push this repo to GitHub.
 2. In Render, go to **New → Blueprint**, pick the repo, and it will read `render.yaml`.
-3. Set `GROQ_API_KEYS` in the service's **Environment** tab.
+3. In the service's **Environment** tab, set:
+   - `GROQ_API_KEYS`
+   - `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`
+   - `SUPABASE_JWT_SECRET`, only for legacy HS256 projects
 4. Once your Workers URL is known, set `ALLOWED_ORIGINS` to it, comma-separated with any others.
-5. Check `https://<service>.onrender.com/api/health`.
+5. Check `https://<service>.onrender.com/api/health`. It should show `"storage": "supabase"`. If it shows `sqlite`, the Supabase variables are missing and the logs will show an error.
 
-Limitations on the free plan:
-- The service sleeps when idle. The first request after a sleep can take about 50 s, and the UI tells users this.
-- The disk is wiped on each redeploy and restart, so **waitlist emails in `/tmp/nivaya.db` are not durable**. Before you rely on the waitlist, either add a Render persistent disk (paid) and set `DB_PATH=/var/data/nivaya.db`, or move it to a hosted database.
+On the free plan the service sleeps when idle, so the first request after a sleep can take about 50 s. The UI tells users this. All data is in Supabase, so redeploys no longer lose anything.
 
 ### Frontend on Cloudflare Workers
 
@@ -81,7 +135,13 @@ Limitations on the free plan:
    - Root directory: `frontend`
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
-   - Environment variables: `VITE_API_URL=https://<service>.onrender.com` and `NODE_VERSION=20`
+   - Build variables:
+     - `VITE_API_URL=https://<service>.onrender.com`
+     - `VITE_SUPABASE_URL`
+     - `VITE_SUPABASE_ANON_KEY` (the publishable key)
+     - `NODE_VERSION=20`
+
+     `VITE_*` values are baked into the JavaScript at build time, so redeploy after changing them.
 3. Under **Settings → Domains & Routes**, add `nivaya.xyz` and `www.nivaya.xyz`.
 
 `wrangler.jsonc` configures static assets (`./dist`) with `not_found_handling: "single-page-application"` so that `/app` works on refresh.

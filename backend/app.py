@@ -1,10 +1,11 @@
 import logging
 import re
 
-from flask import Flask, jsonify, request
+from flask import Flask, g, jsonify, request
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 
+import auth
 import config
 import db
 import llm
@@ -16,7 +17,7 @@ log = logging.getLogger("nivaya")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 
 
-def create_app(venues=None, watchlist=None, rate_limit=None):
+def create_app(venues=None, watchlist=None, rate_limit=None, store=None):
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -27,13 +28,34 @@ def create_app(venues=None, watchlist=None, rate_limit=None):
     limit = rate_limit or config.RATE_LIMIT_PER_HOUR
     analyze_limiter = RateLimiter(limit)
     waitlist_limiter = RateLimiter(5)
+    me_limiter = RateLimiter(120)
+    store = store or db.make_store()
 
     def err(msg, status, **extra):
         return jsonify({"error": msg, **extra}), status
 
     @app.get("/api/health")
     def health():
-        return jsonify({"status": "ok", "venues": len(venues), "llm_configured": bool(config.groq_keys()) or config.FAKE_LLM})
+        return jsonify({
+            "status": "ok",
+            "venues": len(venues),
+            "llm_configured": bool(config.groq_keys()) or config.FAKE_LLM,
+            "storage": store.kind,
+            "auth_configured": bool(config.SUPABASE_URL),
+        })
+
+    @app.get("/api/me")
+    @auth.require_auth
+    def me():
+        ok, retry = me_limiter.hit(request.remote_addr or "unknown")
+        if not ok:
+            return err("Too many requests. Try again later.", 429, retry_after=retry)
+        try:
+            profile = store.ensure_profile(g.user)
+        except db.StoreError as exc:
+            log.error("profile load failed: %s", exc)
+            return err("Couldn't load your profile. Try again shortly.", 503)
+        return jsonify({"profile": profile})
 
     @app.post("/api/analyze")
     def analyze():
@@ -118,7 +140,11 @@ def create_app(venues=None, watchlist=None, rate_limit=None):
         email = (body.get("email") or "").strip().lower() if isinstance(body.get("email"), str) else ""
         if len(email) > 254 or not EMAIL_RE.match(email):
             return err("Enter a valid email address.", 400)
-        added = db.add_waitlist(email)
+        try:
+            added = store.add_waitlist(email)
+        except db.StoreError as exc:
+            log.error("waitlist insert failed: %s", exc)
+            return err("Couldn't save your email right now. Please try again.", 503)
         return jsonify({"ok": True, "already": not added})
 
     @app.errorhandler(413)

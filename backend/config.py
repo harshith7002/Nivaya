@@ -33,7 +33,18 @@ GROQ_EXTRACT_MODEL = os.getenv("GROQ_EXTRACT_MODEL", "openai/gpt-oss-20b")
 GROQ_OUTLINE_MODEL = os.getenv("GROQ_OUTLINE_MODEL", GROQ_MODEL)
 ALLOWED_ORIGINS = DEFAULT_ORIGINS + _split(os.getenv("ALLOWED_ORIGINS"))
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "10"))
-DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "nivaya.db"))
+DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "nivaya.db"))  # local-dev fallback only
+
+# Supabase. When SUPABASE_URL + SUPABASE_SERVICE_KEY are set, all persistence goes to Supabase
+# Postgres; otherwise a local SQLite file (DB_PATH) is used for development.
+SUPABASE_URL = (os.getenv("SUPABASE_URL") or "").rstrip("/")
+SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY") or ""
+# Only needed for older projects that still sign user JWTs with the legacy HS256 secret.
+SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET") or ""
+
+
+def supabase_configured():
+    return bool(SUPABASE_URL and SUPABASE_SERVICE_KEY)
 FAKE_LLM = os.getenv("FAKE_LLM", "0") == "1"
 
 FIELDS = ["CS", "ECE", "EEE", "IT", "Mech", "Civil", "Other"]

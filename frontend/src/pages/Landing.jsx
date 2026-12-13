@@ -46,7 +46,7 @@ const FAQ = [
   },
   {
     q: "Do you store my project idea?",
-    a: "No. Your idea is sent to our AI provider (Groq) to extract keywords and write the outline, and it isn't saved in our database. We only store emails people give us for the waitlist.",
+    a: "No. Your idea is sent to our AI provider (Groq) to extract keywords and write the outline, and it isn't saved in our database. We store waitlist emails and, if you sign in with Google, your name, email and profile picture.",
   },
 ];
 

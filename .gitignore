@@ -21,3 +21,6 @@ frontend/.env.local
 Thumbs.db
 .vscode/
 .idea/
+
+# Playwright MCP screenshots/snapshots
+.playwright-mcp/

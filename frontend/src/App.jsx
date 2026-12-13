@@ -1,6 +1,8 @@
 import { Link, Route, Routes } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
+import { Button } from "@/components/ui/button.jsx";
+import UserMenu from "@/components/UserMenu.jsx";
 
 function Header() {
   return (
@@ -10,12 +12,12 @@ function Header() {
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           Nivaya
         </Link>
-        <Link
-          to="/app"
-          className="rounded-lg bg-accent-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-700"
-        >
-          Find venues
-        </Link>
+        <div className="flex items-center gap-2">
+          <Button asChild size="lg">
+            <Link to="/app">Find venues</Link>
+          </Button>
+          <UserMenu />
+        </div>
       </div>
     </header>
   );

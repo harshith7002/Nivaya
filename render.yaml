@@ -23,5 +23,10 @@ services:
         value: "10"
       - key: ALLOWED_ORIGINS
         value: https://nivaya.pages.dev
-      - key: DB_PATH
-        value: /tmp/nivaya.db
+      # Supabase (Postgres + Auth). Set the values in the Render dashboard; never commit them.
+      - key: SUPABASE_URL
+        sync: false # https://<project-ref>.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false # secret / service_role key: backend only, bypasses RLS
+      - key: SUPABASE_JWT_SECRET
+        sync: false # optional: only for projects still on the legacy HS256 JWT secret
