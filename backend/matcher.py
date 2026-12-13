@@ -170,6 +170,8 @@ def match_venues(extraction, field, budget, timeline_months, venues=None, today=
 
 
 def deadline_label(venue):
+    if venue.get("type") == "journal":
+        return "Rolling submissions"
     months = venue.get("typical_deadline_months") or []
     if not months:
         return "Check site"

@@ -79,13 +79,15 @@ def test_deadline_month_window():
 
 def test_deadline_label_never_invents_dates():
     assert matcher.deadline_label({"typical_deadline_months": []}) == "Check site"
+    assert matcher.deadline_label({"type": "journal", "typical_deadline_months": []}) == "Rolling submissions"
     assert "Mar" in matcher.deadline_label({"typical_deadline_months": [3]})
 
 
 def test_real_dataset_loads_and_matches():
     vs = matcher.load_venues()
-    assert 60 <= len(vs) <= 100
+    assert 100 <= len(vs) <= 150
     for v in vs:
         assert v["typical_deadline_months"] == [] or all(1 <= m <= 12 for m in v["typical_deadline_months"])
+        assert v.get("selectivity") in {"reach", "realistic", "safe"}
     res = matcher.match_venues(EXTRACTION, "CS", "any", 6, venues=vs)
     assert 5 <= len(res) <= 8

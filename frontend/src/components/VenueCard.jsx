@@ -2,13 +2,31 @@ import RiskBadge from "./RiskBadge.jsx";
 
 const TYPE_LABEL = { conference: "Conference", journal: "Journal", proceedings_series: "Proceedings series" };
 
+const SELECTIVITY_META = {
+  reach: { label: "Reach", cls: "bg-amber-50 text-amber-800 border-amber-200" },
+  realistic: { label: "Realistic", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+  safe: { label: "Safe", cls: "bg-sky-50 text-sky-800 border-sky-200" },
+};
+
+function fitLabel(rank, score) {
+  if (score >= 55 || (rank <= 2 && score >= 40)) {
+    return { label: "Strong fit", cls: "text-emerald-700" };
+  }
+  if (score >= 30 || rank <= 5) {
+    return { label: "Good fit", cls: "text-accent-700" };
+  }
+  return { label: "Possible fit", cls: "text-slate-600" };
+}
+
 export default function VenueCard({ v, rank }) {
+  const fit = fitLabel(rank, v.match_score);
+  const sel = SELECTIVITY_META[v.selectivity] || SELECTIVITY_META.realistic;
   return (
     <article className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <RiskBadge level={v.risk.level} />
-        <span className="text-xs font-medium text-slate-500">
-          #{rank} · {v.match_score}% match
+        <span className={`text-xs font-medium ${fit.cls}`}>
+          #{rank} · {fit.label}
         </span>
       </div>
 
@@ -18,6 +36,9 @@ export default function VenueCard({ v, rank }) {
       </p>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
+        <span className={`rounded-md border px-2 py-0.5 text-xs font-medium ${sel.cls}`}>
+          {sel.label}
+        </span>
         {v.indexing.length ? (
           v.indexing.map((i) => (
             <span key={i} className="rounded-md bg-accent-50 px-2 py-0.5 text-xs font-medium text-accent-700">
@@ -45,6 +66,7 @@ export default function VenueCard({ v, rank }) {
       <details className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-sm" open={v.risk.level === "red"}>
         <summary className="cursor-pointer font-medium text-slate-700">Why this badge?</summary>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-slate-600">
+          <li key="score">Match score: {v.match_score}%</li>
           {v.risk.reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}

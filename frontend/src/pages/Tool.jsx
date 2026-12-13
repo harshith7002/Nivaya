@@ -95,6 +95,7 @@ export default function Tool() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
+  const [realisticFirst, setRealisticFirst] = useState(true);
   const [copied, copy] = useCopy();
   const resultsRef = useRef(null);
 
@@ -119,7 +120,15 @@ export default function Tool() {
     }
   }
 
-  const summary = result ? buildSummary(result) : "";
+  const displayedVenues = result
+    ? realisticFirst
+      ? [
+          ...result.venues.filter((v) => v.selectivity !== "reach"),
+          ...result.venues.filter((v) => v.selectivity === "reach"),
+        ]
+      : result.venues
+    : [];
+  const summary = result ? buildSummary({ ...result, venues: displayedVenues }) : "";
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
@@ -221,11 +230,22 @@ export default function Tool() {
             ))}
           </div>
 
-          <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{result.disclaimer}</p>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{result.disclaimer}</p>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 select-none">
+              <input
+                type="checkbox"
+                checked={realisticFirst}
+                onChange={(e) => setRealisticFirst(e.target.checked)}
+                className="h-4 w-4 rounded border-slate-300 text-accent-600 focus:ring-accent-500"
+              />
+              Show realistic options first
+            </label>
+          </div>
 
-          {result.venues.length ? (
+          {displayedVenues.length ? (
             <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {result.venues.map((v, i) => (
+              {displayedVenues.map((v, i) => (
                 <VenueCard key={v.id} v={v} rank={i + 1} />
               ))}
             </div>

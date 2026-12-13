@@ -85,6 +85,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None):
                 "url": v.get("url"),
                 "url_kind": v.get("url_kind", "official"),
                 "notes": v.get("notes", ""),
+                "selectivity": v.get("selectivity", "realistic"),
                 "match_score": m["match_score"],
                 "matched_keywords": m["matched_keywords"],
                 "fit_notes": m["fit_notes"],

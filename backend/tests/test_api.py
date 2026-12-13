@@ -38,6 +38,7 @@ def test_analyze_shape(client):
     assert 5 <= len(d["venues"]) <= 8
     v = d["venues"][0]
     assert v["risk"]["level"] in {"green", "yellow", "red"} and v["risk"]["reasons"]
+    assert v["selectivity"] in {"reach", "realistic", "safe"}
     assert len(d["outline"]["scholar_queries"]) == 5
 
 
