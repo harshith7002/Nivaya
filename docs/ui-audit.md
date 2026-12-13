@@ -152,3 +152,44 @@ The four filters on `/explore` are 32px-tall dropdowns two to a row, so they're 
 3. Loading, empty and error states written by a person, with skeletons that match the final layout.
 4. 44px targets on phones.
 5. Replacing the 3-step cards with a real annotated result.
+
+## Step 2: two directions
+
+Both mocks use the same draft copy, the same real numbers and the same sample venue (IEEE INDICON). The only difference is the design. They're dev-only pages at `/_mock/a` and `/_mock/b`, and production builds don't include them. Screenshots are in [`ui-audit/directions/`](ui-audit/directions/).
+
+| | A: Academic editorial | B: Precise tool |
+| --- | --- | --- |
+| 1280 | ![A at 1280](ui-audit/directions/a-1280.png) | ![B at 1280](ui-audit/directions/b-1280.png) |
+| 375 | ![A at 375](ui-audit/directions/a-375.png) | ![B at 375](ui-audit/directions/b-375.png) |
+
+### A: Academic editorial
+
+- **Type:** Source Serif 4 for headings, venue names and numbers; Instrument Sans for body text.
+  - Labels are small caps with letter-spacing, like a journal's section heads.
+- **Colour:** paper off-white background (`#faf7f0`), ink navy text, saffron only for the main button and the footnote numbers.
+- **The result card is a catalogue record.**
+  - A heavy rule on top, a dotted-rule definition list (Indexed in / Fees / Deadline / Students say), and the reasons as numbered footnotes under "Why we say low risk".
+  - It ends with a citation-style italic line: checked date, source, "signals, not a verdict".
+- **Feel:** a university library or a good journal website. Calm and trustworthy, and it reads well for long text such as reasons, outlines and the privacy page.
+- **Fonts:** about 81 KB, Latin only (Source Serif 4 weight axis 51 KB plus Instrument Sans 30 KB).
+- **Risk:** it's less dense, so results take more scrolling, and editorial styling can feel slow if it's overdone in the tool screens.
+
+### B: Precise tool
+
+- **Type:** IBM Plex Sans for text; IBM Plex Mono for every piece of data (indexing, fit score, report numbers, signals, dates).
+- **Colour:** high-contrast navy on white, square 3–4px corners, 1px rules, amber for the main button.
+- **The hero *is* the form.** The abstract box, with its settings summary in mono, is the call to action, so the landing page and `/app` merge.
+- **The result card is a dense data row.**
+  - A grey header with `#01 · FIT 68/100` and `RISK: LOW`.
+  - Label/value rows, then signals as a checklist with ✓, ! and ✕ markers explained by a small legend.
+- **Feel:** a Bloomberg-lite instrument. Fast to scan and compare eight results, and it suits Explore, admin and stats tables.
+- **Fonts:** about 100 KB as mocked (Plex Sans 400/500/600 plus Mono 400/500). That drops to about 61 KB if we keep Sans 400/600 and Mono 400.
+- **Risk:** it can read as "developer tool" to a first-year student, and mono paragraphs (the signals) are slower to read than prose.
+
+### Shared by both, whichever you pick
+
+- Navy and amber/saffron brand colours and the custom N mark.
+- Two self-hosted font families with `font-display: swap`.
+- 44px or taller tap targets (both mocks pass at 375; the only small link is the logo).
+- The reasons shown open on the card, never collapsed.
+- A human-voice headline: *"Publish your project somewhere that actually counts."*

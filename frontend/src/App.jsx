@@ -1,4 +1,5 @@
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
 import Privacy from "./pages/Privacy.jsx";
@@ -11,6 +12,11 @@ import Venue from "./pages/Venue.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 import { LogoMark } from "@/components/brand/Logo.jsx";
+
+// Design-direction mocks for the redesign (Step 2). Dev server only: the DEV check is a build-time
+// constant, so production builds drop these imports entirely.
+const MockA = import.meta.env.DEV ? lazy(() => import("./mocks/MockA.jsx")) : null;
+const MockB = import.meta.env.DEV ? lazy(() => import("./mocks/MockB.jsx")) : null;
 
 function Header() {
   return (
@@ -67,6 +73,10 @@ function Footer() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (MockA && pathname.startsWith("/_mock/")) {
+    return <Suspense fallback={null}>{pathname === "/_mock/b" ? <MockB /> : <MockA />}</Suspense>;
+  }
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
