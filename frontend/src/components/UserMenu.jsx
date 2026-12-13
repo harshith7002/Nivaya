@@ -36,7 +36,7 @@ export default function UserMenu() {
 
   if (!user) {
     return (
-      <Button variant="outline" size="lg" onClick={signIn}>
+      <Button variant="ghost" size="lg" onClick={signIn} className="text-slate-700">
         <GoogleMark />
         <span className="sm:hidden">Sign in</span>
         <span className="hidden sm:inline">Sign in with Google</span>

@@ -117,3 +117,4 @@ export const getExplore = (params) => {
 };
 export const getLeaderboard = (year) => request("GET", `/api/leaderboard${year ? `?year=${year}` : ""}`);
 export const getVenue = (id) => request("GET", `/api/venues/${encodeURIComponent(id)}`);
+export const getHealth = () => request("GET", "/api/health", { timeoutMs: 15000 });

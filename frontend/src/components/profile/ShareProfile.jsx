@@ -21,7 +21,7 @@ export default function ShareProfile({ username, name }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <Button asChild size="lg" className="bg-[#0a66c2] hover:bg-[#004182]">
+      <Button asChild size="lg" className="bg-[#0a66c2] text-white hover:bg-[#004182]">
         <a
           href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
           target="_blank"

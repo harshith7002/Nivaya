@@ -8,9 +8,11 @@ import io
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1200, 630
-INDIGO = (79, 70, 229)
-INDIGO_SOFT = (238, 242, 255)
-INK = (15, 23, 42)
+NAVY = (19, 32, 58)        # brand ink, #13203a
+NAVY_TEXT = (47, 75, 128)  # accent-600, for links and counts
+NAVY_SOFT = (238, 242, 249)
+SAFFRON = (246, 171, 46)
+INK = NAVY
 MUTED = (71, 85, 105)
 GREEN = (4, 120, 87)
 GREEN_SOFT = (236, 253, 245)
@@ -37,9 +39,17 @@ def _initials(name):
 
 
 def _header(draw):
-    draw.rectangle([0, 0, W, 12], fill=INDIGO)
-    draw.rounded_rectangle([PAD, 56, PAD + 52, 108], radius=12, fill=INDIGO)
-    draw.text((PAD + 26, 82), "N", font=_font(34), fill=WHITE, anchor="mm", stroke_width=1, stroke_fill=WHITE)
+    draw.rectangle([0, 0, W, 12], fill=SAFFRON)
+    # The mark from favicon.svg (32-unit grid) scaled to 52px: N stroke ending in a saffron dot.
+    k, ox, oy = 52 / 32, PAD, 56
+    pt = lambda x, y: (ox + x * k, oy + y * k)
+    draw.rounded_rectangle([ox, oy, ox + 52, oy + 52], radius=13, fill=NAVY)
+    draw.line([pt(10, 22.5), pt(10, 9.5), pt(22, 22), pt(22, 14)], fill=WHITE, width=5, joint="curve")
+    for x, y in ((10, 22.5), (10, 9.5), (22, 22), (22, 14)):  # round caps and corners
+        cx, cy = pt(x, y)
+        draw.ellipse([cx - 2.5, cy - 2.5, cx + 2.5, cy + 2.5], fill=WHITE)
+    cx, cy = pt(22, 9.6)
+    draw.ellipse([cx - 3.9, cy - 3.9, cx + 3.9, cy + 3.9], fill=SAFFRON)
     draw.text((PAD + 68, 82), "Nivaya", font=_font(34), fill=INK, anchor="lm", stroke_width=1, stroke_fill=INK)
 
 
@@ -65,14 +75,14 @@ def render_profile(profile):
                   stroke_width=1, stroke_fill=INK)
         draw.text((PAD, 350), "Find legit venues and see where students actually got published.",
                   font=_font(32), fill=MUTED)
-        draw.text((PAD, H - 70), "nivaya.xyz", font=_font(30), fill=INDIGO, anchor="ls")
+        draw.text((PAD, H - 70), "nivaya.xyz", font=_font(30), fill=NAVY_TEXT, anchor="ls")
         return _png(img)
 
     # Initials avatar (we don't fetch the Google photo server-side).
     cx, cy, r = PAD + 70, 245, 70
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=INDIGO_SOFT)
-    draw.text((cx, cy), _initials(profile.get("full_name")), font=_font(56), fill=INDIGO, anchor="mm",
-              stroke_width=1, stroke_fill=INDIGO)
+    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=NAVY_SOFT)
+    draw.text((cx, cy), _initials(profile.get("full_name")), font=_font(56), fill=NAVY_TEXT, anchor="mm",
+              stroke_width=1, stroke_fill=NAVY_TEXT)
 
     text_x = PAD + 170
     max_w = W - text_x - PAD
@@ -87,7 +97,7 @@ def render_profile(profile):
 
     c = profile["counts"]
     x = PAD
-    x = _pill(draw, x, 360, f"{c['papers']} paper{'s' if c['papers'] != 1 else ''}", INDIGO, INDIGO_SOFT)
+    x = _pill(draw, x, 360, f"{c['papers']} paper{'s' if c['papers'] != 1 else ''}", NAVY_TEXT, NAVY_SOFT)
     if c["accepted"]:
         x = _pill(draw, x, 360, f"{c['accepted']} accepted", GREEN, GREEN_SOFT)
     if c["verified"]:
@@ -100,7 +110,7 @@ def render_profile(profile):
             line += f" · {latest['venue_name']} {latest['year']}"
         draw.text((PAD, 480), _fit(draw, line, _font(28), W - 2 * PAD), font=_font(28), fill=MUTED)
 
-    draw.text((PAD, H - 50), f"nivaya.xyz/u/{profile['username']}", font=_font(30), fill=INDIGO, anchor="ls")
+    draw.text((PAD, H - 50), f"nivaya.xyz/u/{profile['username']}", font=_font(30), fill=NAVY_TEXT, anchor="ls")
     return _png(img)
 
 

@@ -23,12 +23,13 @@ function fitLabel(rank, score) {
 }
 
 // rank/match_score are absent on the venue page (no idea to match against): no fit label there.
-export default function VenueCard({ v, rank, stats, onReport, isPage = false }) {
+// sample: static landing-page example, so the name isn't a link to a venue page.
+export default function VenueCard({ v, rank, stats, onReport, isPage = false, sample = false, className = "" }) {
   const fit = rank != null && v.match_score != null ? fitLabel(rank, v.match_score) : null;
   const Heading = isPage ? "h1" : "h3";
   const sel = SELECTIVITY_META[v.selectivity] || SELECTIVITY_META.realistic;
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+    <article className={`rounded-xl border border-slate-200 bg-white p-4 sm:p-5 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <RiskBadge level={v.risk.level} />
         {fit && (
@@ -39,7 +40,7 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false }) 
       </div>
 
       <Heading className={`mt-3 font-semibold leading-snug text-slate-900 ${isPage ? "text-xl sm:text-2xl" : ""}`}>
-        {isPage ? (
+        {isPage || sample ? (
           v.name
         ) : (
           <Link to={`/venues/${v.id}`} className="hover:text-accent-700 hover:underline">

@@ -10,13 +10,14 @@ import Explore from "./pages/Explore.jsx";
 import Venue from "./pages/Venue.jsx";
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
+import { LogoMark } from "@/components/brand/Logo.jsx";
 
 function Header() {
   return (
     <header className="border-b border-slate-100">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="flex items-center gap-2 font-semibold text-slate-900">
-          <img src="/favicon.svg" alt="" className="h-7 w-7" />
+          <LogoMark />
           <span className="max-[400px]:sr-only">Nivaya</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">

@@ -227,7 +227,7 @@ export default function Tool() {
 
         <button
           disabled={!valid || loading}
-          className="w-full rounded-xl bg-accent-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-accent-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          className="w-full rounded-xl bg-saffron-400 px-5 py-3 text-sm font-semibold text-ink shadow-sm hover:bg-saffron-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {loading ? "Analysing…" : "Find venues"}
         </button>

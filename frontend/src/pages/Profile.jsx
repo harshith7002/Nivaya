@@ -96,7 +96,7 @@ export default function Profile() {
         <section className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <Avatar className="size-20 text-2xl">
             {p.avatar_url && <AvatarImage src={p.avatar_url} alt="" referrerPolicy="no-referrer" />}
-            <AvatarFallback className="bg-indigo-50 text-2xl font-semibold text-indigo-700">{initials(p.full_name, p.username)}</AvatarFallback>
+            <AvatarFallback className="bg-accent-50 text-2xl font-semibold text-accent-700">{initials(p.full_name, p.username)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{p.full_name || p.username}</h1>

@@ -48,7 +48,7 @@ export default function FeedItem({ paper, showVenue = true }) {
         <Link to={`/u/${s.username}`} className="flex min-w-0 items-center gap-2 text-sm hover:underline">
           <Avatar className="size-6">
             {s.avatar_url && <AvatarImage src={s.avatar_url} alt="" referrerPolicy="no-referrer" />}
-            <AvatarFallback className="bg-indigo-50 text-[10px] font-semibold text-indigo-700">
+            <AvatarFallback className="bg-accent-50 text-[10px] font-semibold text-accent-700">
               {initials(s.full_name, s.username)}
             </AvatarFallback>
           </Avatar>
