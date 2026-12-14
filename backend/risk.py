@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlparse
 
 import config
+import issn
 
 DISCLAIMER = "Risk signals only, not a legal verdict. Verify on the official site before submitting."
 
@@ -43,9 +44,37 @@ def _host(url):
     return host.lower().removeprefix("www.")
 
 
-def assess(venue, watchlist):
+def _issn_signals(venue, checker):
+    """(red, yellow, green) reasons from the venue's ISSNs. Lookups come from the checker's cache only."""
+    red, yellow, green = [], [], []
+    for raw in issn.venue_issns(venue):
+        if not issn.is_valid(raw):
+            red.append(f"ISSN format is invalid: {raw} fails the ISSN check digit, so it can't be a real ISSN.")
+            continue
+        if checker is None:
+            continue
+        res = checker.result(issn.normalize(raw), venue.get("name", ""))
+        if not res:
+            continue
+        if res["status"] == issn.MISMATCH:
+            yellow.append(
+                f"ISSN belongs to a different journal: {source_of(res)} lists {issn.normalize(raw)} "
+                f"for “{res['found_title']}”."
+            )
+        elif res["status"] == issn.MATCH:
+            green.append(f"ISSN {issn.normalize(raw)} checked: {source_of(res)} lists it for this journal.")
+    return red, yellow, green
+
+
+def source_of(res):
+    return res.get("source") or "the ISSN registry"
+
+
+def assess(venue, watchlist, issn_checker=None):
     """Return {"level": green|yellow|red, "reasons": [...], "disclaimer": str}."""
     red, yellow, green = [], [], []
+    issn_red, issn_yellow, issn_green = _issn_signals(venue, issn_checker)
+    red += issn_red
     publisher = venue.get("publisher") or ""
     text = " ".join(str(venue.get(k) or "") for k in ("name", "notes", "claims"))
     indexing = [i for i in venue.get("indexing", []) if i and i.lower() != "none"]
@@ -92,15 +121,18 @@ def assess(venue, watchlist):
     if venue.get("url_kind") == "search":
         yellow.append("Our link shows past editions. Find this year's call for papers before submitting.")
 
+    yellow += issn_yellow
+
     # --- green signals ---
     if _known_publisher(publisher):
         green.append(f"Published by {publisher}, a publisher we recognise.")
     if indexing and venue.get("verified"):
         green.append("Indexed in " + _and_list(INDEX_NAMES.get(i, i) for i in indexing) + ".")
+    green += issn_green
 
     if red:
         level, reasons = "red", red + yellow
-    elif yellow and not (venue.get("verified") and indexing and _known_publisher(publisher)):
+    elif issn_yellow or (yellow and not (venue.get("verified") and indexing and _known_publisher(publisher))):
         level, reasons = "yellow", yellow + green
     else:
         level, reasons = "green", green + yellow

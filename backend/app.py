@@ -16,6 +16,7 @@ import matcher
 import og
 import profiles
 import reports
+import issn
 import risk
 from ratelimit import RateLimiter
 
@@ -26,7 +27,8 @@ log = logging.getLogger("nivaya")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 
 
-def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic):
+def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic,
+               issn_checker=None):
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -34,6 +36,9 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
 
     venues = venues if venues is not None else matcher.load_venues()
     watchlist = watchlist if watchlist is not None else risk.load_watchlist()
+    if issn_checker is None and config.ISSN_LOOKUPS:
+        issn_checker = issn.IssnChecker(cache_path=config.ISSN_CACHE_PATH)
+        issn_checker.warm(venues)  # background thread; requests only ever read the cache
     limit = rate_limit or config.RATE_LIMIT_PER_HOUR
     analyze_limiter = RateLimiter(limit)
     waitlist_limiter = RateLimiter(5)
@@ -304,7 +309,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         def compute():
             papers = store.feed({"venue_id": venue_id}, limit=6)
             stats = reports.stats_by_venue(store.reports_for_venues([venue_id]), [venue_id])[venue_id]
-            return {"venue": venue_card(v, watchlist), "stats": stats,
+            return {"venue": venue_card(v, watchlist, issn_checker=issn_checker), "stats": stats,
                     "papers": [explore.feed_item(r, venue_by_id) for r in papers]}
         try:
             return jsonify(cached(("venue", venue_id), 120, compute))
@@ -460,7 +465,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             return err("Too many students are checking right now. Please try again in a minute.", 503)
 
         matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues)
-        venue_out = [venue_card(m["venue"], watchlist, m) for m in matches]
+        venue_out = [venue_card(m["venue"], watchlist, m, issn_checker=issn_checker) for m in matches]
 
         try:
             outline = llm.generate_outline(idea, field, extraction)
@@ -506,7 +511,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
     return app
 
 
-def venue_card(v, watchlist, match=None):
+def venue_card(v, watchlist, match=None, issn_checker=None):
     """The venue JSON the VenueCard component renders. Without a match (venue page) there's no score."""
     return {
         "id": v["id"],
@@ -523,7 +528,7 @@ def venue_card(v, watchlist, match=None):
         "match_score": match["match_score"] if match else None,
         "matched_keywords": match["matched_keywords"] if match else [],
         "fit_notes": match["fit_notes"] if match else [],
-        "risk": risk.assess(v, watchlist),
+        "risk": risk.assess(v, watchlist, issn_checker=issn_checker),
     }
 
 

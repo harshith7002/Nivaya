@@ -35,6 +35,11 @@ Data lives in **Supabase**, which gives Postgres and Auth on a free plan:
    - The score is adjusted for your timeline.
    - Specialist venues beat catch-all ones when coverage is equal.
 4. **Risk badges** come from rules in `risk.py`. Every rule that fires adds a reason.
+   - **ISSN checks** (`issn.py`): journals in `venues.json` carry `issn`/`eissn`. A wrong ISSN check digit
+     (mod 11) is a red flag. Valid ISSNs are looked up in DOAJ and OpenAlex; if the title listed there
+     doesn't match, that's a yellow flag. Lookups run in a background thread and are cached for 7 days in
+     `ISSN_CACHE_PATH`, so `/api/analyze` never waits on them; a cold cache just means no ISSN signal yet.
+     Set `ISSN_LOOKUPS=0` to turn lookups off.
    - **Red**: watchlist publisher or domain, guaranteed or fast-acceptance claims, fake-metric providers, or a high fee with no indexing.
    - **Yellow**: unverified details, missing indexing, unknown publisher, or a link that only shows past editions.
    - **Green**: verified, indexed and from a known publisher.

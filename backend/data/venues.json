@@ -1,5 +1,5 @@
 {
-  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate.",
+  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate. issn/eissn are the journal's print and electronic ISSNs, taken from Crossref and cross-checked with OpenAlex; issn_verified=false means only one source confirmed them.",
   "venues": [
     {
       "id": "ieee-indicon",
@@ -2288,6 +2288,8 @@
       "name": "IEEE Access",
       "type": "journal",
       "publisher": "IEEE",
+      "eissn": "2169-3536",
+      "issn_verified": true,
       "indexing": [
         "IEEE",
         "Scopus",
@@ -2356,6 +2358,9 @@
       "name": "IEEE Sensors Journal",
       "type": "journal",
       "publisher": "IEEE",
+      "issn": "1530-437X",
+      "eissn": "2379-9153",
+      "issn_verified": true,
       "indexing": [
         "IEEE",
         "Scopus",
@@ -2387,6 +2392,8 @@
       "name": "IEEE Internet of Things Journal",
       "type": "journal",
       "publisher": "IEEE",
+      "eissn": "2327-4662",
+      "issn_verified": true,
       "indexing": [
         "IEEE",
         "Scopus",
@@ -2418,6 +2425,9 @@
       "name": "Sadhana",
       "type": "journal",
       "publisher": "Springer (Indian Academy of Sciences)",
+      "issn": "0256-2499",
+      "eissn": "0973-7677",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -2472,6 +2482,9 @@
       "name": "IETE Journal of Research",
       "type": "journal",
       "publisher": "Taylor & Francis",
+      "issn": "0377-2063",
+      "eissn": "0974-780X",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -2529,6 +2542,9 @@
       "name": "IETE Technical Review",
       "type": "journal",
       "publisher": "Taylor & Francis",
+      "issn": "0256-4602",
+      "eissn": "0974-5971",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -2575,6 +2591,9 @@
       "name": "Defence Science Journal",
       "type": "journal",
       "publisher": "DESIDOC (DRDO)",
+      "issn": "0011-748X",
+      "eissn": "0976-464X",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -2611,6 +2630,9 @@
       "name": "Journal of The Institution of Engineers (India): Series B",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "2250-2106",
+      "eissn": "2250-2114",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2668,6 +2690,9 @@
       "name": "Journal of The Institution of Engineers (India): Series C",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "2250-0545",
+      "eissn": "2250-0553",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2700,6 +2725,9 @@
       "name": "International Journal of Information Technology",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "2511-2104",
+      "eissn": "2511-2112",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2748,6 +2776,9 @@
       "name": "SN Computer Science",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "2662-995X",
+      "eissn": "2661-8907",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2797,6 +2828,9 @@
       "name": "Neural Computing and Applications",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0941-0643",
+      "eissn": "1433-3058",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -2834,6 +2868,9 @@
       "name": "Soft Computing",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "1432-7643",
+      "eissn": "1433-7479",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -2871,6 +2908,9 @@
       "name": "Multimedia Tools and Applications",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "1380-7501",
+      "eissn": "1573-7721",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2903,6 +2943,9 @@
       "name": "Wireless Personal Communications",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0929-6212",
+      "eissn": "1572-834X",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus"
@@ -2941,6 +2984,9 @@
       "name": "Circuits, Systems, and Signal Processing",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0278-081X",
+      "eissn": "1531-5878",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -2979,6 +3025,9 @@
       "name": "Cluster Computing",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "1386-7857",
+      "eissn": "1573-7543",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -3013,6 +3062,9 @@
       "name": "The Journal of Supercomputing",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0920-8542",
+      "eissn": "1573-0484",
+      "issn_verified": true,
       "indexing": [
         "Springer",
         "Scopus",
@@ -3046,6 +3098,9 @@
       "name": "Expert Systems with Applications",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0957-4174",
+      "eissn": "1873-6793",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3082,6 +3137,8 @@
       "name": "Applied Soft Computing",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1568-4946",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3119,6 +3176,9 @@
       "name": "Computers & Electrical Engineering",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0045-7906",
+      "eissn": "1879-0755",
+      "issn_verified": false,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3176,6 +3236,8 @@
       "name": "Pattern Recognition Letters",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0167-8655",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3206,6 +3268,8 @@
       "name": "Engineering Applications of Artificial Intelligence",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0952-1976",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3245,6 +3309,8 @@
       "name": "Biomedical Signal Processing and Control",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1746-8094",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3278,6 +3344,8 @@
       "name": "AEU - International Journal of Electronics and Communications",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1434-8411",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3315,6 +3383,8 @@
       "name": "Internet of Things (Elsevier)",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2542-6605",
+      "issn_verified": true,
       "indexing": [
         "Scopus"
       ],
@@ -3344,6 +3414,8 @@
       "name": "Measurement: Sensors",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2665-9174",
+      "issn_verified": true,
       "indexing": [
         "Scopus"
       ],
@@ -3371,6 +3443,8 @@
       "name": "e-Prime - Advances in Electrical Engineering, Electronics and Energy",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2772-6711",
+      "issn_verified": true,
       "indexing": [],
       "topics": [
         "analog circuits",
@@ -3405,6 +3479,8 @@
       "name": "Array",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2590-0056",
+      "issn_verified": true,
       "indexing": [],
       "topics": [
         "algorithms",
@@ -3441,6 +3517,8 @@
       "name": "Scientific Reports",
       "type": "journal",
       "publisher": "Springer Nature",
+      "eissn": "2045-2322",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3489,6 +3567,8 @@
       "name": "PeerJ Computer Science",
       "type": "journal",
       "publisher": "PeerJ",
+      "eissn": "2376-5992",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3532,6 +3612,8 @@
       "name": "Current Science",
       "type": "journal",
       "publisher": "Current Science Association",
+      "issn": "0011-3891",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3560,6 +3642,8 @@
       "name": "Journal of Big Data",
       "type": "journal",
       "publisher": "SpringerOpen",
+      "eissn": "2196-1115",
+      "issn_verified": true,
       "indexing": [
         "Springer"
       ],
@@ -3596,6 +3680,8 @@
       "name": "Science of the Total Environment",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0048-9697",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3630,6 +3716,9 @@
       "name": "Journal of Environmental Management",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0301-4797",
+      "eissn": "1095-8630",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3661,6 +3750,9 @@
       "name": "Environmental Monitoring and Assessment",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0167-6369",
+      "eissn": "1573-2959",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3695,6 +3787,9 @@
       "name": "Environmental Science and Pollution Research",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "0944-1344",
+      "eissn": "1614-7499",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3726,6 +3821,8 @@
       "name": "Ecological Informatics",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1574-9541",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3758,6 +3855,9 @@
       "name": "Journal of Biomedical Informatics",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1532-0464",
+      "eissn": "1532-0480",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3790,6 +3890,8 @@
       "name": "Artificial Intelligence in Medicine",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0933-3657",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3822,6 +3924,8 @@
       "name": "Computers in Biology and Medicine",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0010-4825",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3856,6 +3960,9 @@
       "name": "IEEE Journal of Biomedical and Health Informatics",
       "type": "journal",
       "publisher": "IEEE",
+      "issn": "2168-2194",
+      "eissn": "2168-2208",
+      "issn_verified": true,
       "indexing": [
         "IEEE",
         "Scopus",
@@ -3889,6 +3996,8 @@
       "name": "BMC Medical Informatics and Decision Making",
       "type": "journal",
       "publisher": "Springer Nature",
+      "eissn": "1472-6947",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3920,6 +4029,8 @@
       "name": "Informatics in Medicine Unlocked",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2352-9148",
+      "issn_verified": true,
       "indexing": [
         "Scopus"
       ],
@@ -3950,6 +4061,8 @@
       "name": "Computers and Electronics in Agriculture",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0168-1699",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -3986,6 +4099,8 @@
       "name": "Smart Agricultural Technology",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2772-3755",
+      "issn_verified": true,
       "indexing": [
         "Scopus"
       ],
@@ -4020,6 +4135,9 @@
       "name": "Precision Agriculture",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "1385-2256",
+      "eissn": "1573-1618",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4053,6 +4171,8 @@
       "name": "Information Processing in Agriculture",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2214-3173",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4085,6 +4205,8 @@
       "name": "Artificial Intelligence in Agriculture",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2589-7217",
+      "issn_verified": true,
       "indexing": [
         "Scopus"
       ],
@@ -4114,6 +4236,8 @@
       "name": "Sustainable Cities and Society",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2210-6707",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4147,6 +4271,8 @@
       "name": "Cities",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0264-2751",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4211,6 +4337,8 @@
       "name": "Sustainable Computing: Informatics and Systems",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2210-5379",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4277,6 +4405,8 @@
       "name": "Ad Hoc Networks",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1570-8705",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4309,6 +4439,8 @@
       "name": "Pervasive and Mobile Computing",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "1574-1192",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4340,6 +4472,9 @@
       "name": "Peer-to-Peer Networking and Applications",
       "type": "journal",
       "publisher": "Springer",
+      "issn": "1936-6442",
+      "eissn": "1936-6450",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4370,6 +4505,8 @@
       "name": "Internet Technology Letters",
       "type": "journal",
       "publisher": "Wiley",
+      "eissn": "2476-1508",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4401,6 +4538,8 @@
       "name": "Renewable Energy",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0960-1481",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4433,6 +4572,8 @@
       "name": "Applied Energy",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0306-2619",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4465,6 +4606,8 @@
       "name": "Solar Energy",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "0038-092X",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
@@ -4497,6 +4640,9 @@
       "name": "IEEE Transactions on Sustainable Energy",
       "type": "journal",
       "publisher": "IEEE",
+      "issn": "1949-3029",
+      "eissn": "1949-3037",
+      "issn_verified": true,
       "indexing": [
         "IEEE",
         "Scopus",
@@ -4529,6 +4675,8 @@
       "name": "Energy Reports",
       "type": "journal",
       "publisher": "Elsevier",
+      "issn": "2352-4847",
+      "issn_verified": true,
       "indexing": [
         "Scopus",
         "WoS"
