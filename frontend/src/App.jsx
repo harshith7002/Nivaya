@@ -1,14 +1,27 @@
+import { lazy, Suspense } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 import Landing from "./pages/Landing.jsx";
 import Tool from "./pages/Tool.jsx";
-import Privacy from "./pages/Privacy.jsx";
-import Terms from "./pages/Terms.jsx";
-import Admin from "./pages/Admin.jsx";
-import Profile from "./pages/Profile.jsx";
-import Settings from "./pages/Settings.jsx";
-import Explore from "./pages/Explore.jsx";
-import Venue from "./pages/Venue.jsx";
-import NotFound from "./pages/NotFound.jsx";
+
+// The landing page and the finder ship in the first bundle; other pages load when visited.
+const Privacy = lazy(() => import("./pages/Privacy.jsx"));
+const Terms = lazy(() => import("./pages/Terms.jsx"));
+const Admin = lazy(() => import("./pages/Admin.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const Settings = lazy(() => import("./pages/Settings.jsx"));
+const Explore = lazy(() => import("./pages/Explore.jsx"));
+const Venue = lazy(() => import("./pages/Venue.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+
+function PageFallback() {
+  return (
+    <div className="mx-auto min-h-[100dvh] max-w-3xl px-4 py-14" aria-busy="true" aria-label="Loading page">
+      <div className="h-3 w-28 animate-pulse rounded-sm bg-paper-deep" />
+      <div className="mt-4 h-8 w-3/4 animate-pulse rounded-sm bg-paper-deep" />
+      <div className="mt-4 h-4 w-full animate-pulse rounded-sm bg-paper-deep" />
+    </div>
+  );
+}
 import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 import { LogoMark } from "@/components/brand/Logo.jsx";
@@ -99,6 +112,7 @@ export default function App() {
       </a>
       <Header />
       <main id="main" className="flex-1">
+        <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/app" element={<Tool />} />
@@ -111,6 +125,7 @@ export default function App() {
           <Route path="/venues/:id" element={<Venue />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>

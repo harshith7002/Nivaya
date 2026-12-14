@@ -19,7 +19,7 @@ import {
 import Combobox from "@/components/Combobox.jsx";
 import Field from "@/components/Field.jsx";
 
-export const PENDING_REPORT_KEY = "nivaya:pendingReport";
+import { PENDING_REPORT_KEY } from "./reportKeys.js";
 const OTHER = "other";
 const COMMENT_MAX = 300;
 const OUTCOME_LABELS = { accepted: "Accepted", rejected: "Rejected", withdrawn: "Withdrawn" };

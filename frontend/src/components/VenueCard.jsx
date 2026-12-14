@@ -16,8 +16,11 @@ const INDEX_NAME = { WoS: "Web of Science", IEEE: "IEEE Xplore" };
 
 // One record in the catalogue: venue facts in a ruled list, data in mono, and the reasons always open,
 // as numbered notes. rank/match_score are absent on the venue page; sample is the static landing example.
-export default function VenueCard({ v, rank, stats, onReport, isPage = false, sample = false, className = "" }) {
-  const Heading = isPage ? "h1" : "h3";
+export default function VenueCard({ v, rank, stats, onReport, isPage = false, sample = false, level, className = "" }) {
+  // Heading level follows the page outline: h1 on the venue page, h2 on the landing page, h3 in results.
+  const lvl = level ?? (isPage ? 1 : 3);
+  const Heading = `h${lvl}`;
+  const SubHeading = `h${Math.min(lvl + 1, 6)}`;
   const notes = [...v.risk.reasons, ...v.fit_notes];
   const rows = [
     [
@@ -35,7 +38,7 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false, sa
 
   return (
     <article className={`rounded-md border-t-2 border-ink bg-surface px-4 pt-3 pb-4 shadow-record sm:px-6 sm:pb-5 ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-rule pb-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-rule pb-1 sm:pb-2.5">
         <p className="label-caps">
           {rank != null && <span className="data mr-2 text-ink">#{String(rank).padStart(2, "0")}</span>}
           {TYPE_LABEL[v.type] || v.type} · {v.publisher}
@@ -82,7 +85,7 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false, sa
 
       {notes.length > 0 && (
         <section className="mt-3 border-t border-rule pt-3" aria-label="Why we gave this rating">
-          <h4 className="label-caps">Why we say {(v.risk.level === "red" ? "predatory signals" : v.risk.level === "green" ? "low risk" : "check first")}</h4>
+          <SubHeading className="label-caps font-sans tracking-[0.1em]">Why we say {(v.risk.level === "red" ? "predatory signals" : v.risk.level === "green" ? "low risk" : "check first")}</SubHeading>
           <ol className="mt-2 space-y-1.5 text-sm text-ink-2">
             {notes.map((n, i) => (
               <li key={n} className="grid grid-cols-[1.1rem_1fr]">

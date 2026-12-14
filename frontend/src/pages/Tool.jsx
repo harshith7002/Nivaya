@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Check, Copy, Megaphone, Send } from "lucide-react";
 import { analyze, getVenueStats } from "../api.js";
 import { useAuth } from "@/auth/AuthProvider.jsx";
 import { Button } from "@/components/ui/button.jsx";
-import ReportDialog, { PENDING_REPORT_KEY } from "@/components/ReportDialog.jsx";
+import { PENDING_REPORT_KEY } from "@/components/reportKeys.js";
+
+// The report form (and its pickers) loads the first time someone opens it.
+const ReportDialog = lazy(() => import("@/components/ReportDialog.jsx"));
 import VenueCard from "../components/VenueCard.jsx";
 import OutlineView, { useCopy } from "../components/OutlineView.jsx";
 import { RISK } from "../components/RiskBadge.jsx";
@@ -181,11 +184,11 @@ export default function Tool() {
     const pending = user && readSession(PENDING_REPORT_KEY);
     if (pending) {
       writeSession(PENDING_REPORT_KEY, null);
-      setReport({ open: true, venueId: pending === "other" ? null : pending });
+      setReport({ open: true, used: true, venueId: pending === "other" ? null : pending });
     }
   }, [user]);
 
-  const openReport = (venueId = null) => setReport({ open: true, venueId });
+  const openReport = (venueId = null) => setReport({ open: true, used: true, venueId });
 
   const displayedVenues = result
     ? realisticFirst
@@ -363,12 +366,16 @@ export default function Tool() {
         </section>
       )}
 
-      <ReportDialog
-        open={report.open}
-        venueId={report.venueId}
-        onOpenChange={(open) => setReport((r) => ({ ...r, open }))}
-        onReported={loadStats}
-      />
+      {report.used && (
+        <Suspense fallback={null}>
+          <ReportDialog
+            open={report.open}
+            venueId={report.venueId}
+            onOpenChange={(open) => setReport((r) => ({ ...r, open }))}
+            onReported={loadStats}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

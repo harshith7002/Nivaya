@@ -42,11 +42,11 @@ function ReportRow({ r, onToggle, busy }) {
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
         <div>
           <dt className="text-xs text-ink-3">Review</dt>
-          <dd>{r.review_weeks != null ? `${r.review_weeks} wk` : "–"}</dd>
+          <dd className="data text-ink">{r.review_weeks != null ? `${r.review_weeks} wk` : "–"}</dd>
         </div>
         <div>
           <dt className="text-xs text-ink-3">Fee</dt>
-          <dd>{r.fee_inr != null ? `₹${r.fee_inr.toLocaleString("en-IN")}` : "–"}</dd>
+          <dd className="data text-ink">{r.fee_inr != null ? `₹${r.fee_inr.toLocaleString("en-IN")}` : "–"}</dd>
         </div>
         <div className="col-span-2">
           <dt className="text-xs text-ink-3">College</dt>

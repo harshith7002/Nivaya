@@ -143,7 +143,7 @@ export default function Landing() {
 
         <figure id="sample" className="min-w-0 scroll-mt-6 lg:pt-1">
           <figcaption className="label-caps mb-3">A sample result, for an IoT smart-grid abstract</figcaption>
-          <VenueCard v={SAMPLE_GOOD} rank={1} sample />
+          <VenueCard v={SAMPLE_GOOD} rank={1} sample level={2} />
         </figure>
       </section>
 

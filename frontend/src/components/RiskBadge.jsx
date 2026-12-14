@@ -34,7 +34,7 @@ export default function RiskBadge({ level }) {
       <span
         tabIndex={0}
         aria-describedby={id}
-        className={`inline-flex min-h-6 cursor-help items-center gap-1.5 rounded-sm text-sm font-semibold ${r.text}`}
+        className={`inline-flex min-h-11 cursor-help items-center gap-1.5 rounded-sm text-sm font-semibold sm:min-h-6 ${r.text}`}
       >
         <span className={`size-2.5 ${r.mark}`} aria-hidden="true" />
         {r.label}

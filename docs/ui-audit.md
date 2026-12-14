@@ -193,3 +193,81 @@ Both mocks use the same draft copy, the same real numbers and the same sample ve
 - 44px or taller tap targets (both mocks pass at 375; the only small link is the logo).
 - The reasons shown open on the card, never collapsed.
 - A human-voice headline: *"Publish your project somewhere that actually counts."*
+
+
+## Step 4: before and after
+
+We picked direction A (academic editorial) and borrowed one thing from B: IBM Plex Mono, used only for data (indexing, fees, review times, stats, fit scores, ranks and years). All 21 screens are in [`ui-audit/after/`](ui-audit/after/), at both widths, with the same names as `before/`. They were captured from the production build against the seeded test backend.
+
+### Phones (375px)
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Landing | ![before](ui-audit/before/landing-375.jpg) | ![after](ui-audit/after/landing-375.jpg) |
+| Finder, empty | ![before](ui-audit/before/app-empty-375.jpg) | ![after](ui-audit/after/app-empty-375.jpg) |
+| Finder, loading | ![before](ui-audit/before/app-loading-375.jpg) | ![after](ui-audit/after/app-loading-375.jpg) |
+| Finder, results | ![before](ui-audit/before/app-results-375.jpg) | ![after](ui-audit/after/app-results-375.jpg) |
+| Finder, error | ![before](ui-audit/before/app-error-375.jpg) | ![after](ui-audit/after/app-error-375.jpg) |
+| Student papers | ![before](ui-audit/before/explore-filled-375.jpg) | ![after](ui-audit/after/explore-filled-375.jpg) |
+| Student papers, no matches | ![before](ui-audit/before/explore-empty-375.jpg) | ![after](ui-audit/after/explore-empty-375.jpg) |
+| Venue page | ![before](ui-audit/before/venue-375.jpg) | ![after](ui-audit/after/venue-375.jpg) |
+| Public profile | ![before](ui-audit/before/profile-375.jpg) | ![after](ui-audit/after/profile-375.jpg) |
+| Own profile | ![before](ui-audit/before/profile-owner-375.jpg) | ![after](ui-audit/after/profile-owner-375.jpg) |
+| Missing profile | ![before](ui-audit/before/profile-missing-375.jpg) | ![after](ui-audit/after/profile-missing-375.jpg) |
+| Settings | ![before](ui-audit/before/settings-375.jpg) | ![after](ui-audit/after/settings-375.jpg) |
+| Settings, signed out | ![before](ui-audit/before/settings-signed-out-375.jpg) | ![after](ui-audit/after/settings-signed-out-375.jpg) |
+| Moderation | ![before](ui-audit/before/admin-375.jpg) | ![after](ui-audit/after/admin-375.jpg) |
+| Moderation, signed out | ![before](ui-audit/before/admin-signed-out-375.jpg) | ![after](ui-audit/after/admin-signed-out-375.jpg) |
+| Privacy | ![before](ui-audit/before/privacy-375.jpg) | ![after](ui-audit/after/privacy-375.jpg) |
+| Terms | ![before](ui-audit/before/terms-375.jpg) | ![after](ui-audit/after/terms-375.jpg) |
+| 404 | ![before](ui-audit/before/404-375.jpg) | ![after](ui-audit/after/404-375.jpg) |
+| Account menu | ![before](ui-audit/before/menu-375.jpg) | ![after](ui-audit/after/menu-375.jpg) |
+| Add paper dialog | ![before](ui-audit/before/dialog-add-paper-375.jpg) | ![after](ui-audit/after/dialog-add-paper-375.jpg) |
+| Report dialog | ![before](ui-audit/before/dialog-report-375.jpg) | ![after](ui-audit/after/dialog-report-375.jpg) |
+
+### Desktop (1280px), key screens
+
+| Screen | Before | After |
+| --- | --- | --- |
+| Landing | ![before](ui-audit/before/landing-1280.jpg) | ![after](ui-audit/after/landing-1280.jpg) |
+| Finder, results | ![before](ui-audit/before/app-results-1280.jpg) | ![after](ui-audit/after/app-results-1280.jpg) |
+| Student papers | ![before](ui-audit/before/explore-filled-1280.jpg) | ![after](ui-audit/after/explore-filled-1280.jpg) |
+| Venue page | ![before](ui-audit/before/venue-1280.jpg) | ![after](ui-audit/after/venue-1280.jpg) |
+| Settings | ![before](ui-audit/before/settings-1280.jpg) | ![after](ui-audit/after/settings-1280.jpg) |
+
+The other 1280 screenshots are in the same folders.
+
+### The twelve audit issues
+
+| # | Issue | Status |
+| --- | --- | --- |
+| 1 | No typographic identity | Fixed. Source Serif 4 for headings, Instrument Sans for body, Plex Mono for data. Six type sizes, set as tokens in `index.css`. |
+| 2 | Card soup | Fixed. Results are now records: a 2px ink rule on top, hairline dividers, one 6px radius and three named shadows. |
+| 3 | `/app` was eight identical cards | Fixed. One column of ranked records (`#01`…), fit shown as `68/100` in mono, reasons always open as numbered notes. WhatsApp is now a plain outline button. |
+| 4 | Loading, empty and error states | Fixed. Skeletons on every page that loads data, plain-language empty states, and errors with a Try again button. The finder's slow-server note stays. |
+| 5 | Tap targets under 44px | Fixed. Buttons, inputs, pickers, nav, filters, leaderboard rows and the risk tooltip are 44px tall on phones. The only exception is the skip link, which is hidden until focused. |
+| 6 | Template 3-step landing | Fixed. Replaced with an annotated predatory email, real stats from `/api/health`, and a "how to read a result" list. |
+| 7 | Colour discipline | Fixed. Semantic tokens `ok`, `warn` and `bad` are used only for risk and outcome. Verified author is now a navy seal, so green has one meaning. No raw hex left in components, apart from the Google logo's own colours. |
+| 8 | Inconsistent controls | Fixed. Filter pills are real radio buttons (arrow keys work), switches are bigger, and outline buttons are used throughout. |
+| 9 | Copy | Fixed. Headings speak to Indian students, there's no "AI" in any heading, risk reasons read as sentences, and the busy error now says "Too many students are checking right now". |
+| 10 | Dialogs on phones | Fixed. They open as a bottom sheet that scrolls, with the submit row pinned to the bottom. |
+| 11 | Contrast | Fixed. Secondary text is `ink-3` (#5b6478, about 5.6:1 on paper). Lighthouse accessibility is 100. |
+| 12 | Bundle size | Improved. Secondary pages, the report dialog and supabase-js now load on demand. The first bundle went from 144 KB to 118 KB gzipped, and that now includes the finder. |
+
+### Lighthouse (mobile, production build)
+
+Measured with Lighthouse 12 against `vite preview` (gzip, HTTP/1.1) and the local test backend. Cloudflare serves Brotli over HTTP/2, so the live site should load a little faster.
+
+| Page | Performance | Accessibility | Best practices | FCP | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | 90 (three runs: 90, 90, 90) | 100 | 100 | 2.6 s | 3.0–3.2 s | 0.003 |
+| `/app` | 94 | 100 | 100 | 2.4 s | 2.4 s | 0.07 |
+
+### Console
+
+A clean browser on the production build had no console errors or warnings on `/`, `/app` (including a search and the report dialog), `/explore`, a venue page, a profile, settings, admin, privacy and terms. A signed-in session also restored with no console output.
+
+### Not checked here
+
+- The real Google sign-in redirect. supabase-js now loads after first paint, so this needs one manual sign-in on the deployed site.
+- Screen readers (NVDA, VoiceOver). Keyboard focus, labels and the tooltip were checked; a screen reader pass hasn't been done.

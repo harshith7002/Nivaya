@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { authEnabled, supabase } from "@/lib/supabase.js";
+import { authEnabled, getSupabase } from "@/lib/supabase.js";
 import { getMe } from "@/api.js";
 
 const AuthContext = createContext(null);
@@ -23,13 +23,24 @@ export function AuthProvider({ children }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!supabase) return undefined;
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
-    });
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
+    if (!authEnabled) return undefined;
+    let alive = true;
+    let subscription = null;
+    getSupabase()
+      .then((supabase) => {
+        if (!alive) return;
+        supabase.auth.getSession().then(({ data }) => {
+          if (!alive) return;
+          setSession(data.session);
+          setLoading(false);
+        });
+        subscription = supabase.auth.onAuthStateChange((_event, s) => alive && setSession(s)).data.subscription;
+      })
+      .catch(() => alive && setLoading(false)); // chunk failed to load (offline): treat as signed out
+    return () => {
+      alive = false;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   // Load (and on first sign-in, create) the profile from our backend.
@@ -48,6 +59,7 @@ export function AuthProvider({ children }) {
   }, [session?.access_token]);
 
   const signIn = useCallback(async () => {
+    const supabase = await getSupabase();
     if (!supabase) return;
     setError("");
     const { error: e } = await supabase.auth.signInWithOAuth({
@@ -58,6 +70,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    const supabase = await getSupabase().catch(() => null);
     if (supabase) {
       // Revoke server-side; if Supabase is unreachable, still clear this browser's session.
       const { error: e } = await supabase.auth.signOut().catch((err) => ({ error: err }));
