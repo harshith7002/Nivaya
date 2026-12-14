@@ -5,6 +5,7 @@ import { useAuth } from "@/auth/AuthProvider.jsx";
 import { adminListReports, adminSetHidden } from "@/api.js";
 import { Badge } from "@/components/ui/badge.jsx";
 import { Button } from "@/components/ui/button.jsx";
+import AdminNav from "@/components/AdminNav.jsx";
 
 const OUTCOME_CLS = {
   accepted: "bg-ok-soft text-ok",
@@ -130,6 +131,7 @@ export default function Admin() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <AdminNav current="reports" />
       <h1 className="text-xl">Moderate reports</h1>
       <p className="mt-1 mb-6 text-sm text-ink-2">
         Hidden reports are excluded from venue stats immediately. Nothing is deleted.

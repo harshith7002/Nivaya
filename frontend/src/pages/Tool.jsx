@@ -148,7 +148,7 @@ export default function Tool() {
   const [result, setResult] = useState(saved?.result ?? null);
   const [stats, setStats] = useState({});
   const [report, setReport] = useState({ open: false, venueId: null });
-  const { user } = useAuth();
+  const { user, token } = useAuth();
   const [realisticFirst, setRealisticFirst] = useState(true);
   const [copied, copy] = useCopy();
   const resultsRef = useRef(null);
@@ -169,7 +169,7 @@ export default function Tool() {
         budget: budget === "low" ? { max: LOW_BUDGET[currency], currency } : budget,
         timeline_months: timeline,
         ...(popularIndia ? { popular_in: "IN" } : {}),
-      });
+      }, token);
       setResult(data);
       writeSession(LAST_RESULT_KEY, { result: data, idea, field, budget, timeline, popularIndia });
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);

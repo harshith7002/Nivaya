@@ -1,13 +1,13 @@
 const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
-async function post(path, body, timeoutMs = 90000) {
+async function post(path, body, timeoutMs = 90000, token = null) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res;
   try {
     res = await fetch(`${BASE}${path}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: JSON.stringify(body),
       signal: controller.signal,
     });
@@ -122,7 +122,9 @@ export const getProfile = (username, token) =>
 export const getMyPapers = (token) => request("GET", "/api/me/papers", { token });
 export const addPaper = (token, body) => request("POST", "/api/me/papers", { token, body });
 export const deletePaper = (token, id) => request("DELETE", `/api/me/papers/${id}`, { token });
-export const analyze = (payload) => post("/api/analyze", payload);
+// The token (if signed in) only marks the search as signed-in in our anonymous usage stats.
+export const analyze = (payload, token) => post("/api/analyze", payload, 90000, token);
+export const adminStats = (token, days = 30) => request("GET", `/api/admin/stats?days=${days}`, { token });
 export const joinWaitlist = (email) => post("/api/waitlist", { email });
 
 // ---------------------------------------------------------------- explore (Phase 3)

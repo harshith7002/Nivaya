@@ -1,7 +1,7 @@
 import logging
 import re
 import time
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 from flask import Flask, Response, g, jsonify, request
 from flask_cors import CORS
@@ -21,6 +21,7 @@ import fx
 import institutions
 import issn
 import risk
+import usage
 from ratelimit import RateLimiter
 
 STATS_TTL_SECONDS = 300
@@ -31,7 +32,7 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 
 
 def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic,
-               issn_checker=None, ror=None):
+               issn_checker=None, ror=None, usage_background=True):
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -425,6 +426,58 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             fresh.update(computed)
         return jsonify({"stats": fresh, "min_reports": reports.MIN_REPORTS_FOR_STATS})
 
+    admin_cache = {}  # user id -> (expires_at, is_admin); admins' searches aren't counted
+
+    def is_admin_user(user):
+        now = clock()
+        hit = admin_cache.get(user["sub"])
+        if hit and hit[0] > now:
+            return hit[1]
+        try:
+            admin = bool(store.ensure_profile(user).get("is_admin"))
+        except db.StoreError:
+            return False
+        admin_cache[user["sub"]] = (now + 600, admin)
+        return admin
+
+    def log_search(ok):
+        """One anonymous usage event per search. Skips admins and bots; never fails the request."""
+        user = auth.optional_user() if auth.bearer_token() else None
+        if user and is_admin_user(user):
+            return
+        usage.record(store, usage.build_event(request.headers, signed_in=bool(user), ok=ok),
+                     background=usage_background)
+
+    @app.get("/api/admin/stats")
+    @auth.require_auth
+    def admin_stats():
+        _, denied = admin_profile()
+        if denied:
+            return denied
+        try:
+            days = int(request.args.get("days", 30))
+        except ValueError:
+            days = 30
+        days = min(max(days, 1), 365)
+        today = datetime.now(timezone.utc).date()
+        first = today - timedelta(days=days - 1)
+        since = datetime(first.year, first.month, first.day, tzinfo=timezone.utc)
+        try:
+            raw = store.usage_stats(since)
+        except db.StoreError as exc:
+            log.error("usage stats failed: %s", exc)
+            return err("Stats are unavailable. Has migration 0005_usage_events.sql been run?", 503)
+
+        def series(rows):
+            counts = {str(r["day"])[:10]: int(r["n"]) for r in rows or []}
+            return [{"day": (first + timedelta(days=i)).isoformat(), "n": counts.get((first + timedelta(days=i)).isoformat(), 0)}
+                    for i in range(days)]
+        out = {k: series(raw.get(k)) for k in ("searches", "signups", "reports")}
+        countries_ = [{"country": c.get("country"), "n": int(c["n"])} for c in raw.get("countries") or []]
+        return jsonify({"days": days, "from": first.isoformat(), "to": today.isoformat(), **out,
+                        "totals": {k: sum(d["n"] for d in out[k]) for k in out},
+                        "countries": countries_})
+
     def admin_profile():
         """Return (profile, None) for admins, or (None, error_response)."""
         ok, retry = admin_limiter.hit(f"u:{g.user['sub']}")
@@ -521,6 +574,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
                 log.error("Groq model not found: %s", exc)
             else:
                 log.warning("keyword extraction failed: %s", exc)
+            log_search(ok=False)
             return err("Too many students are checking right now. Please try again in a minute.", 503)
 
         matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues, rates=rates,
@@ -534,6 +588,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             log.warning("outline failed: %s", exc)
             outline, outline_md = None, None
 
+        log_search(ok=True)
         return jsonify({
             "domain": extraction["domain"],
             "subdomains": extraction["subdomains"],

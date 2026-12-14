@@ -34,6 +34,12 @@ export default function Privacy() {
             <strong>Waitlist emails</strong> you give us on the home page.
           </li>
           <li>
+            <strong>Anonymous usage counts</strong>: each time someone runs the venue finder we record the time,
+            the country Cloudflare reports for the request, whether you were signed in, and your browser family
+            (for example "Chrome"). We don't record your IP address, your full browser details, who you are or
+            what you searched for. We use these counts only to see how Nivaya is used.
+          </li>
+          <li>
             <strong>Basic technical data</strong>: your IP address is used briefly to rate-limit requests and may
             appear in our hosting provider's server logs.
           </li>
@@ -131,7 +137,7 @@ export default function Privacy() {
           <strong>How we use your data lawfully.</strong> We process your sign-in, profile, reports and papers to
           provide the service you asked for (contract). We use your waitlist email because you gave it to us
           (consent). We use IP addresses briefly to rate-limit requests and keep the service secure (legitimate
-          interests).
+          interests). We keep anonymous usage counts to understand how the service is used (legitimate interests).
         </p>
         <p>
           <strong>How long we keep it.</strong> Account data, reports and papers stay until you delete them or ask

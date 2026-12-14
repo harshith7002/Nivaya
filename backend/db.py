@@ -8,6 +8,8 @@ Both stores expose the same methods:
   reports_for_venues(ids) -> [dict]     visible reports for those venue ids (stats only)
   admin_list_reports(limit) -> [dict]   newest first, including hidden, with reporter email
   set_report_hidden(id, hidden) -> dict|None
+  add_usage_event(row)                  one anonymous /api/analyze event (migration 0005)
+  usage_stats(since) -> dict            searches/signups/reports per UTC day and top countries since a datetime
   get_profile_by_username(name) -> dict|None
   update_profile(user_id, fields) -> dict   raises DuplicateError if the username is taken
   list_papers(user_id) -> [dict]        newest year first
@@ -297,6 +299,20 @@ class SupabaseStore:
         return rows[0] if rows else None
 
 
+    # ------------------------------------------------------------ usage stats (migration 0005)
+    def add_usage_event(self, row):
+        resp = self._call("POST", "usage_events", json=row, headers=self._headers("return=minimal"))
+        if resp.status_code not in (200, 201, 204):
+            raise StoreError(f"usage event insert failed: HTTP {resp.status_code}")
+
+    def usage_stats(self, since):
+        resp = self._call("POST", "rpc/admin_usage_stats", json={"since": since.isoformat()},
+                          headers=self._headers())
+        if resp.status_code != 200:
+            raise StoreError(f"usage stats failed: HTTP {resp.status_code}")
+        return resp.json()
+
+
 class SqliteStore:
     """Local development only. Mirrors the Supabase tables this phase uses."""
 
@@ -345,6 +361,11 @@ class SqliteStore:
         )
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS papers_one_doi_per_user ON papers (user_id, doi)"
                      " WHERE doi IS NOT NULL")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS usage_events (id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            " event TEXT NOT NULL DEFAULT 'analyze', country TEXT, signed_in INTEGER NOT NULL DEFAULT 0,"
+            " ua_family TEXT NOT NULL DEFAULT 'Other', ok INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL)"
+        )
         for table in ("profiles", "outcome_reports"):  # mirrors migration 0004
             cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
             for col in INSTITUTION_COLS:
@@ -553,6 +574,43 @@ class SqliteStore:
                 conn.execute("UPDATE outcome_reports SET hidden = ? WHERE id = ?", (int(bool(hidden)), report_id))
             row = conn.execute("SELECT * FROM outcome_reports WHERE id = ?", (report_id,)).fetchone()
             return self._report(row) if row else None
+        finally:
+            conn.close()
+
+
+    # ------------------------------------------------------------ usage stats
+    def add_usage_event(self, row, created_at=None):
+        conn = self._connect()
+        try:
+            with conn:
+                conn.execute(
+                    "INSERT INTO usage_events (event, country, signed_in, ua_family, ok, created_at)"
+                    " VALUES (?, ?, ?, ?, ?, ?)",
+                    (row.get("event", "analyze"), row.get("country"), int(bool(row.get("signed_in"))),
+                     row.get("ua_family", "Other"), int(bool(row.get("ok", True))),
+                     created_at or datetime.now(timezone.utc).isoformat()),
+                )
+        finally:
+            conn.close()
+
+    def usage_stats(self, since):
+        """Same shape as the Supabase admin_usage_stats function. Timestamps are stored as UTC ISO strings."""
+        s = since.astimezone(timezone.utc).isoformat()
+        conn = self._connect()
+        try:
+            def daily(sql):
+                return [{"day": d, "n": n} for d, n in conn.execute(sql, (s,))]
+            return {
+                "searches": daily("SELECT substr(created_at, 1, 10) d, count(*) FROM usage_events"
+                                  " WHERE event = 'analyze' AND created_at >= ? GROUP BY d ORDER BY d"),
+                "signups": daily("SELECT substr(created_at, 1, 10) d, count(*) FROM profiles"
+                                 " WHERE is_admin = 0 AND created_at >= ? GROUP BY d ORDER BY d"),
+                "reports": daily("SELECT substr(created_at, 1, 10) d, count(*) FROM outcome_reports"
+                                 " WHERE created_at >= ? GROUP BY d ORDER BY d"),
+                "countries": [{"country": c, "n": n} for c, n in conn.execute(
+                    "SELECT country, count(*) n FROM usage_events WHERE event = 'analyze' AND created_at >= ?"
+                    " GROUP BY country ORDER BY n DESC, country IS NULL, country LIMIT 10", (s,))],
+            }
         finally:
             conn.close()
 
