@@ -13,8 +13,19 @@ import Leaderboard from "@/components/explore/Leaderboard.jsx";
 const FILTERS = ["q", "college", "branch", "venue", "year"];
 
 function FeedSkeleton() {
+  // After a few seconds, explain the wait: the free server may be waking up (requests retry meanwhile).
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <div className="grid gap-5" aria-busy="true" aria-label="Loading papers">
+      {slow && (
+        <p role="status" className="text-sm text-ink-3">
+          Still loading. Our free server sleeps when nobody's using it, so the first visit can take up to a minute.
+        </p>
+      )}
       {[0, 1, 2, 3].map((i) => (
         <div key={i} className="grid gap-2">
           <Skeleton className="h-5 w-4/5" />

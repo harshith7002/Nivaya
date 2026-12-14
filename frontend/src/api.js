@@ -15,71 +15,86 @@ async function post(path, body, timeoutMs = 90000) {
     if (err?.name === "AbortError") {
       throw new Error("The server took too long to respond. Please try again.");
     }
-    throw new Error("Couldn't reach the server. Check your connection and try again.");
+    throw new Error(failureMessage("network"));
   } finally {
     clearTimeout(timer);
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(data.error || `Request failed (${res.status})`);
+    const err = new Error(data.error || (RETRY_STATUS.has(res.status) ? failureMessage("network") : `Request failed (${res.status})`));
     err.fields = data.fields;
     throw err;
   }
   return data;
 }
 
-async function get(path, token, timeoutMs = 30000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let res;
-  try {
-    res = await fetch(`${BASE}${path}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      signal: controller.signal,
-    });
-  } catch {
-    throw new Error("Couldn't reach the server. Check your connection and try again.");
-  } finally {
-    clearTimeout(timer);
+// The backend runs on Render's free plan, which sleeps after ~15 idle minutes and takes up to a minute to
+// wake. While it wakes, requests time out or come back as 502/503 (often without CORS headers, so the
+// browser reports a network error). GET requests are safe to repeat, so they retry until the server is up.
+const WAKE_BUDGET_MS = 75000;
+const RETRY_STATUS = new Set([502, 503, 504]);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function failureMessage(kind) {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return "You seem to be offline. Check your connection and try again.";
   }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
-  return data;
+  return kind === "timeout"
+    ? "The server took too long to respond. Please try again."
+    : "Our server didn't answer. It sleeps when nobody's using it and can take a minute to wake up. Please try again shortly.";
 }
 
-// JSON request with optional bearer token. Errors carry .status and .fields (per-field messages).
-async function request(method, path, { body, token, timeoutMs = 30000 } = {}) {
+async function attempt(method, path, { body, token, timeoutMs }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
-  let res;
   try {
-    res = await fetch(`${BASE}${path}`, {
+    const res = await fetch(`${BASE}${path}`, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
     });
+    return { res };
   } catch (err) {
-    throw new Error(
-      err?.name === "AbortError"
-        ? "The server took too long to respond. Please try again."
-        : "Couldn't reach the server. Check your connection and try again."
-    );
+    return { failure: err?.name === "AbortError" ? "timeout" : "network" };
   } finally {
     clearTimeout(timer);
   }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const e = new Error(data.error || `Request failed (${res.status})`);
-    e.status = res.status;
-    e.fields = data.fields;
-    throw e;
-  }
-  return data;
 }
+
+// JSON request with optional bearer token. Errors carry .status and .fields (per-field messages).
+// GETs retry with growing pauses while the server wakes; other methods are tried once.
+async function request(method, path, { body, token, timeoutMs = 25000, budgetMs = WAKE_BUDGET_MS } = {}) {
+  const retry = method === "GET";
+  const started = Date.now();
+  let pause = 1500;
+  for (;;) {
+    const { res, failure } = await attempt(method, path, { body, token, timeoutMs });
+    const wakingUp = failure || RETRY_STATUS.has(res.status);
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    if (wakingUp && retry && !offline && Date.now() - started + pause < budgetMs) {
+      await sleep(pause);
+      pause = Math.min(pause * 2, 10000);
+      continue;
+    }
+    if (failure) throw new Error(failureMessage(retry ? "network" : failure));
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const e = new Error(
+        data.error || (RETRY_STATUS.has(res.status) ? failureMessage("network") : `Request failed (${res.status})`)
+      );
+      e.status = res.status;
+      e.fields = data.fields;
+      throw e;
+    }
+    return data;
+  }
+}
+
+const get = (path, token) => request("GET", path, { token });
 
 let optionsPromise = null;
 export function getReportOptions() {
