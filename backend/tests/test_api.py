@@ -32,6 +32,19 @@ def test_health(client):
     assert set(idx) == {"Scopus", "WoS"} and 0 < idx["WoS"] <= idx["Scopus"] <= r.json["venues"]
 
 
+def test_health_counts_only_verified_indexing(client):
+    # Reuse the fixture's environment (tmp DB, fake LLM), but with a tiny venue list.
+    venues = [
+        {"id": "a", "verified": True, "indexing": ["Scopus", "WoS"]},
+        {"id": "b", "verified": True, "indexing": ["Scopus"]},
+        {"id": "c", "verified": False, "indexing": ["Scopus", "WoS"]},
+        {"id": "d", "indexing": ["Scopus"]},
+    ]
+    d = app_module.create_app(venues=venues).test_client().get("/api/health").json
+    assert d["venues"] == 4
+    assert d["indexed"] == {"Scopus": 2, "WoS": 1}
+
+
 def test_analyze_shape(client):
     r = client.post("/api/analyze", json=body())
     assert r.status_code == 200

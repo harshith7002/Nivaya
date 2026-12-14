@@ -62,8 +62,11 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         return jsonify({
             "status": "ok",
             "venues": len(venues),
-            # For the landing page's stats row: how many venues list each index.
-            "indexed": {k: sum(1 for v in venues if k in v.get("indexing", [])) for k in ("Scopus", "WoS")},
+            # For the landing page: venues per index, counting only ones whose indexing we've verified.
+            "indexed": {
+                k: sum(1 for v in venues if v.get("verified") and k in v.get("indexing", []))
+                for k in ("Scopus", "WoS")
+            },
             "llm_configured": bool(config.groq_keys()) or config.FAKE_LLM,
             "storage": store.kind,
             "auth_configured": bool(config.SUPABASE_URL),

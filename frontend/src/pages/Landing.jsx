@@ -50,22 +50,24 @@ function Stats() {
     };
   }, []);
   if (h === null) return null;
-  const items = [
-    [h?.venues, "venues checked by hand"],
-    [h?.indexed?.Scopus, "indexed in Scopus"],
-    [h?.indexed?.WoS, "in Web of Science"],
-  ];
+  const scopus = h?.indexed?.Scopus;
+  // "118 venues · 72 verified Scopus-indexed". Scopus counts only venues whose indexing we've verified.
   return (
-    <dl className="mt-10 grid max-w-lg grid-cols-3 border-y border-rule-strong" aria-busy={h === undefined}>
-      {items.map(([n, label], i) => (
-        <div key={label} className={`py-3 ${i ? "border-l border-rule pl-3 sm:pl-4" : "pr-3"}`}>
-          <dd className="data text-xl text-ink">
-            {n ?? <span className="block h-8 w-12 animate-pulse rounded-sm bg-paper-deep" aria-hidden="true" />}
-          </dd>
-          <dt className="mt-0.5 text-xs text-ink-3">{label}</dt>
-        </div>
-      ))}
-    </dl>
+    <p className="mt-10 flex min-h-12 max-w-lg items-center border-y border-rule-strong py-3 text-sm text-ink-3" aria-busy={h === undefined}>
+      {h === undefined ? (
+        <span className="block h-5 w-64 animate-pulse rounded-sm bg-paper-deep" aria-hidden="true" />
+      ) : (
+        <span>
+          <span className="data text-base text-ink">{h.venues}</span> venues
+          {Number.isInteger(scopus) && scopus > 0 && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <span className="data text-base text-ink">{scopus}</span> verified Scopus-indexed
+            </>
+          )}
+        </span>
+      )}
+    </p>
   );
 }
 
