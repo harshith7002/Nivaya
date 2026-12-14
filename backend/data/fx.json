@@ -1,0 +1,16 @@
+{
+  "_readme": "Approximate exchange rates (units of each currency per 1 USD), used only to show fees in the reader's currency and to apply the budget filter. Source: open.er-api.com (ExchangeRate-API) on the as_of date. Refresh with: python scripts/update_fx.py",
+  "as_of": "2026-12-14",
+  "base": "USD",
+  "rates": {
+    "USD": 1,
+    "INR": 92.55,
+    "EUR": 0.927,
+    "GBP": 0.774,
+    "IDR": 18413,
+    "NGN": 1377.4,
+    "BDT": 124.87,
+    "LKR": 333.11,
+    "NPR": 148.09
+  }
+}

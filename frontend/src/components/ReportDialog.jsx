@@ -17,6 +17,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog.jsx";
 import Combobox from "@/components/Combobox.jsx";
+import InstitutionPicker, { institutionBody, institutionFromProfile } from "@/components/InstitutionPicker.jsx";
+import { useCurrency } from "@/lib/currency.jsx";
 import Field from "@/components/Field.jsx";
 
 import { PENDING_REPORT_KEY } from "./reportKeys.js";
@@ -54,6 +56,9 @@ function SignInPrompt({ venueId }) {
 
 function ReportForm({ initialVenueId, onDone }) {
   const { token, profile } = useAuth();
+  const { currency } = useCurrency();
+  // Start from the institution saved on the profile, if any.
+  const [institution, setInstitution] = useState(() => institutionFromProfile(profile));
   const [opts, setOpts] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [form, setForm] = useState({
@@ -62,9 +67,7 @@ function ReportForm({ initialVenueId, onDone }) {
     year: String(new Date().getFullYear()),
     outcome: "",
     review_weeks: "",
-    fee_inr: "",
-    college: "",
-    college_other: "",
+    fee: "",
     link: "",
     comment: "",
   });
@@ -72,25 +75,12 @@ function ReportForm({ initialVenueId, onDone }) {
   const [status, setStatus] = useState({ state: "idle", msg: "" });
 
   useEffect(() => {
-    getReportOptions().then((o) => {
-      setOpts(o);
-      // Start from the college saved on the profile, if any.
-      const saved = profile?.college;
-      if (saved) {
-        setForm((f) =>
-          f.college ? f : o.colleges.includes(saved) ? { ...f, college: saved } : { ...f, college: "other", college_other: saved }
-        );
-      }
-    }, (e) => setLoadError(e.message));
+    getReportOptions().then(setOpts, (e) => setLoadError(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const venueOptions = useMemo(
     () => (opts ? [...opts.venues.map((v) => ({ value: v.id, label: v.name })), { value: OTHER, label: "Other (not listed)" }] : []),
-    [opts]
-  );
-  const collegeOptions = useMemo(
-    () => (opts ? [...opts.colleges.map((c) => ({ value: c, label: c })), { value: OTHER, label: "Other (type it)" }] : []),
     [opts]
   );
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: typeof v === "string" ? v : v.target.value }));
@@ -111,7 +101,12 @@ function ReportForm({ initialVenueId, onDone }) {
         ...form,
         year: Number(form.year),
         review_weeks: form.review_weeks === "" ? null : Number(form.review_weeks),
-        fee_inr: form.fee_inr === "" ? null : Number(form.fee_inr),
+        fee: form.fee === "" ? null : Number(form.fee),
+        fee_currency: currency,
+        // An old profile college without a country is sent the old way, so it isn't rejected.
+        ...(institution?.name && !institution.ror_id && !institution.country_code
+          ? { college: "other", college_other: institution.name }
+          : institutionBody(institution)),
       };
       const { report } = await submitReport(token, body);
       setStatus({ state: "done", msg: "" });
@@ -206,37 +201,31 @@ function ReportForm({ initialVenueId, onDone }) {
         {errors.outcome && <p className="text-xs text-destructive" role="alert">{errors.outcome}</p>}
       </div>
 
-      <Field id="rep-fee" label="Total fee paid (₹)" hint="Registration or APC. Enter 0 if free." error={errors.fee_inr}>
+      <Field
+        id="rep-fee"
+        label={`Total fee paid (${currency})`}
+        hint="Registration or APC. Enter 0 if free. Change the currency at the bottom of any page."
+        error={errors.fee_inr}
+      >
         <Input
           id="rep-fee"
           type="number"
-          inputMode="numeric"
+          inputMode="decimal"
           min={0}
-          placeholder="e.g. 8500"
-          value={form.fee_inr}
-          onChange={set("fee_inr")}
+          placeholder={currency === "INR" ? "e.g. 8500" : currency === "USD" ? "e.g. 100" : "Amount"}
+          value={form.fee}
+          onChange={set("fee")}
         />
       </Field>
 
-      <Field id="rep-college" label="College (optional)" error={errors.college}>
-        <Combobox
+      <Field id="rep-college" label="University or college (optional)" error={errors.college}>
+        <InstitutionPicker
           id="rep-college"
-          options={collegeOptions}
-          value={form.college}
-          onChange={set("college")}
-          placeholder="Choose your college"
-          searchPlaceholder="Search colleges…"
+          value={institution}
+          onChange={setInstitution}
           invalid={!!errors.college}
+          clearLabel="Leave blank"
         />
-        {form.college === OTHER && (
-          <Input
-            aria-label="College name"
-            placeholder="College name"
-            value={form.college_other}
-            onChange={set("college_other")}
-            maxLength={150}
-          />
-        )}
       </Field>
 
       <Field

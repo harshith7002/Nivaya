@@ -5,6 +5,7 @@ from pathlib import Path
 # app.py builds the app at import time (for gunicorn), before any fixture runs. Turn off the
 # DOAJ/OpenAlex background lookups here, before config is first imported, so tests never reach them.
 os.environ["ISSN_LOOKUPS"] = "0"
+os.environ["ROR_LOOKUPS"] = "0"
 
 import pytest
 

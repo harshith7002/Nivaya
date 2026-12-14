@@ -18,6 +18,7 @@ VENUES = [
     {"id": "springer-sist", "name": "SIST", "type": "proceedings_series", "publisher": "Springer", "topics": []},
 ]
 COLLEGES = ["IIT Bombay", "NIT Warangal"]
+IITB, NITW = "02qyf5152", "017ebfz38"  # their ROR ids, from data/college_ror.json
 YEAR = date.today().year
 
 
@@ -110,9 +111,9 @@ def test_leaderboard_dedupes_coauthors_and_ranks_ties():
     # It ties with IIT Bombay, so both are rank 1 and the next college is rank 3.
     # Not counted: COEP (not verified), Secret College (hidden), no college.
     assert explore.leaderboard(rows) == [
-        {"rank": 1, "college": "IIT Bombay", "papers": 2, "students": 2},
-        {"rank": 1, "college": "NIT Warangal", "papers": 2, "students": 2},
-        {"rank": 3, "college": "VIT Vellore", "papers": 1, "students": 1},
+        {"rank": 1, "college": "IIT Bombay", "ror_id": None, "country": None, "papers": 2, "students": 2},
+        {"rank": 1, "college": "NIT Warangal", "ror_id": None, "country": None, "papers": 2, "students": 2},
+        {"rank": 3, "college": "VIT Vellore", "ror_id": None, "country": None, "papers": 1, "students": 1},
     ]
 
 
@@ -132,7 +133,8 @@ def test_feed_only_public_accepted_papers(client):
     assert [p["title"] for p in d["papers"]] == ["Accepted paper"]
     item = d["papers"][0]
     assert item["student"] == {"username": "asha_rao", "full_name": "Asha Rao", "avatar_url": None,
-                               "college": "NIT Warangal", "branch": "CSE"}
+                               "college": "NIT Warangal", "college_ror_id": "017ebfz38",
+                               "college_country": "IN", "branch": "CSE"}
     assert item["venue_id"] == "ieee-access" and item["venue_name"] == "IEEE Access"
     assert d["has_more"] is False and d["page"] == 1
 
@@ -191,11 +193,11 @@ def test_leaderboard_endpoint(client):
     d = client.get("/api/leaderboard").json
     assert d["year"] == YEAR
     assert d["colleges"] == [
-        {"rank": 1, "college": "NIT Warangal", "papers": 1, "students": 2},
-        {"rank": 2, "college": "IIT Bombay", "papers": 1, "students": 1},
+        {"rank": 1, "college": "NIT Warangal", "ror_id": NITW, "country": "IN", "papers": 1, "students": 2},
+        {"rank": 2, "college": "IIT Bombay", "ror_id": IITB, "country": "IN", "papers": 1, "students": 1},
     ]
     last = client.get(f"/api/leaderboard?year={YEAR - 1}").json["colleges"]
-    assert last == [{"rank": 1, "college": "IIT Bombay", "papers": 1, "students": 1}]
+    assert last == [{"rank": 1, "college": "IIT Bombay", "ror_id": IITB, "country": "IN", "papers": 1, "students": 1}]
     assert client.get(f"/api/leaderboard?year={YEAR + 1}").status_code == 400
 
 

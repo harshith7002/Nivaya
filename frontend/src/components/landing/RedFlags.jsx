@@ -1,6 +1,8 @@
 // "The email in your inbox": a typical predatory call for papers, annotated like a marked-up proof.
 // The journal is made up on purpose; the tricks are the ones our rules look for (backend/risk.py).
 
+import { useCurrency } from "@/lib/currency.jsx";
+
 const NOTES = [
   {
     title: "A decision in 72 hours",
@@ -12,7 +14,8 @@ const NOTES = [
   },
   {
     title: "Pay first, indexing “applied for”",
-    body: "You pay ₹8,500, the paper never shows up in Scopus or Web of Science, and your college or recruiter won't count it.",
+    body: (money) =>
+      `You pay ${money(8500, "INR")}, the paper never shows up in Scopus or Web of Science, and your university or employer won't count it.`,
   },
   {
     title: "Indexed in Google Scholar",
@@ -30,6 +33,7 @@ function Mark({ n, children }) {
 }
 
 export default function RedFlags() {
+  const { money } = useCurrency();
   return (
     <section className="border-y border-rule bg-paper-deep" aria-labelledby="red-flags-heading">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20">
@@ -55,12 +59,12 @@ export default function RedFlags() {
                 <p>Dear Researcher,</p>
                 <p>
                   Greetings from the International Journal of Rapid Engineering Research (IJRER). We invite your
-                  B.Tech/M.Tech project for our upcoming issue. <Mark n={1}>Review decision within 72 hours</Mark>,
+                  project or thesis for our upcoming issue. <Mark n={1}>Review decision within 72 hours</Mark>,
                   publication within one week.
                 </p>
                 <p>
                   <Mark n={2}>Impact Factor 7.82 (International Impact Index)</Mark>.{" "}
-                  <Mark n={3}>APC only ₹8,500, Scopus indexing applied for</Mark>.{" "}
+                  <Mark n={3}>APC only {money(8500, "INR")}, Scopus indexing applied for</Mark>.{" "}
                   <Mark n={4}>Indexed in Google Scholar</Mark>, Academia.edu and ResearchGate.
                 </p>
                 <p>E-certificate for all authors. Submit today, limited seats in this issue.</p>
@@ -84,7 +88,7 @@ export default function RedFlags() {
                 </span>
                 <div>
                   <h3 className="font-sans text-base font-semibold tracking-normal">{n.title}</h3>
-                  <p className="mt-1 text-sm text-ink-2">{n.body}</p>
+                  <p className="mt-1 text-sm text-ink-2">{typeof n.body === "function" ? n.body(money) : n.body}</p>
                 </div>
               </li>
             ))}

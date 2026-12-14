@@ -1,5 +1,5 @@
 {
-  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate. issn/eissn are the journal's print and electronic ISSNs, taken from Crossref and cross-checked with OpenAlex; issn_verified=false means only one source confirmed them.",
+  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate. issn/eissn are the journal's print and electronic ISSNs, taken from Crossref and cross-checked with OpenAlex; issn_verified=false means only one source confirmed them. apc_usd is the fee in US dollars (approximate); apc_inr is kept in step using data/fx.json. popular_in lists ISO country codes where the venue is a common choice for students (the original catalogue is ['IN']); international additions have [] and verified=false unless their indexing was checked.",
   "venues": [
     {
       "id": "ieee-indicon",
@@ -56,7 +56,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-tencon",
@@ -113,7 +117,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-tensymp",
@@ -163,7 +171,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-conecct",
@@ -220,7 +232,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-indiscon",
@@ -270,7 +286,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ncc",
@@ -309,7 +329,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-spcom",
@@ -342,7 +366,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-ants",
@@ -378,7 +406,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-hipc",
@@ -412,7 +444,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "vlsid",
@@ -446,7 +482,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-pedes",
@@ -479,7 +519,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "npsc",
@@ -510,7 +554,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-incap",
@@ -538,7 +586,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-mapcon",
@@ -566,7 +618,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "icccnt",
@@ -615,7 +671,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-i2ct",
@@ -665,7 +725,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-icaccs",
@@ -709,7 +773,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-icoei",
@@ -758,7 +826,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-iciccs",
@@ -795,7 +867,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-iccmc",
@@ -839,7 +915,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-icesc",
@@ -882,7 +962,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-icirca",
@@ -925,7 +1009,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-asiancon",
@@ -971,7 +1059,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-gcat",
@@ -1020,7 +1112,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-mysurucon",
@@ -1070,7 +1166,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-punecon",
@@ -1120,7 +1220,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-delcon",
@@ -1170,7 +1274,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-upcon",
@@ -1226,7 +1334,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-calcon",
@@ -1276,7 +1388,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-silcon",
@@ -1326,7 +1442,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-ocit",
@@ -1373,7 +1493,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-wiecon",
@@ -1423,7 +1547,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-ises",
@@ -1459,7 +1587,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "icacci",
@@ -1511,7 +1643,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Proceedings of past editions appear in IEEE Xplore. Confirm this year's edition is IEEE-sponsored or technically co-sponsored, and check registration fees on the official CFP.",
-      "selectivity": "safe"
+      "selectivity": "safe",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "icvgip",
@@ -1542,7 +1678,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Long-running Indian vision conference; proceedings in ACM Digital Library. Selective.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "cods-comad",
@@ -1575,7 +1715,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "ACM India's data science conference; has research and young-researcher tracks.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "acm-compute",
@@ -1602,7 +1746,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Computing-education focus. Check whether the current edition publishes in ACM DL.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ncvpripg",
@@ -1631,7 +1779,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Recent editions published in Springer CCIS; confirm for the current year.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "cvip",
@@ -1661,7 +1813,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Hosted by IITs/IIITs; proceedings in Springer CCIS in past years.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "premi",
@@ -1697,7 +1853,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Biennial, ISI Kolkata lineage; proceedings in Springer LNCS.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "icdcit",
@@ -1731,7 +1891,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Held at KIIT Bhubaneswar; proceedings in Springer LNCS.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "iciss",
@@ -1764,7 +1928,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "India's main security research conference; proceedings in Springer LNCS.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-lncs",
@@ -1810,7 +1978,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-lnns",
@@ -1865,7 +2037,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-lnee",
@@ -1914,7 +2090,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-ccis",
@@ -1962,7 +2142,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-sist",
@@ -2005,7 +2189,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "This is a book series, not a single conference. Many Indian conferences publish their proceedings here. Check that the specific conference is listed on the series page before paying a registration fee.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-aisc",
@@ -2041,7 +2229,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Older series widely used by Indian conferences; new volumes largely moved to LNNS. Check current status and indexing.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-ais",
@@ -2076,7 +2268,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Springer series used by several Indian conferences. Indexing not verified by Nivaya.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-lndect",
@@ -2114,7 +2310,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Springer series. Indexing not verified by Nivaya; check the series page.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "springer-lnme",
@@ -2146,7 +2346,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Common for Indian mechanical engineering conferences. Indexing not verified by Nivaya.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "procedia-cs",
@@ -2192,7 +2396,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Open-access proceedings; fees are paid via the conference. Confirm the conference is listed by Elsevier.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "aip-cp",
@@ -2223,7 +2431,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Used by many Indian multidisciplinary conferences. Check current Scopus coverage and the specific conference.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "iop-mse",
@@ -2252,7 +2464,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Scopus coverage reportedly ended for newer volumes. Verify current indexing before relying on it.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "mtp",
@@ -2281,7 +2497,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Scopus coverage of recent volumes has reportedly changed. Verify current indexing before relying on it.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-access",
@@ -2348,10 +2568,14 @@
       "url_kind": "official",
       "typical_deadline_months": [],
       "fee_model": "apc",
-      "apc_inr": 170000,
+      "apc_inr": 185000,
       "verified": true,
-      "notes": "Gold open access, fast review. APC shown is an approximate INR conversion of the USD fee; check site.",
-      "selectivity": "realistic"
+      "notes": "Gold open access, fast review. APC is approximate (US$ list price; INR at the current rate); check site.",
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 1995
     },
     {
       "id": "ieee-sensors-j",
@@ -2385,7 +2609,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid journal: free to publish on the subscription route. Competitive.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "ieee-iotj",
@@ -2418,7 +2646,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid, high-impact and selective. Better for strong, well-evaluated work.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "sadhana",
@@ -2475,7 +2707,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Indian Academy of Sciences engineering journal; no charge on the subscription route.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "iete-jr",
@@ -2535,7 +2771,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "IETE journal; popular with Indian ECE researchers.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "iete-tr",
@@ -2584,7 +2824,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Favours review and tutorial-style papers.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "dsj",
@@ -2623,7 +2867,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "DRDO's open-access journal with no author charges.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "jie-b",
@@ -2683,7 +2931,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Covers electrical, electronics, telecom and computer engineering. Subscription route available.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "jie-c",
@@ -2718,7 +2970,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Mechanical, production and aerospace engineering.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "ijit",
@@ -2769,7 +3025,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Published for the Bharati Vidyapeeth Institute; popular with Indian CS authors.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "sncs",
@@ -2821,7 +3081,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Broad-scope CS journal; subscription route has no charge.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "nca",
@@ -2861,7 +3125,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route. Competitive.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "soft-computing",
@@ -2901,7 +3169,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "mtap",
@@ -2936,7 +3208,11 @@
       "apc_inr": 0,
       "verified": false,
       "notes": "Web of Science status reportedly changed in 2024. Verify current indexing.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "wpc",
@@ -2977,7 +3253,11 @@
       "apc_inr": 0,
       "verified": false,
       "notes": "Popular with Indian ECE authors. Verify current WoS/Scopus status.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "cssp",
@@ -3018,7 +3298,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "cluster",
@@ -3055,7 +3339,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "supercomputing",
@@ -3091,7 +3379,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "eswa",
@@ -3130,7 +3422,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route. High-volume but selective.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "asoc",
@@ -3169,7 +3465,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; free subscription route.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "compeleceng",
@@ -3229,7 +3529,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid; broad scope across computing and electrical engineering.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "prl",
@@ -3261,7 +3565,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Short-paper format; hybrid.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "eaai",
@@ -3302,7 +3610,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "AI applied to engineering problems; hybrid.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "bspc",
@@ -3337,7 +3649,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "aeu",
@@ -3376,7 +3692,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "iot-elsevier",
@@ -3407,7 +3727,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Hybrid.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "measurement-sensors",
@@ -3436,7 +3760,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Open access with an APC. Indexing and fee not verified by Nivaya; check site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "eprime",
@@ -3472,7 +3800,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Newer open-access journal. Indexing and fee not verified by Nivaya; check site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "array",
@@ -3510,7 +3842,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Open-access CS journal. Indexing and fee not verified by Nivaya; check site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "sci-reports",
@@ -3557,10 +3893,14 @@
       "url_kind": "official",
       "typical_deadline_months": [],
       "fee_model": "apc",
-      "apc_inr": 230000,
+      "apc_inr": 249000,
       "verified": true,
-      "notes": "Multidisciplinary open access. APC is an approximate INR conversion of the USD fee; check site.",
-      "selectivity": "reach"
+      "notes": "Multidisciplinary open access. APC is approximate (US$ list price; INR at the current rate); check site.",
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 2690
     },
     {
       "id": "peerj-cs",
@@ -3605,7 +3945,11 @@
       "apc_inr": null,
       "verified": true,
       "notes": "Open access with an APC; fee not recorded here, check site.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "current-science",
@@ -3635,7 +3979,11 @@
       "apc_inr": 0,
       "verified": true,
       "notes": "Indian multidisciplinary science journal. Engineering papers need clear scientific contribution.",
-      "selectivity": "realistic"
+      "selectivity": "realistic",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": 0
     },
     {
       "id": "jbd",
@@ -3673,7 +4021,11 @@
       "apc_inr": null,
       "verified": false,
       "notes": "Open access with an APC. Indexing and fee not verified by Nivaya; check site.",
-      "selectivity": "reach"
+      "selectivity": "reach",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "stoten",
@@ -3709,7 +4061,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Top-tier environmental science journal (subscription route is free)."
+      "notes": "Top-tier environmental science journal (subscription route is free).",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "j-env-mgmt",
@@ -3743,7 +4099,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ema-springer",
@@ -3780,7 +4140,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "espr-springer",
@@ -3814,7 +4178,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "eco-informatics",
@@ -3848,7 +4216,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; strong fit for ML applied to ecology and environmental data."
+      "notes": "Hybrid; strong fit for ML applied to ecology and environmental data.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "jbi-elsevier",
@@ -3883,7 +4255,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Flagship biomedical informatics journal."
+      "notes": "Flagship biomedical informatics journal.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "aiim-elsevier",
@@ -3917,7 +4293,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "cbm-elsevier",
@@ -3953,7 +4333,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-jbhi",
@@ -3989,7 +4373,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid IEEE Transactions-tier journal."
+      "notes": "Hybrid IEEE Transactions-tier journal.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "bmc-midm",
@@ -4022,7 +4410,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Open access; APC applies (check site for fee waivers)."
+      "notes": "Open access; APC applies (check site for fee waivers).",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "imu-elsevier",
@@ -4054,7 +4446,11 @@
       "apc_inr": null,
       "verified": false,
       "selectivity": "realistic",
-      "notes": "Open access companion journal; check current APC and indexing."
+      "notes": "Open access companion journal; check current APC and indexing.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "compag-elsevier",
@@ -4092,7 +4488,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Top venue for ML, computer vision, and IoT in agriculture."
+      "notes": "Top venue for ML, computer vision, and IoT in agriculture.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "smart-ag-tech",
@@ -4128,7 +4528,11 @@
       "apc_inr": null,
       "verified": false,
       "selectivity": "realistic",
-      "notes": "Newer open-access Elsevier journal for agri-tech; verify APC on site."
+      "notes": "Newer open-access Elsevier journal for agri-tech; verify APC on site.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "precision-ag",
@@ -4164,7 +4568,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ipa-elsevier",
@@ -4198,7 +4606,11 @@
       "apc_inr": null,
       "verified": false,
       "selectivity": "realistic",
-      "notes": "Published with China Agricultural University / Elsevier; check current fee policy."
+      "notes": "Published with China Agricultural University / Elsevier; check current fee policy.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ai-in-ag",
@@ -4229,7 +4641,11 @@
       "apc_inr": null,
       "verified": false,
       "selectivity": "realistic",
-      "notes": "Open access KeAi/Elsevier journal; check APC and indexing."
+      "notes": "Open access KeAi/Elsevier journal; check APC and indexing.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "scs-elsevier",
@@ -4264,7 +4680,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Top-tier smart cities and urban sustainability journal."
+      "notes": "Top-tier smart cities and urban sustainability journal.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "cities-elsevier",
@@ -4297,7 +4717,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-isc2",
@@ -4330,7 +4754,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Flagship IEEE Smart Cities conference; check current edition site."
+      "notes": "Flagship IEEE Smart Cities conference; check current edition site.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "suscom-elsevier",
@@ -4364,7 +4792,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-wfiot",
@@ -4398,7 +4830,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Annual IEEE IoT flagship forum."
+      "notes": "Annual IEEE IoT flagship forum.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "adhoc-elsevier",
@@ -4432,7 +4868,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "pmc-elsevier",
@@ -4465,7 +4905,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ppna-springer",
@@ -4498,7 +4942,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Hybrid; subscription route has no fee."
+      "notes": "Hybrid; subscription route has no fee.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "itl-wiley",
@@ -4531,7 +4979,11 @@
       "apc_inr": null,
       "verified": false,
       "selectivity": "realistic",
-      "notes": "Short-letter format; verify indexing and review timelines on site."
+      "notes": "Short-letter format; verify indexing and review timelines on site.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ren-energy",
@@ -4565,7 +5017,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Top renewable energy journal (subscription route is free)."
+      "notes": "Top renewable energy journal (subscription route is free).",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "applied-energy",
@@ -4599,7 +5055,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Flagship energy systems journal."
+      "notes": "Flagship energy systems journal.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "solar-energy",
@@ -4633,7 +5093,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Official journal of the International Solar Energy Society."
+      "notes": "Official journal of the International Solar Energy Society.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "ieee-tse",
@@ -4668,7 +5132,11 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "reach",
-      "notes": "Top IEEE journal for grid integration of renewables."
+      "notes": "Top IEEE journal for grid integration of renewables.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
     },
     {
       "id": "energy-reports",
@@ -4702,7 +5170,1325 @@
       "apc_inr": null,
       "verified": true,
       "selectivity": "realistic",
-      "notes": "Open access Elsevier journal; check APC on site."
+      "notes": "Open access Elsevier journal; check APC on site.",
+      "popular_in": [
+        "IN"
+      ],
+      "apc_usd": null
+    },
+    {
+      "id": "neurips",
+      "name": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "type": "conference",
+      "publisher": "NeurIPS Foundation",
+      "indexing": [],
+      "topics": [
+        "artificial intelligence",
+        "deep learning",
+        "explainable ai",
+        "machine learning",
+        "neural networks",
+        "optimization",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://neurips.cc",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top machine-learning conference; papers are free to read on the NeurIPS proceedings site.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "icml",
+      "name": "International Conference on Machine Learning (ICML)",
+      "type": "conference",
+      "publisher": "International Machine Learning Society",
+      "indexing": [],
+      "topics": [
+        "artificial intelligence",
+        "deep learning",
+        "machine learning",
+        "neural networks",
+        "optimization",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://icml.cc",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top machine-learning conference; proceedings published in PMLR (open access).",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "iclr",
+      "name": "International Conference on Learning Representations (ICLR)",
+      "type": "conference",
+      "publisher": "ICLR",
+      "indexing": [],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "deep learning",
+        "machine learning",
+        "natural language processing",
+        "neural networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://iclr.cc",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Open peer review on OpenReview; reviews are public.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "aaai",
+      "name": "AAAI Conference on Artificial Intelligence",
+      "type": "conference",
+      "publisher": "AAAI Press",
+      "indexing": [],
+      "topics": [
+        "artificial intelligence",
+        "computer vision",
+        "deep learning",
+        "intelligent systems",
+        "machine learning",
+        "natural language processing",
+        "neural networks",
+        "optimization"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://aaai.org/conference/aaai/",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Broad AI conference run by the Association for the Advancement of Artificial Intelligence.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ijcai",
+      "name": "International Joint Conference on Artificial Intelligence (IJCAI)",
+      "type": "conference",
+      "publisher": "IJCAI Organization",
+      "indexing": [],
+      "topics": [
+        "artificial intelligence",
+        "deep learning",
+        "expert systems",
+        "fuzzy systems",
+        "intelligent systems",
+        "machine learning",
+        "neural networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.ijcai.org",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Long-running general AI conference; proceedings free on ijcai.org.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "cvpr",
+      "name": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "machine learning",
+        "pattern recognition",
+        "video analysis"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://cvpr.thecvf.com",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top computer-vision conference; papers also free on the CVF open-access site.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "iccv",
+      "name": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "pattern recognition",
+        "video processing"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://iccv.thecvf.com",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Held every two years (odd years).",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "eccv",
+      "name": "European Conference on Computer Vision (ECCV)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "deep learning",
+        "image processing",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://link.springer.com/conference/eccv",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Held every two years (even years); proceedings in Springer LNCS.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "acl",
+      "name": "Annual Meeting of the Association for Computational Linguistics (ACL)",
+      "type": "conference",
+      "publisher": "Association for Computational Linguistics",
+      "indexing": [],
+      "topics": [
+        "deep learning",
+        "information retrieval",
+        "machine learning",
+        "natural language processing",
+        "speech processing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://aclanthology.org/venues/acl/",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top NLP conference; all papers free in the ACL Anthology.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "emnlp",
+      "name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "type": "conference",
+      "publisher": "Association for Computational Linguistics",
+      "indexing": [],
+      "topics": [
+        "deep learning",
+        "information retrieval",
+        "machine learning",
+        "natural language processing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://aclanthology.org/venues/emnlp/",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top NLP conference; all papers free in the ACL Anthology.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "kdd",
+      "name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+      "type": "conference",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM",
+        "Scopus"
+      ],
+      "topics": [
+        "big data",
+        "data mining",
+        "data science",
+        "machine learning",
+        "recommender systems"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://kdd.org",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Leading data-mining conference with research and applied tracks.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "chi",
+      "name": "ACM CHI Conference on Human Factors in Computing Systems",
+      "type": "conference",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM",
+        "Scopus"
+      ],
+      "topics": [
+        "educational technology",
+        "human computer interaction",
+        "mhealth",
+        "wearable devices"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dl.acm.org/conference/chi",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top HCI conference; also has posters (late-breaking work).",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "icse",
+      "name": "IEEE/ACM International Conference on Software Engineering (ICSE)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "ACM",
+        "Scopus"
+      ],
+      "topics": [
+        "machine learning systems",
+        "programming education",
+        "software engineering"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICSE+software+engineering",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Flagship software-engineering conference; has student research competition tracks.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "icassp",
+      "name": "IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "audio processing",
+        "image processing",
+        "machine learning",
+        "signal processing",
+        "speech processing"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICASSP",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Flagship IEEE Signal Processing Society conference.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "icip",
+      "name": "IEEE International Conference on Image Processing (ICIP)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "image processing",
+        "medical imaging",
+        "signal processing",
+        "video processing"
+      ],
+      "fields": [
+        "ECE",
+        "CS",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICIP+image+processing",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "IEEE Signal Processing Society's image-processing conference.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-icc",
+      "name": "IEEE International Conference on Communications (ICC)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "communication systems",
+        "computer networks",
+        "machine learning for communication",
+        "wireless communication"
+      ],
+      "fields": [
+        "ECE",
+        "CS"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=IEEE+ICC+communications",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "IEEE Communications Society flagship; many workshops suit student work.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-globecom",
+      "name": "IEEE Global Communications Conference (GLOBECOM)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "5g",
+        "communication systems",
+        "internet of things",
+        "network security",
+        "wireless communication"
+      ],
+      "fields": [
+        "ECE",
+        "CS"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=GLOBECOM",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "IEEE Communications Society flagship, held each December.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-infocom",
+      "name": "IEEE International Conference on Computer Communications (INFOCOM)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "computer networks",
+        "edge computing",
+        "network protocols",
+        "software defined networking",
+        "wireless communication"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=INFOCOM",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top networking conference; selective.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "icra",
+      "name": "IEEE International Conference on Robotics and Automation (ICRA)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "computer vision",
+        "control systems",
+        "drones",
+        "mechatronics",
+        "robotics"
+      ],
+      "fields": [
+        "Mech",
+        "ECE",
+        "CS",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ICRA+robotics",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Flagship IEEE Robotics and Automation Society conference.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "iros",
+      "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "agricultural robotics",
+        "control systems",
+        "mechatronics",
+        "robotics",
+        "uav"
+      ],
+      "fields": [
+        "Mech",
+        "ECE",
+        "CS",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=IROS+intelligent+robots",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Major robotics conference, co-sponsored by IEEE and the Robotics Society of Japan.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "iscas",
+      "name": "IEEE International Symposium on Circuits and Systems (ISCAS)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "analog circuits",
+        "circuit theory",
+        "digital design",
+        "low power design",
+        "system on chip",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE",
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=ISCAS",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Flagship IEEE Circuits and Systems Society conference.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-pesgm",
+      "name": "IEEE Power & Energy Society General Meeting (PESGM)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "energy storage",
+        "grid integration",
+        "microgrid",
+        "power systems",
+        "renewable energy",
+        "smart grid"
+      ],
+      "fields": [
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Power+Energy+Society+General+Meeting",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Largest IEEE power-engineering meeting; held in North America.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "miccai",
+      "name": "Medical Image Computing and Computer Assisted Intervention (MICCAI)",
+      "type": "conference",
+      "publisher": "Springer",
+      "indexing": [
+        "Springer",
+        "Scopus"
+      ],
+      "topics": [
+        "biomedical",
+        "computer vision",
+        "deep learning",
+        "medical image analysis",
+        "medical imaging"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://link.springer.com/conference/miccai",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Top medical-imaging conference; proceedings in Springer LNCS.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "plos-one",
+      "name": "PLOS ONE",
+      "type": "journal",
+      "publisher": "PLOS",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "bioinformatics",
+        "data science",
+        "engineering",
+        "environmental science",
+        "machine learning",
+        "public health",
+        "science"
+      ],
+      "fields": [
+        "All"
+      ],
+      "url": "https://journals.plos.org/plosone/",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Multidisciplinary open access; judges soundness rather than novelty. Charges an APC; fee waivers exist.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "mdpi-sensors",
+      "name": "Sensors",
+      "type": "journal",
+      "publisher": "MDPI",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "internet of things",
+        "remote sensing",
+        "sensors",
+        "signal processing",
+        "smart sensors",
+        "wearable sensors",
+        "wireless sensor networks"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS",
+        "IT",
+        "Mech"
+      ],
+      "url": "https://www.mdpi.com/journal/sensors",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Open access with fast review; check this year's APC and special-issue fit.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "mdpi-electronics",
+      "name": "Electronics",
+      "type": "journal",
+      "publisher": "MDPI",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "communication systems",
+        "electronics",
+        "embedded systems",
+        "power electronics",
+        "vlsi"
+      ],
+      "fields": [
+        "ECE",
+        "EEE",
+        "CS"
+      ],
+      "url": "https://www.mdpi.com/journal/electronics",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Open access; broad electronics and computing scope.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "mdpi-applsci",
+      "name": "Applied Sciences",
+      "type": "journal",
+      "publisher": "MDPI",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "applied science",
+        "civil engineering",
+        "engineering",
+        "machine learning",
+        "materials science",
+        "mechatronics"
+      ],
+      "fields": [
+        "All"
+      ],
+      "url": "https://www.mdpi.com/journal/applsci",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Open access, very broad scope.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "mdpi-energies",
+      "name": "Energies",
+      "type": "journal",
+      "publisher": "MDPI",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "electric vehicles",
+        "energy management",
+        "energy storage",
+        "power systems",
+        "renewable energy",
+        "smart grid"
+      ],
+      "fields": [
+        "EEE",
+        "Mech"
+      ],
+      "url": "https://www.mdpi.com/journal/energies",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Open access energy journal.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "heliyon",
+      "name": "Heliyon",
+      "type": "journal",
+      "publisher": "Cell Press (Elsevier)",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "data science",
+        "engineering",
+        "environmental science",
+        "materials science",
+        "science"
+      ],
+      "fields": [
+        "All"
+      ],
+      "url": "https://www.cell.com/heliyon",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Open access, all disciplines. Clarivate put its Web of Science indexing on hold in 2024; check current status.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "frontiers-ai",
+      "name": "Frontiers in Artificial Intelligence",
+      "type": "journal",
+      "publisher": "Frontiers",
+      "indexing": [
+        "Scopus"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "explainable ai",
+        "machine learning",
+        "natural language processing"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.frontiersin.org/journals/artificial-intelligence",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "apc",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Open access; publishes article types including brief research reports.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-tpami",
+      "name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "computer vision",
+        "deep learning",
+        "machine learning",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Transactions+on+Pattern+Analysis+and+Machine+Intelligence",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Among the most selective journals in vision and ML.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-tnnls",
+      "name": "IEEE Transactions on Neural Networks and Learning Systems",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "deep learning",
+        "machine learning",
+        "neural networks",
+        "optimization"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Transactions+on+Neural+Networks+and+Learning+Systems",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Selective IEEE Computational Intelligence Society journal.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-tie",
+      "name": "IEEE Transactions on Industrial Electronics",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "control systems",
+        "converters",
+        "industrial iot",
+        "mechatronics",
+        "motor drives",
+        "power electronics"
+      ],
+      "fields": [
+        "EEE",
+        "ECE",
+        "Mech"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Transactions+on+Industrial+Electronics",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Selective; strong experimental results expected.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-tsg",
+      "name": "IEEE Transactions on Smart Grid",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "energy management",
+        "energy markets",
+        "microgrid",
+        "power systems",
+        "smart grid"
+      ],
+      "fields": [
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Transactions+on+Smart+Grid",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Selective IEEE Power & Energy Society journal.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ieee-tpwrs",
+      "name": "IEEE Transactions on Power Systems",
+      "type": "journal",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "energy markets",
+        "grid integration",
+        "optimization",
+        "power system protection",
+        "power systems"
+      ],
+      "fields": [
+        "EEE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Transactions+on+Power+Systems",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Core IEEE Power & Energy Society journal.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "pattern-recognition",
+      "name": "Pattern Recognition",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "biometrics",
+        "computer vision",
+        "image processing",
+        "machine learning",
+        "pattern recognition"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://www.sciencedirect.com/journal/pattern-recognition",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Long-running Elsevier journal; selective.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "neural-networks",
+      "name": "Neural Networks",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "deep learning",
+        "machine learning",
+        "neural networks"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/neural-networks",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Official journal of the International Neural Network Society.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "knosys",
+      "name": "Knowledge-Based Systems",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "artificial intelligence",
+        "data mining",
+        "expert systems",
+        "machine learning",
+        "recommender systems"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/knowledge-based-systems",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Applied AI journal; selective.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "comnet",
+      "name": "Computer Networks",
+      "type": "journal",
+      "publisher": "Elsevier",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "computer networks",
+        "internet of things",
+        "network protocols",
+        "network security",
+        "software defined networking",
+        "wireless communication"
+      ],
+      "fields": [
+        "CS",
+        "ECE",
+        "IT"
+      ],
+      "url": "https://www.sciencedirect.com/journal/computer-networks",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Broad networking journal.",
+      "selectivity": "realistic",
+      "popular_in": []
+    },
+    {
+      "id": "jmlr",
+      "name": "Journal of Machine Learning Research",
+      "type": "journal",
+      "publisher": "JMLR",
+      "indexing": [
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "machine learning",
+        "neural networks",
+        "optimization",
+        "theory of computation"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://www.jmlr.org",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "free",
+      "apc_inr": 0,
+      "apc_usd": 0,
+      "verified": true,
+      "notes": "Free to publish and free to read. Expects strong theory or methods.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "acm-csur",
+      "name": "ACM Computing Surveys",
+      "type": "journal",
+      "publisher": "ACM",
+      "indexing": [
+        "ACM",
+        "Scopus",
+        "WoS"
+      ],
+      "topics": [
+        "computer networks",
+        "machine learning",
+        "review articles",
+        "security",
+        "software engineering",
+        "survey"
+      ],
+      "fields": [
+        "CS",
+        "IT"
+      ],
+      "url": "https://dl.acm.org/journal/csur",
+      "url_kind": "official",
+      "typical_deadline_months": [],
+      "fee_model": "hybrid",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": true,
+      "notes": "Survey articles only; a thorough literature review can fit here.",
+      "selectivity": "reach",
+      "popular_in": []
+    },
+    {
+      "id": "ijcnn",
+      "name": "IEEE International Joint Conference on Neural Networks (IJCNN)",
+      "type": "conference",
+      "publisher": "IEEE",
+      "indexing": [
+        "IEEE",
+        "Scopus"
+      ],
+      "topics": [
+        "deep learning",
+        "evolutionary computation",
+        "fuzzy systems",
+        "machine learning",
+        "neural networks"
+      ],
+      "fields": [
+        "CS",
+        "IT",
+        "ECE"
+      ],
+      "url": "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=International+Joint+Conference+on+Neural+Networks",
+      "url_kind": "search",
+      "typical_deadline_months": [],
+      "fee_model": "registration",
+      "apc_inr": null,
+      "apc_usd": null,
+      "verified": false,
+      "notes": "Part of the IEEE World Congress on Computational Intelligence in even years.",
+      "selectivity": "realistic",
+      "popular_in": []
     }
   ]
 }

@@ -49,6 +49,8 @@ FAKE_LLM = os.getenv("FAKE_LLM", "0") == "1"
 
 # ISSN ownership checks against DOAJ and OpenAlex (risk signals). Results are cached for 7 days here.
 ISSN_LOOKUPS = os.getenv("ISSN_LOOKUPS", "1") == "1"
+# Institution search and lookups go to the ROR API (api.ror.org). Tests turn this off.
+ROR_LOOKUPS = os.getenv("ROR_LOOKUPS", "1") == "1"
 ISSN_CACHE_PATH = os.getenv("ISSN_CACHE_PATH", str(BASE_DIR / ".cache" / "issn_cache.json"))
 
 FIELDS = ["CS", "ECE", "EEE", "IT", "Mech", "Civil", "Other"]

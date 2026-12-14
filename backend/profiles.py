@@ -49,7 +49,7 @@ def _url(body, key, regex, fmt, errors, label):
     return fmt.format(m.group(1))
 
 
-def validate_profile_update(body, colleges, today=None):
+def validate_profile_update(body, colleges, today=None, directory=None):
     """Partial update: only keys present in body are validated and returned."""
     today = today or date.today()
     if not isinstance(body, dict):
@@ -62,8 +62,8 @@ def validate_profile_update(body, colleges, today=None):
             errors["username"] = msg
         row["username"] = name
 
-    if "college" in body:
-        reports.clean_college(body, colleges, row, errors)
+    if "college" in body or "institution" in body:
+        reports.clean_college(body, colleges, row, errors, directory)
 
     if "branch" in body:
         branch = body.get("branch")
@@ -187,6 +187,7 @@ def public_profile(profile, papers, venue_by_id):
         "full_name": profile.get("full_name"),
         "avatar_url": profile.get("avatar_url"),
         "college": None if profile.get("hide_college") else profile.get("college"),
+        "college_country": None if profile.get("hide_college") else profile.get("college_country"),
         "branch": profile.get("branch"),
         "grad_year": profile.get("grad_year"),
         "linkedin_url": profile.get("linkedin_url"),

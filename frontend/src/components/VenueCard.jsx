@@ -3,6 +3,7 @@ import { ArrowUpRight, Megaphone } from "lucide-react";
 import RiskBadge from "./RiskBadge.jsx";
 import VenueStats from "./VenueStats.jsx";
 import { Button } from "@/components/ui/button.jsx";
+import { useCurrency } from "@/lib/currency.jsx";
 
 const TYPE_LABEL = { conference: "Conference", journal: "Journal", proceedings_series: "Proceedings series" };
 
@@ -14,6 +15,16 @@ const SELECTIVITY = {
 
 const INDEX_NAME = { WoS: "Web of Science", IEEE: "IEEE Xplore" };
 
+/** Fee line in the reader's currency when we have an amount; otherwise the server's wording. */
+function feeText(v, money) {
+  const f = v.fee;
+  if (!f) return v.fees;
+  if (f.model === "free" || f.apc_usd === 0 || f.apc_inr === 0) return v.fees;
+  if (typeof f.apc_usd === "number") return `~${money(f.apc_usd, "USD")} APC (approx., check site)`;
+  if (typeof f.apc_inr === "number") return `~${money(f.apc_inr, "INR")} APC (approx., check site)`;
+  return v.fees;
+}
+
 // One record in the catalogue: venue facts in a ruled list, data in mono, and the reasons always open,
 // as numbered notes. rank/match_score are absent on the venue page; sample is the static landing example.
 export default function VenueCard({ v, rank, stats, onReport, isPage = false, sample = false, level, className = "" }) {
@@ -21,6 +32,7 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false, sa
   const lvl = level ?? (isPage ? 1 : 3);
   const Heading = `h${lvl}`;
   const SubHeading = `h${Math.min(lvl + 1, 6)}`;
+  const { money } = useCurrency();
   const notes = [...v.risk.reasons, ...v.fit_notes];
   const rows = [
     [
@@ -31,7 +43,7 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false, sa
         "No indexing on record"
       ),
     ],
-    ["Fees", <span className="data">{v.fees}</span>],
+    ["Fees", <span className="data">{feeText(v, money)}</span>],
     ["Deadline", v.deadline],
     ["Selectivity", SELECTIVITY[v.selectivity] || SELECTIVITY.realistic],
   ];

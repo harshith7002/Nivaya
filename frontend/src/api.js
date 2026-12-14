@@ -130,6 +130,13 @@ export const getExplore = (params) => {
   const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null)).toString();
   return request("GET", `/api/explore${qs ? `?${qs}` : ""}`);
 };
-export const getLeaderboard = (year) => request("GET", `/api/leaderboard${year ? `?year=${year}` : ""}`);
+export const getLeaderboard = (year, country) => {
+  const qs = new URLSearchParams(Object.entries({ year, country }).filter(([, v]) => v)).toString();
+  return request("GET", `/api/leaderboard${qs ? `?${qs}` : ""}`);
+};
+export const getFx = () => request("GET", "/api/fx");
+// Interactive search: one quick try, no wake-up retries (the next keystroke searches again).
+export const searchInstitutions = (q) =>
+  request("GET", `/api/institutions?q=${encodeURIComponent(q)}`, { timeoutMs: 12000, budgetMs: 0 });
 export const getVenue = (id) => request("GET", `/api/venues/${encodeURIComponent(id)}`);
 export const getHealth = () => request("GET", "/api/health", { timeoutMs: 15000 });

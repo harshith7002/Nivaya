@@ -1,0 +1,502 @@
+{
+  "_readme": "Old college dropdown names mapped to ROR (ror.org) organisations by scripts/map_colleges_ror.py, reviewed by hand. null = no exact match; those rows keep their name and get no ROR id.",
+  "colleges": {
+    "ABV-IIITM Gwalior": null,
+    "Aligarh Muslim University (ZHCET)": {
+      "ror_id": "03kw9gc02",
+      "name": "Aligarh Muslim University",
+      "country_code": "IN"
+    },
+    "Amrita Vishwa Vidyapeetham": {
+      "ror_id": "03am10p12",
+      "name": "Amrita Vishwa Vidyapeetham",
+      "country_code": "IN"
+    },
+    "Andhra University College of Engineering": null,
+    "Anna University (CEG)": null,
+    "Bharati Vidyapeeth College of Engineering, Pune": null,
+    "BITS Pilani": {
+      "ror_id": "001p3jz28",
+      "name": "Birla Institute of Technology and Science, Pilani",
+      "country_code": "IN"
+    },
+    "BMS College of Engineering": null,
+    "Chaitanya Bharathi Institute of Technology (CBIT)": {
+      "ror_id": "047ymzq84",
+      "name": "Chaitanya Bharathi Institute of Technology",
+      "country_code": "IN"
+    },
+    "Chandigarh University": {
+      "ror_id": "05t4pvx35",
+      "name": "Chandigarh University",
+      "country_code": "IN"
+    },
+    "Cochin University of Science and Technology (CUSAT)": {
+      "ror_id": "00a4kqq17",
+      "name": "Cochin University of Science and Technology",
+      "country_code": "IN"
+    },
+    "Coimbatore Institute of Technology": {
+      "ror_id": "01nsshk90",
+      "name": "Coimbatore Institute of Technology",
+      "country_code": "IN"
+    },
+    "College of Engineering Pune (COEP Tech)": {
+      "ror_id": "008128n17",
+      "name": "COEP Technological University",
+      "country_code": "IN"
+    },
+    "College of Engineering Trivandrum (CET)": {
+      "ror_id": "01q6dzp07",
+      "name": "College of Engineering Trivandrum",
+      "country_code": "IN"
+    },
+    "DA-IICT Gandhinagar": {
+      "ror_id": "02d5b7g69",
+      "name": "Dhirubhai Ambani University",
+      "country_code": "IN"
+    },
+    "Delhi Technological University (DTU)": {
+      "ror_id": "01ztcvt22",
+      "name": "Delhi Technological University",
+      "country_code": "IN"
+    },
+    "Dwarkadas J. Sanghvi College of Engineering": {
+      "ror_id": "04d4hxn32",
+      "name": "Dwarkadas J. Sanghvi College of Engineering",
+      "country_code": "IN"
+    },
+    "GITAM University": {
+      "ror_id": "0440p1d37",
+      "name": "GITAM University",
+      "country_code": "IN"
+    },
+    "IIIT Allahabad": {
+      "ror_id": "03rgjt374",
+      "name": "Indian Institute of Information Technology Allahabad",
+      "country_code": "IN"
+    },
+    "IIIT Bangalore": null,
+    "IIIT Delhi": null,
+    "IIIT Hyderabad": {
+      "ror_id": "05f11g639",
+      "name": "International Institute of Information Technology, Hyderabad",
+      "country_code": "IN"
+    },
+    "IIITDM Jabalpur": {
+      "ror_id": "00gmd7q80",
+      "name": "Indian Institute of Information Technology Design and Manufacturing Jabalpur",
+      "country_code": "IN"
+    },
+    "IIITDM Kancheepuram": {
+      "ror_id": "023c9pb11",
+      "name": "Indian Institute of Information Technology, Design and Manufacturing, Kancheepuram",
+      "country_code": "IN"
+    },
+    "IIT (BHU) Varanasi": {
+      "ror_id": "01kh5gc44",
+      "name": "Indian Institute of Technology BHU",
+      "country_code": "IN"
+    },
+    "IIT (ISM) Dhanbad": {
+      "ror_id": "013v3cc28",
+      "name": "Indian Institute of Technology Dhanbad",
+      "country_code": "IN"
+    },
+    "IIT Bhilai": {
+      "ror_id": "02sscsx71",
+      "name": "Indian Institute of Technology Bhilai",
+      "country_code": "IN"
+    },
+    "IIT Bhubaneswar": {
+      "ror_id": "04gx72j20",
+      "name": "Indian Institute of Technology Bhubaneswar",
+      "country_code": "IN"
+    },
+    "IIT Bombay": {
+      "ror_id": "02qyf5152",
+      "name": "Indian Institute of Technology Bombay",
+      "country_code": "IN"
+    },
+    "IIT Delhi": {
+      "ror_id": "049tgcd06",
+      "name": "Indian Institute of Technology Delhi",
+      "country_code": "IN"
+    },
+    "IIT Dharwad": {
+      "ror_id": "0509djg30",
+      "name": "Indian Institute of Technology Dharwad",
+      "country_code": "IN"
+    },
+    "IIT Gandhinagar": {
+      "ror_id": "0036p5w23",
+      "name": "Indian Institute of Technology Gandhinagar",
+      "country_code": "IN"
+    },
+    "IIT Goa": {
+      "ror_id": "02v7trd43",
+      "name": "Indian Institute of Technology Goa",
+      "country_code": "IN"
+    },
+    "IIT Guwahati": {
+      "ror_id": "0022nd079",
+      "name": "Indian Institute of Technology Guwahati",
+      "country_code": "IN"
+    },
+    "IIT Hyderabad": {
+      "ror_id": "01j4v3x97",
+      "name": "Indian Institute of Technology Hyderabad",
+      "country_code": "IN"
+    },
+    "IIT Indore": {
+      "ror_id": "01hhf7w52",
+      "name": "Indian Institute of Technology Indore",
+      "country_code": "IN"
+    },
+    "IIT Jammu": {
+      "ror_id": "02f0vsw63",
+      "name": "Indian Institute of Technology Jammu",
+      "country_code": "IN"
+    },
+    "IIT Jodhpur": {
+      "ror_id": "03yacj906",
+      "name": "Indian Institute of Technology Jodhpur",
+      "country_code": "IN"
+    },
+    "IIT Kanpur": {
+      "ror_id": "05pjsgx75",
+      "name": "Indian Institute of Technology Kanpur",
+      "country_code": "IN"
+    },
+    "IIT Kharagpur": {
+      "ror_id": "03w5sq511",
+      "name": "Indian Institute of Technology Kharagpur",
+      "country_code": "IN"
+    },
+    "IIT Madras": {
+      "ror_id": "03v0r5n49",
+      "name": "Indian Institute of Technology Madras",
+      "country_code": "IN"
+    },
+    "IIT Mandi": {
+      "ror_id": "05r9r2f34",
+      "name": "Indian Institute of Technology Mandi",
+      "country_code": "IN"
+    },
+    "IIT Palakkad": {
+      "ror_id": "0264cg909",
+      "name": "Indian Institute of Technology Palakkad",
+      "country_code": "IN"
+    },
+    "IIT Patna": {
+      "ror_id": "01ft5vz71",
+      "name": "Indian Institute of Technology Patna",
+      "country_code": "IN"
+    },
+    "IIT Roorkee": {
+      "ror_id": "00582g326",
+      "name": "Indian Institute of Technology Roorkee",
+      "country_code": "IN"
+    },
+    "IIT Ropar": {
+      "ror_id": "02qkhhn56",
+      "name": "Indian Institute of Technology Ropar",
+      "country_code": "IN"
+    },
+    "IIT Tirupati": {
+      "ror_id": "01xtkxh20",
+      "name": "Indian Institute of Technology Tirupati",
+      "country_code": "IN"
+    },
+    "Indian Institute of Science (IISc) Bangalore": {
+      "ror_id": "04dese585",
+      "name": "Indian Institute of Science Bangalore",
+      "country_code": "IN"
+    },
+    "Indira Gandhi Delhi Technical University for Women (IGDTUW)": {
+      "ror_id": "057c5p638",
+      "name": "Indira Gandhi Delhi Technical University for Women",
+      "country_code": "IN"
+    },
+    "Jadavpur University": {
+      "ror_id": "02af4h012",
+      "name": "Jadavpur University",
+      "country_code": "IN"
+    },
+    "Jamia Millia Islamia": {
+      "ror_id": "00pnhhv55",
+      "name": "Jamia Millia Islamia",
+      "country_code": "IN"
+    },
+    "JNTU Hyderabad": null,
+    "JSS Science and Technology University (SJCE)": {
+      "ror_id": "04mnmkz07",
+      "name": "JSS Science and Technology University",
+      "country_code": "IN"
+    },
+    "K. J. Somaiya College of Engineering": null,
+    "KIIT University": {
+      "ror_id": "00k8zt527",
+      "name": "KIIT University",
+      "country_code": "IN"
+    },
+    "KL University": {
+      "ror_id": "02k949197",
+      "name": "Koneru Lakshmaiah Education Foundation",
+      "country_code": "IN"
+    },
+    "KLE Technological University": {
+      "ror_id": "04yh52k23",
+      "name": "KLE Technological University",
+      "country_code": "IN"
+    },
+    "Kongu Engineering College": {
+      "ror_id": "02yndg457",
+      "name": "Kongu Engineering College",
+      "country_code": "IN"
+    },
+    "Kumaraguru College of Technology": {
+      "ror_id": "05dvptm82",
+      "name": "Kumaraguru College of Technology",
+      "country_code": "IN"
+    },
+    "LNMIIT Jaipur": null,
+    "Lovely Professional University (LPU)": {
+      "ror_id": "00et6q107",
+      "name": "Lovely Professional University",
+      "country_code": "IN"
+    },
+    "Manipal Institute of Technology": {
+      "ror_id": "00f2ys339",
+      "name": "Manipal Institute of Technology",
+      "country_code": "IN"
+    },
+    "Mepco Schlenk Engineering College": {
+      "ror_id": "00afsg865",
+      "name": "Mepco Schlenk Engineering College",
+      "country_code": "IN"
+    },
+    "Netaji Subhas University of Technology (NSUT)": {
+      "ror_id": "01fczmh85",
+      "name": "Netaji Subhas University of Technology",
+      "country_code": "IN"
+    },
+    "NIE Mysuru": null,
+    "Nirma University": {
+      "ror_id": "05qkq7x38",
+      "name": "Nirma University",
+      "country_code": "IN"
+    },
+    "NIT Agartala": {
+      "ror_id": "03swyrn62",
+      "name": "National Institute of Technology Agartala",
+      "country_code": "IN"
+    },
+    "NIT Allahabad (MNNIT)": {
+      "ror_id": "04dp7tp96",
+      "name": "Motilal Nehru National Institute of Technology",
+      "country_code": "IN"
+    },
+    "NIT Andhra Pradesh": {
+      "ror_id": "0456pcg54",
+      "name": "National Institute of Technology Andhra Pradesh",
+      "country_code": "IN"
+    },
+    "NIT Arunachal Pradesh": {
+      "ror_id": "020cr8c43",
+      "name": "National Institute of Technology Arunachal Pradesh",
+      "country_code": "IN"
+    },
+    "NIT Bhopal (MANIT)": {
+      "ror_id": "026vtd268",
+      "name": "Maulana Azad National Institute of Technology",
+      "country_code": "IN"
+    },
+    "NIT Calicut": {
+      "ror_id": "03yyd7552",
+      "name": "National Institute of Technology Calicut",
+      "country_code": "IN"
+    },
+    "NIT Delhi": {
+      "ror_id": "032twef21",
+      "name": "National Institute of Technology Delhi",
+      "country_code": "IN"
+    },
+    "NIT Durgapur": {
+      "ror_id": "04ds0jm32",
+      "name": "National Institute of Technology Durgapur",
+      "country_code": "IN"
+    },
+    "NIT Goa": {
+      "ror_id": "01vmfpj79",
+      "name": "National Institute of Technology Goa",
+      "country_code": "IN"
+    },
+    "NIT Hamirpur": {
+      "ror_id": "01nc8zs04",
+      "name": "National Institute of Technology Hamirpur",
+      "country_code": "IN"
+    },
+    "NIT Jaipur (MNIT)": {
+      "ror_id": "0077k1j32",
+      "name": "Malaviya National Institute of Technology Jaipur",
+      "country_code": "IN"
+    },
+    "NIT Jalandhar": {
+      "ror_id": "03xt0bg88",
+      "name": "Dr. B. R. Ambedkar National Institute of Technology Jalandhar",
+      "country_code": "IN"
+    },
+    "NIT Jamshedpur": {
+      "ror_id": "01sebzx27",
+      "name": "National Institute of Technology Jamshedpur",
+      "country_code": "IN"
+    },
+    "NIT Karnataka (Surathkal)": {
+      "ror_id": "01hz4v948",
+      "name": "National Institute of Technology Karnataka",
+      "country_code": "IN"
+    },
+    "NIT Kurukshetra": {
+      "ror_id": "04909p852",
+      "name": "National Institute of Technology Kurukshetra",
+      "country_code": "IN"
+    },
+    "NIT Manipur": {
+      "ror_id": "00aazk693",
+      "name": "National Institute of Technology Manipur",
+      "country_code": "IN"
+    },
+    "NIT Meghalaya": {
+      "ror_id": "020vd6n84",
+      "name": "National Institute of Technology Meghalaya",
+      "country_code": "IN"
+    },
+    "NIT Mizoram": null,
+    "NIT Nagaland": {
+      "ror_id": "04cbvzp68",
+      "name": "National Institute of Technology Nagaland",
+      "country_code": "IN"
+    },
+    "NIT Nagpur (VNIT)": {
+      "ror_id": "02zrtpp84",
+      "name": "Visvesvaraya National Institute of Technology",
+      "country_code": "IN"
+    },
+    "NIT Patna": {
+      "ror_id": "056wyhh33",
+      "name": "National Institute of Technology Patna",
+      "country_code": "IN"
+    },
+    "NIT Puducherry": {
+      "ror_id": "02tare285",
+      "name": "National Institute of Technology, Puducherry",
+      "country_code": "IN"
+    },
+    "NIT Raipur": {
+      "ror_id": "02y553197",
+      "name": "National Institute of Technology Raipur",
+      "country_code": "IN"
+    },
+    "NIT Rourkela": {
+      "ror_id": "011gmn932",
+      "name": "National Institute of Technology Rourkela",
+      "country_code": "IN"
+    },
+    "NIT Sikkim": {
+      "ror_id": "04pam3b03",
+      "name": "National Institute of Technology Sikkim",
+      "country_code": "IN"
+    },
+    "NIT Silchar": {
+      "ror_id": "001ws2a36",
+      "name": "National Institute Of Technology Silchar",
+      "country_code": "IN"
+    },
+    "NIT Srinagar": {
+      "ror_id": "03sfwvw54",
+      "name": "National Institute of Technology Srinagar",
+      "country_code": "IN"
+    },
+    "NIT Surat (SVNIT)": {
+      "ror_id": "02y394t43",
+      "name": "Sardar Vallabhbhai National Institute of Technology Surat",
+      "country_code": "IN"
+    },
+    "NIT Tiruchirappalli": {
+      "ror_id": "047x65e68",
+      "name": "National Institute of Technology Tiruchirappalli",
+      "country_code": "IN"
+    },
+    "NIT Uttarakhand": {
+      "ror_id": "05pet6f20",
+      "name": "National Institute of Technology Uttarakhand",
+      "country_code": "IN"
+    },
+    "NIT Warangal": {
+      "ror_id": "017ebfz38",
+      "name": "National Institute of Technology Warangal",
+      "country_code": "IN"
+    },
+    "Osmania University College of Engineering": null,
+    "PES University": {
+      "ror_id": "05m169e78",
+      "name": "PES University",
+      "country_code": "IN"
+    },
+    "PSG College of Technology": {
+      "ror_id": "01tez1r52",
+      "name": "PSG College of Technology",
+      "country_code": "IN"
+    },
+    "Pune Institute of Computer Technology (PICT)": null,
+    "Punjab Engineering College (PEC)": {
+      "ror_id": "00bsj2955",
+      "name": "Punjab Engineering College",
+      "country_code": "IN"
+    },
+    "Ramaiah Institute of Technology": {
+      "ror_id": "02nyr4y94",
+      "name": "Ramaiah Institute of Technology",
+      "country_code": "IN"
+    },
+    "RV College of Engineering": null,
+    "Sardar Patel Institute of Technology (SPIT)": null,
+    "SASTRA University": {
+      "ror_id": "032jk8892",
+      "name": "SASTRA University",
+      "country_code": "IN"
+    },
+    "Sathyabama Institute of Science and Technology": {
+      "ror_id": "01defpn95",
+      "name": "Sathyabama Institute of Science and Technology",
+      "country_code": "IN"
+    },
+    "Shiv Nadar University": {
+      "ror_id": "05aqahr97",
+      "name": "Shiv Nadar University",
+      "country_code": "IN"
+    },
+    "SRM Institute of Science and Technology": {
+      "ror_id": "050113w36",
+      "name": "SRM Institute of Science and Technology",
+      "country_code": "IN"
+    },
+    "SSN College of Engineering": null,
+    "Symbiosis Institute of Technology": null,
+    "Thapar Institute of Engineering and Technology": {
+      "ror_id": "00wdq3744",
+      "name": "Thapar Institute of Engineering & Technology",
+      "country_code": "IN"
+    },
+    "Veermata Jijabai Technological Institute (VJTI)": null,
+    "Vellore Institute of Technology (VIT)": {
+      "ror_id": "00qzypv28",
+      "name": "Vellore Institute of Technology University",
+      "country_code": "IN"
+    },
+    "Vignan's University": null,
+    "VNR Vignana Jyothi Institute of Engineering and Technology": null,
+    "Walchand College of Engineering, Sangli": null
+  }
+}

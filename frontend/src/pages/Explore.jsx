@@ -8,9 +8,13 @@ import { Card, CardContent } from "@/components/ui/card.jsx";
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 import Combobox from "@/components/Combobox.jsx";
 import FeedItem from "@/components/explore/FeedItem.jsx";
+import InstitutionPicker from "@/components/InstitutionPicker.jsx";
+import { COUNTRY_OPTIONS } from "@/lib/countries.js";
 import Leaderboard from "@/components/explore/Leaderboard.jsx";
 
-const FILTERS = ["q", "college", "branch", "venue", "year"];
+// Sent to the API. "cname" (the chosen institution's display name) only labels the picker.
+const FILTERS = ["q", "college", "country", "branch", "venue", "year"];
+const isRorId = (v) => /^0[a-z0-9]{6}[0-9]{2}$/.test(v || "");
 
 function FeedSkeleton() {
   // After a few seconds, explain the wait: the free server may be waking up (requests retry meanwhile).
@@ -52,13 +56,20 @@ export default function Explore() {
   }, []);
 
   // Push filter changes into the URL (shareable), always back to page 1.
-  function setFilter(key, value) {
+  function setFilters(changes) {
     const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
     next.delete("page");
     setParams(next);
   }
+  const setFilter = (key, value) => setFilters({ [key]: value });
+  const pickInstitution = (v) => setFilters({ college: v ? v.ror_id || v.name : "", cname: v?.name || "" });
+  const institution = filters.college
+    ? { ror_id: isRorId(filters.college) ? filters.college : undefined, name: params.get("cname") || filters.college }
+    : null;
 
   // Debounced keyword search.
   useEffect(() => {
@@ -87,7 +98,7 @@ export default function Explore() {
     if (!opts) return null;
     const any = (label) => ({ value: "", label });
     return {
-      college: [any("Any college"), ...opts.colleges.map((c) => ({ value: c, label: c }))],
+      country: [any("Any country"), ...COUNTRY_OPTIONS],
       branch: [any("Any branch"), ...opts.branches.map((b) => ({ value: b, label: b }))],
       venue: [any("Any venue"), ...opts.venues.map((v) => ({ value: v.id, label: v.name }))],
       year: [any("Any year"), ...Array.from({ length: 11 }, (_, i) => String(thisYear + 1 - i)).map((y) => ({ value: y, label: y }))],
@@ -111,12 +122,12 @@ export default function Explore() {
           <p className="label-caps">Student papers</p>
           <h1 className="mt-2 text-xl">What students like you got published</h1>
           <p className="mt-2 text-base text-ink-2">
-            Accepted papers added by students on Nivaya, newest first. Filter by your college or branch to see where
-            your seniors published.
+            Accepted papers added by students and early-career researchers on Nivaya, newest first. Filter by
+            institution, country or branch to see where people like you published.
           </p>
         </div>
         <a href="#leaderboard" className="flex min-h-11 items-center text-sm font-medium text-accent-600 hover:underline lg:hidden">
-          College leaderboard
+          Institution leaderboard
         </a>
       </div>
 
@@ -136,9 +147,18 @@ export default function Explore() {
               />
             </InputGroup>
             {options && (
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <InstitutionPicker
+                  id="filter-college"
+                  value={institution}
+                  onChange={pickInstitution}
+                  allowTyped={false}
+                  placeholder="Any institution"
+                  clearLabel="Any institution"
+                  className={`col-span-2 sm:col-span-1 ${filters.college ? "border-ink" : ""}`}
+                />
                 {[
-                  ["college", "Search colleges…"],
+                  ["country", "Search countries…"],
                   ["branch", "Search branches…"],
                   ["venue", "Search venues…"],
                   ["year", "Year…"],
@@ -223,8 +243,10 @@ export default function Explore() {
         <aside className="lg:sticky lg:top-4">
           <Leaderboard
             activeCollege={filters.college}
+            country={filters.country}
             onPickCollege={(c) => {
-              setFilter("college", filters.college === c ? "" : c);
+              const key = c.ror_id || c.college;
+              pickInstitution(filters.college === key ? null : { ror_id: c.ror_id, name: c.college });
               // On phones the board sits under the feed: bring the filtered list into view.
               document.getElementById("feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}

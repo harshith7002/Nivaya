@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button.jsx";
 import UserMenu from "@/components/UserMenu.jsx";
 import { LogoMark } from "@/components/brand/Logo.jsx";
 import { SUPPORT_EMAIL } from "@/components/LegalPage.jsx";
+import { CurrencySelect } from "@/lib/currency.jsx";
 
 function Header() {
   return (
@@ -72,8 +73,9 @@ function Footer() {
             <LogoMark className="size-6" /> Nivaya
           </p>
           <p className="mt-2 text-sm text-ink-3">
-            A field guide to publishing for engineering students in India. We show risk signals, not verdicts:
-            confirm indexing, fees and deadlines on the venue's own site before you pay anything.
+            A field guide to publishing for students and early-career researchers, made in India. We show risk
+            signals, not verdicts: confirm indexing, fees and deadlines on the venue's own site before you pay
+            anything.
           </p>
         </div>
         <nav aria-label="Footer" className="text-sm">
@@ -95,7 +97,10 @@ function Footer() {
             </li>
           </ul>
         </nav>
-        <p className="text-xs text-ink-3 sm:col-span-2">© {new Date().getFullYear()} nivaya.xyz</p>
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+          <p className="text-xs text-ink-3">© {new Date().getFullYear()} nivaya.xyz</p>
+          <CurrencySelect id="footer-currency" label="Show fees in" />
+        </div>
       </div>
     </footer>
   );

@@ -7,6 +7,8 @@ import VenueCard from "@/components/VenueCard.jsx";
 import RedFlags from "@/components/landing/RedFlags.jsx";
 import { SAMPLE_GOOD } from "@/components/landing/samples.js";
 
+import { useCurrency } from "@/lib/currency.jsx";
+
 const RATINGS = [
   ["bg-ok", "Low risk", "Known publisher and indexing we could confirm. Still check this year's fees and deadline."],
   ["bg-saffron", "Check first", "Something we couldn't confirm. Read the reasons before you pay anything."],
@@ -20,7 +22,7 @@ const FAQ = [
   },
   {
     q: "Where do the venues come from?",
-    a: "From a list we put together and check by hand: IEEE, Springer, Elsevier and other conferences, proceedings and journals that Indian students actually publish in. A language model reads your abstract to pull out keywords and draft your outline, but it never suggests venues, so it can't invent a fake one.",
+    a: "From a list we put together and check by hand: IEEE, Springer, Elsevier, ACM and other conferences, proceedings and journals. It covers the venues students in India publish in most, plus well-known international ones; the “Popular in India” switch narrows it to the first group. A language model reads your abstract to pull out keywords and draft your outline, but it never suggests venues, so it can't invent a fake one.",
   },
   {
     q: "Does “Low risk” mean my paper will be in Scopus?",
@@ -103,7 +105,7 @@ function Waitlist() {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@college.ac.in"
+          placeholder="you@university.edu"
         />
         <Button type="submit" disabled={state.status === "loading"} className="shrink-0">
           {state.status === "loading" ? "Adding you…" : "Tell me when it's ready"}
@@ -117,16 +119,17 @@ function Waitlist() {
 }
 
 export default function Landing() {
+  const { money } = useCurrency();
   return (
     <>
       <section className="mx-auto grid max-w-6xl gap-12 px-4 pt-10 pb-16 sm:px-5 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:pb-24">
         <div>
-          <p className="label-caps text-saffron-ink">For B.Tech and M.Tech students in India</p>
+          <p className="label-caps text-saffron-ink">For students and early-career researchers</p>
           <h1 className="mt-4 text-2xl">Publish your project somewhere that actually counts.</h1>
           <p className="mt-6 max-w-xl text-base text-ink-2">
-            Your college wants an indexed paper before placements, and your inbox is full of journals promising
-            acceptance in 3 days. Paste your abstract and we'll match it to real IEEE, Springer and Elsevier venues,
-            with the warning signs spelled out, so you don't pay ₹8,000 to a journal nobody indexes.
+            Your university wants an indexed paper, and your inbox is full of journals promising acceptance in 3 days.
+            Paste your abstract and we'll match it to real IEEE, Springer, Elsevier and ACM venues, with the warning
+            signs spelled out, so you don't pay {money(8000, "INR")} to a journal nobody indexes.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <Button asChild size="lg" className="px-6">
@@ -181,7 +184,7 @@ export default function Landing() {
         <div className="grid gap-10 border-t border-rule pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
           <div>
             <h2 id="faq-heading" className="text-xl">
-              Questions students ask us
+              Questions people ask us
             </h2>
             <div className="mt-8 max-w-md border-l-2 border-saffron pl-4">
               <p className="font-serif text-lg font-semibold text-ink">Coming next</p>

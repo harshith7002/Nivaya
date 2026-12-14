@@ -7,6 +7,8 @@ import re
 from collections import Counter, defaultdict
 from datetime import date
 
+import countries
+import institutions
 import reports
 
 PAGE_SIZE = 20
@@ -35,7 +37,17 @@ def parse_filters(args, venue_ids, today=None):
     if college:
         if len(college) > 150:
             raise FilterError("college", "College name is too long.")
-        f["college"] = college
+        rid = institutions.ror_id(college) if ("ror.org/" in college or institutions.ROR_ID_RE.match(college)) else None
+        if rid:
+            f["college_ror_id"] = rid
+        else:
+            f["college"] = college
+    country = (args.get("country") or "").strip()
+    if country:
+        code = countries.clean(country)
+        if not code:
+            raise FilterError("country", "Unknown country code.")
+        f["country"] = code
     branch = (args.get("branch") or "").strip()
     if branch:
         if len(branch) > 30:
@@ -83,6 +95,8 @@ def feed_item(row, venue_by_id):
             "full_name": s.get("full_name"),
             "avatar_url": s.get("avatar_url"),
             "college": None if s.get("hide_college") else s.get("college"),
+            "college_ror_id": None if s.get("hide_college") else s.get("college_ror_id"),
+            "college_country": None if s.get("hide_college") else s.get("college_country"),
             "branch": s.get("branch"),
         },
     }
@@ -92,15 +106,25 @@ def leaderboard(rows, size=LEADERBOARD_SIZE):
     """rows: verified accepted papers for one year (store.feed rows).
 
     A paper counts once per college even if several co-authors from that college list it
-    (deduplicated by DOI). Colleges are grouped case-insensitively.
+    (deduplicated by DOI). Colleges are grouped by ROR id when known, else case-insensitively by name;
+    a name used by a ROR-tagged profile joins that ROR group (old profiles from before ROR).
     """
     papers, students, spellings = defaultdict(set), defaultdict(set), defaultdict(Counter)
+    ror_of_name, country = {}, {}
+    for r in rows:
+        s = r["student"]
+        if s.get("college_ror_id") and s.get("college"):
+            ror_of_name.setdefault(re.sub(r"\s+", " ", s["college"].strip().lower()), s["college_ror_id"])
     for r in rows:
         s = r["student"]
         college = (s.get("college") or "").strip()
         if not college or s.get("hide_college") or r.get("verification") != reports.VERIFIED_AUTHOR:
             continue
-        key = re.sub(r"\s+", " ", college.lower())
+        name_key = re.sub(r"\s+", " ", college.lower())
+        rid = s.get("college_ror_id") or ror_of_name.get(name_key)
+        key = f"ror:{rid}" if rid else name_key
+        if s.get("college_country"):
+            country.setdefault(key, s["college_country"])
         papers[key].add(r.get("doi") or f"id:{r['id']}")
         students[key].add(s["username"])
         spellings[key][college] += 1
@@ -111,5 +135,6 @@ def leaderboard(rows, size=LEADERBOARD_SIZE):
         if score != last:  # ties share a rank: 1, 2, 2, 4
             rank, last = i, score
         out.append({"rank": rank, "college": spellings[k].most_common(1)[0][0],
+                    "ror_id": k[4:] if k.startswith("ror:") else None, "country": country.get(k),
                     "papers": len(papers[k]), "students": len(students[k])})
     return out

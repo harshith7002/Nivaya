@@ -1,5 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 import PageSkeleton from "@/components/PageSkeleton.jsx";
+import InstitutionPicker, { institutionBody, institutionFromProfile } from "@/components/InstitutionPicker.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Check, ExternalLink, Plus, Trash2 } from "lucide-react";
@@ -50,18 +51,18 @@ function fromList(value, list) {
 
 function ProfileForm({ opts }) {
   const { token, profile, setProfile, user } = useAuth();
-  const college = fromList(profile.college, opts.colleges);
   const branch = fromList(profile.branch, opts.branches);
   const [form, setForm] = useState({
     username: profile.username || suggestUsername(profile.full_name, profile.email),
-    college: college.pick,
-    college_other: college.other,
     branch: branch.pick,
     branch_other: branch.other,
     grad_year: profile.grad_year ? String(profile.grad_year) : "",
     linkedin_url: profile.linkedin_url || "",
     github_url: profile.github_url || "",
   });
+  // Institution is sent only when changed, so an old profile's college isn't re-validated on every save.
+  const [institution, setInstitution] = useState(() => institutionFromProfile(profile));
+  const [institutionTouched, setInstitutionTouched] = useState(false);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: "idle", msg: "" });
   const [nameCheck, setNameCheck] = useState(null); // {available, error}
@@ -83,10 +84,6 @@ function ProfileForm({ opts }) {
     return () => clearTimeout(t);
   }, [form.username, profile.username, token]);
 
-  const collegeOptions = useMemo(
-    () => [...opts.colleges.map((c) => ({ value: c, label: c })), { value: OTHER, label: "Other (type it)" }],
-    [opts]
-  );
   const branchOptions = useMemo(
     () => [...opts.branches.map((b) => ({ value: b, label: b })), { value: OTHER, label: "Other (type it)" }],
     [opts]
@@ -94,13 +91,19 @@ function ProfileForm({ opts }) {
 
   async function save(e) {
     e.preventDefault();
-    const body = { ...form, grad_year: form.grad_year === "" ? null : Number(form.grad_year) };
+    const body = {
+      ...form,
+      grad_year: form.grad_year === "" ? null : Number(form.grad_year),
+      ...(institutionTouched ? institutionBody(institution) : {}),
+    };
     body.username = form.username.trim().toLowerCase();
     if (!body.username) delete body.username;
     setStatus({ state: "saving", msg: "" });
     try {
       const { profile: saved } = await updateMe(token, body);
       setProfile(saved);
+      setInstitution(institutionFromProfile(saved));
+      setInstitutionTouched(false);
       setErrors({});
       setNameCheck(null);
       setStatus({ state: "saved", msg: "" });
@@ -145,19 +148,18 @@ function ProfileForm({ opts }) {
         <Input id="set-name" value={profile.full_name || user?.email || ""} disabled />
       </Field>
 
-      <Field id="set-college" label="College" error={errors.college}>
-        <Combobox
+      <Field id="set-college" label="University or college" error={errors.college}>
+        <InstitutionPicker
           id="set-college"
-          options={collegeOptions}
-          value={form.college}
-          onChange={set("college")}
-          placeholder="Choose your college"
-          searchPlaceholder="Search colleges…"
+          value={institution}
+          onChange={(v) => {
+            setInstitution(v);
+            setInstitutionTouched(true);
+            setStatus({ state: "idle", msg: "" });
+          }}
           invalid={!!errors.college}
+          clearLabel="No institution"
         />
-        {form.college === OTHER && (
-          <Input aria-label="College name" placeholder="College name" value={form.college_other} onChange={set("college_other")} maxLength={150} />
-        )}
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -358,7 +360,7 @@ export default function Settings() {
         <CardHeader>
           <CardTitle>Sign in to build your profile</CardTitle>
           <CardDescription>
-            One page with your papers and DOI links, ready to put on LinkedIn or your placement resume.
+            One page with your papers and DOI links, ready to put on LinkedIn or your CV.
           </CardDescription>
         </CardHeader>
         <CardContent>

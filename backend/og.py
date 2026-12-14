@@ -73,7 +73,7 @@ def render_profile(profile):
     if not profile:
         draw.text((PAD, 260), "Student publications, verified.", font=_font(64), fill=INK,
                   stroke_width=1, stroke_fill=INK)
-        draw.text((PAD, 350), "Find legit venues and see where students actually got published.",
+        draw.text((PAD, 350), "For students and early-career researchers, worldwide.",
                   font=_font(32), fill=MUTED)
         draw.text((PAD, H - 70), "nivaya.xyz", font=_font(30), fill=NAVY_TEXT, anchor="ls")
         return _png(img)

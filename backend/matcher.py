@@ -4,6 +4,7 @@ import re
 from datetime import date
 
 import config
+import fx
 
 STOPWORDS = {
     "a", "an", "the", "of", "for", "and", "in", "on", "to", "with", "using", "based",
@@ -81,16 +82,25 @@ def _field_ok(venue, field):
     return "All" in vf or bool(vf & allowed)
 
 
-def _budget(venue, budget):
-    """Return (allowed, multiplier, note)."""
-    limit = config.BUDGETS.get(budget)
+def budget_limit_usd(budget, rates):
+    """Budget as a USD ceiling: None = any, 0 = free only.
+
+    Accepts the original keys ("free", "5k" = ₹5,000, "any") or {"max": amount, "currency": code}."""
+    if isinstance(budget, dict):
+        return fx.to_usd(budget["max"], budget["currency"], rates)
+    inr = config.BUDGETS.get(budget)
+    return None if inr is None else fx.to_usd(inr, "INR", rates)
+
+
+def _budget(venue, limit, rates):
+    """Return (allowed, multiplier, note). limit is a USD ceiling (None = any budget)."""
     fee_model = venue.get("fee_model", "unknown")
-    apc = venue.get("apc_inr")
+    apc = fx.venue_fee_usd(venue, rates)
     if limit is None:  # any budget
         return True, 1.0, None
     if fee_model == "free" or apc == 0:
         return True, 1.0, None
-    if apc is not None and apc > limit:
+    if apc is not None and apc > limit + 1e-9:
         return False, 0, None
     if fee_model == "apc" and apc is None:
         return False, 0, None  # open-access charges here are well above the limit
@@ -119,8 +129,12 @@ def _timeline(venue, months, today=None):
     return mult, note
 
 
-def match_venues(extraction, field, budget, timeline_months, venues=None, today=None):
+def match_venues(extraction, field, budget, timeline_months, venues=None, today=None, rates=None,
+                 popular_in=None):
+    """popular_in: an ISO country code ("IN") to keep only venues popular with students there."""
     venues = venues if venues is not None else load_venues()
+    rates = rates or fx.load_rates()["rates"]
+    limit = budget_limit_usd(budget, rates)
     keywords = extraction["keywords"]
     domain_terms = [extraction["domain"]] + list(extraction.get("subdomains", []))
     # Students' keywords rarely all appear in a CFP; ~60% coverage counts as a full match.
@@ -130,7 +144,9 @@ def match_venues(extraction, field, budget, timeline_months, venues=None, today=
     for v in venues:
         if not _field_ok(v, field):
             continue
-        ok, budget_mult, budget_note = _budget(v, budget)
+        if popular_in and popular_in not in v.get("popular_in", []):
+            continue
+        ok, budget_mult, budget_note = _budget(v, limit, rates)
         if not ok:
             continue
 

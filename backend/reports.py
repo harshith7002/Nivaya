@@ -9,6 +9,9 @@ from urllib.parse import quote, urlparse
 import requests
 
 import config
+import countries
+import fx
+import institutions
 from names import is_author
 from profanity import contains_profanity
 
@@ -132,24 +135,45 @@ def clean_venue(body, venue_ids, row, errors):
         errors["venue"] = "Unknown venue."
 
 
-def clean_college(body, colleges, row, errors):
-    """college from the list, 'other' + college_other, or empty (None)."""
+_legacy = None
+
+
+def legacy_colleges():
+    """Old dropdown name -> ROR match (cached)."""
+    global _legacy
+    if _legacy is None:
+        _legacy = institutions.load_legacy()
+    return _legacy
+
+
+def clean_college(body, colleges, row, errors, directory=None):
+    """Institution -> row college / college_ror_id / college_country.
+
+    New clients send body["institution"] (see institutions.clean_institution). Older clients send
+    college from the old list (mapped to its ROR id via data/college_ror.json), 'other' + college_other
+    (+ optional college_country), or empty.
+    """
+    if "institution" in body:
+        institutions.clean_institution(body, row, errors, directory)
+        return
     college, college_other = body.get("college"), _text(body, "college_other")
     if college == "other":
         if not 3 <= len(college_other) <= 150:
             errors["college"] = "Type your college name (3-150 characters)."
         elif contains_profanity(college_other):
             errors["college"] = "Please use your college's real name."
-        row["college"] = college_other
+        row.update(college=college_other, college_ror_id=None,
+                   college_country=countries.clean(body.get("college_country")))
     elif college in colleges:
-        row["college"] = college
+        match = legacy_colleges().get(college)
+        row.update(college=college, college_ror_id=match["ror_id"] if match else None, college_country="IN")
     elif not college:
-        row["college"] = None
+        row.update(college=None, college_ror_id=None, college_country=None)
     else:
         errors["college"] = "Pick a college from the list, or Other."
 
 
-def validate_report(body, venue_ids, colleges, today=None):
+def validate_report(body, venue_ids, colleges, today=None, directory=None, rates=None):
     """Return (clean_row, errors). The row has no user_id/verified yet."""
     today = today or date.today()
     errors, row = {}, {}
@@ -175,12 +199,27 @@ def validate_report(body, venue_ids, colleges, today=None):
         row["review_weeks"] = _num(body.get("review_weeks"), 0, 104)
     except ValueError:
         errors["review_weeks"] = "Review time must be 0-104 weeks."
-    try:
-        row["fee_inr"] = _num(body.get("fee_inr"), 0, 500000, integer=True)
-    except ValueError:
-        errors["fee_inr"] = "Fee must be between ₹0 and ₹5,00,000."
+    # Fee: stored in INR. New clients may send {"fee": amount, "fee_currency": "USD"}; it is converted.
+    if body.get("fee_currency") not in (None, "", "INR") or body.get("fee") not in (None, ""):
+        currency = body.get("fee_currency") or "INR"
+        rates = rates or fx.load_rates()["rates"]
+        try:
+            if currency not in fx.CURRENCIES:
+                raise ValueError
+            amount = _num(body.get("fee"), 0, 1e9)
+            inr = None if amount is None else int(round(amount / rates[currency] * rates["INR"]))
+            if inr is not None and inr > 500000:
+                raise ValueError
+            row["fee_inr"] = inr
+        except ValueError:
+            errors["fee_inr"] = "Fee must be 0 or more (and under about US$5,400)."
+    else:
+        try:
+            row["fee_inr"] = _num(body.get("fee_inr"), 0, 500000, integer=True)
+        except ValueError:
+            errors["fee_inr"] = "Fee must be between ₹0 and ₹5,00,000."
 
-    clean_college(body, colleges, row, errors)
+    clean_college(body, colleges, row, errors, directory)
 
     try:
         row.update({k: v for k, v in parse_link(body.get("link")).items() if k in ("link", "doi")})

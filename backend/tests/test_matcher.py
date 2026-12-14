@@ -85,7 +85,7 @@ def test_deadline_label_never_invents_dates():
 
 def test_real_dataset_loads_and_matches():
     vs = matcher.load_venues()
-    assert 100 <= len(vs) <= 150
+    assert 150 <= len(vs) <= 200
     for v in vs:
         assert v["typical_deadline_months"] == [] or all(1 <= m <= 12 for m in v["typical_deadline_months"])
         assert v.get("selectivity") in {"reach", "realistic", "safe"}

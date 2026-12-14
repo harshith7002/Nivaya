@@ -1,9 +1,10 @@
 import { BadgeCheck } from "lucide-react";
-
-const inr = (n) => (n === 0 ? "Free" : `₹${n.toLocaleString("en-IN")}`);
+import { useCurrency } from "@/lib/currency.jsx";
 
 /** What students who submitted here reported. Numbers only appear once there are enough reports. */
 export default function VenueStats({ stats }) {
+  const { money } = useCurrency();
+  const inr = (n) => (n === 0 ? "Free" : money(n, "INR"));
   if (!stats) return null;
   if (!stats.enough) {
     return (

@@ -4,8 +4,8 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="14 December 2026"
-      intro="Nivaya helps students find legitimate places to publish. We collect as little as we can, we don't sell your data, and you can ask us to delete it at any time."
+      updated="15 December 2026"
+      intro="Nivaya helps students and early-career researchers find legitimate places to publish. We collect as little as we can, we don't sell your data, and you can ask us to delete it at any time."
     >
       <Section title="What we collect">
         <List>
@@ -15,14 +15,15 @@ export default function Privacy() {
           </li>
           <li>
             <strong>Reports you submit</strong>, such as where you published, the outcome, review time, fees,
-            your college and any link or comment you add. Reports may be shown publicly in aggregate (for example,
+            your institution and its country, and any link or comment you add. Reports may be shown publicly in aggregate (for example,
             "acceptance rate at this venue"), and you choose what goes in them.
           </li>
           <li>
-            <strong>Your public profile</strong>, if you set one up: username, college, branch, graduation year,
+            <strong>Your public profile</strong>, if you set one up: username, institution (with its country and
+            ROR id), branch, graduation year,
             LinkedIn and GitHub links, and the papers you list (title, venue, year, outcome and a DOI, IEEE Xplore or
             arXiv link). This is public at nivaya.xyz/u/your-username, including your Google name and picture,
-            unless you make the profile private. You can also hide your college or rejected papers. We never
+            unless you make the profile private. You can also hide your institution or rejected papers. We never
             host PDFs.
           </li>
           <li>
@@ -64,7 +65,15 @@ export default function Privacy() {
             <strong>Groq</strong>: receives the project ideas and abstracts you submit, to extract keywords and
             generate outlines.
           </li>
+          <li>
+            <strong>ROR</strong> (ror.org): when you search for your institution, our server sends the search text
+            to ROR's public registry. Nothing else about you is sent.
+          </li>
         </List>
+        <p>
+          These providers may store or process data outside your country. Where the GDPR applies, we rely on the
+          safeguards they offer for international transfers, such as standard contractual clauses.
+        </p>
       </Section>
 
       <Section title="What we don't do">
@@ -85,6 +94,53 @@ export default function Privacy() {
           To delete your account and everything linked to it, email <Mail subject="Delete my Nivaya account" /> from
           the Google address you signed in with. To leave the waitlist, email us from that address. We'll confirm
           once it's done.
+        </p>
+      </Section>
+
+      <Section title="Your rights under the GDPR (EU, EEA and UK)">
+        <p>
+          If you're in the European Union, the European Economic Area or the United Kingdom, the General Data
+          Protection Regulation (GDPR, or the UK GDPR) gives you these rights over your personal data:
+        </p>
+        <List>
+          <li>
+            <strong>Access</strong>: ask for a copy of the data we hold about you.
+          </li>
+          <li>
+            <strong>Correction</strong>: fix anything that's wrong. Most of it you can edit yourself in Settings.
+          </li>
+          <li>
+            <strong>Deletion</strong>: ask us to erase your account, reports, papers and waitlist email.
+          </li>
+          <li>
+            <strong>Restriction and objection</strong>: ask us to stop or limit using your data.
+          </li>
+          <li>
+            <strong>Portability</strong>: get your data in a machine-readable format (JSON).
+          </li>
+          <li>
+            <strong>Withdrawing consent</strong>: where we rely on your consent (for example the waitlist), you can
+            withdraw it at any time.
+          </li>
+          <li>
+            <strong>Complaint</strong>: you can complain to your local data protection authority. We'd appreciate
+            the chance to sort it out first.
+          </li>
+        </List>
+        <p>
+          <strong>How we use your data lawfully.</strong> We process your sign-in, profile, reports and papers to
+          provide the service you asked for (contract). We use your waitlist email because you gave it to us
+          (consent). We use IP addresses briefly to rate-limit requests and keep the service secure (legitimate
+          interests).
+        </p>
+        <p>
+          <strong>How long we keep it.</strong> Account data, reports and papers stay until you delete them or ask
+          us to. Waitlist emails stay until you leave the list. We don't keep your abstracts.
+        </p>
+        <p>
+          <strong>How to use these rights.</strong> Email <Mail subject="GDPR request" /> from the address linked to
+          your account and say what you'd like. For deletion, use <Mail subject="Delete my Nivaya account" />. We
+          reply within one month, and we may ask you to confirm the request comes from you. It costs nothing.
         </p>
       </Section>
 

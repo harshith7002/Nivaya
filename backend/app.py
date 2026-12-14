@@ -16,6 +16,9 @@ import matcher
 import og
 import profiles
 import reports
+import countries
+import fx
+import institutions
 import issn
 import risk
 from ratelimit import RateLimiter
@@ -28,7 +31,7 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 
 
 def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic,
-               issn_checker=None):
+               issn_checker=None, ror=None):
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
@@ -36,9 +39,13 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
 
     venues = venues if venues is not None else matcher.load_venues()
     watchlist = watchlist if watchlist is not None else risk.load_watchlist()
+    fx_data = fx.load_rates()
+    rates = fx_data["rates"]
     if issn_checker is None and config.ISSN_LOOKUPS:
         issn_checker = issn.IssnChecker(cache_path=config.ISSN_CACHE_PATH)
         issn_checker.warm(venues)  # background thread; requests only ever read the cache
+    ror = ror or institutions.RorDirectory(enabled=config.ROR_LOOKUPS)
+    institution_limiter = RateLimiter(300)  # searches per IP per hour (typing is debounced client-side)
     limit = rate_limit or config.RATE_LIMIT_PER_HOUR
     analyze_limiter = RateLimiter(limit)
     waitlist_limiter = RateLimiter(5)
@@ -61,6 +68,34 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
 
     def err(msg, status, **extra):
         return jsonify({"error": msg, **extra}), status
+
+    @app.get("/api/institutions")
+    def institution_search():
+        """Search ROR for universities and colleges: ?q=name -> [{ror_id, name, country_code, country, city}]."""
+        ok, retry = institution_limiter.hit(request.remote_addr or "unknown")
+        if not ok:
+            return err("Too many searches. Try again later.", 429, retry_after=retry)
+        q = request.args.get("q") or ""
+        if len(q.strip()) < 2:
+            return jsonify({"institutions": []})
+        if len(q) > 100:
+            return err("Search is too long.", 400)
+        try:
+            found = ror.search(q)
+        except institutions.LookupUnavailable as exc:
+            log.warning("ROR search failed: %s", exc)
+            return err("Institution search is unavailable right now. You can type your institution's name instead.",
+                       503)
+        resp = jsonify({"institutions": found})
+        resp.headers["Cache-Control"] = "public, max-age=3600"
+        return resp
+
+    @app.get("/api/fx")
+    def fx_rates():
+        """Approximate exchange rates (per 1 USD) for showing fees in the reader's currency."""
+        resp = jsonify(fx_data)
+        resp.headers["Cache-Control"] = "public, max-age=86400"
+        return resp
 
     @app.get("/api/health")
     def health():
@@ -102,7 +137,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         ok, retry = me_write_limiter.hit(f"u:{g.user['sub']}")
         if not ok:
             return err("Too many changes. Try again later.", 429, retry_after=retry)
-        fields, errors = profiles.validate_profile_update(request.get_json(silent=True), college_set)
+        fields, errors = profiles.validate_profile_update(request.get_json(silent=True), college_set, directory=ror)
         if errors:
             return err("Please fix the highlighted fields.", 400, fields=errors)
         try:
@@ -289,11 +324,21 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         except ValueError:
             return err(f"Year must be between 2000 and {this_year}.", 400)
 
+        country = (request.args.get("country") or "").strip()
+        code = None
+        if country:
+            code = countries.clean(country)
+            if not code:
+                return err("Unknown country code.", 400, fields={"country": "Unknown country code."})
+
         def compute():
-            rows = store.feed({"year": year, "verified_only": True}, limit=explore.LEADERBOARD_SCAN)
-            return {"year": year, "colleges": explore.leaderboard(rows)}
+            f = {"year": year, "verified_only": True}
+            if code:
+                f["country"] = code
+            rows = store.feed(f, limit=explore.LEADERBOARD_SCAN)
+            return {"year": year, "country": code, "colleges": explore.leaderboard(rows)}
         try:
-            return jsonify(cached(("leaderboard", year), 600, compute))
+            return jsonify(cached(("leaderboard", year, code), 600, compute))
         except db.StoreError as exc:
             log.error("leaderboard failed: %s", exc)
             return err("Couldn't load the leaderboard right now.", 503)
@@ -330,7 +375,8 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
     @auth.require_auth
     def create_report():
         # Validate first so fixing a typo doesn't use up the rate limit.
-        row, errors = reports.validate_report(request.get_json(silent=True), venue_by_id, college_set)
+        row, errors = reports.validate_report(request.get_json(silent=True), venue_by_id, college_set,
+                                              directory=ror, rates=rates)
         if errors:
             return err("Please fix the highlighted fields.", 400, fields=errors)
         for limiter, key in ((report_user_limiter, f"u:{g.user['sub']}"), (report_ip_limiter, request.remote_addr or "?")):
@@ -448,8 +494,21 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
             errors["idea"] = f"Idea must be {config.IDEA_MIN}-{config.IDEA_MAX} characters (got {len(idea)})."
         if field not in config.FIELDS:
             errors["field"] = f"Field must be one of {config.FIELDS}."
-        if budget not in config.BUDGETS:
-            errors["budget"] = f"Budget must be one of {list(config.BUDGETS)}."
+        # Budget: "free" / "any" / "5k" (₹5,000, older clients), or a ceiling in the reader's currency:
+        # {"max": 60, "currency": "USD"}.
+        if isinstance(budget, dict):
+            amount, currency = budget.get("max"), budget.get("currency")
+            if currency not in fx.CURRENCIES:
+                errors["budget"] = f"Currency must be one of {list(fx.CURRENCIES)}."
+            elif isinstance(amount, bool) or not isinstance(amount, (int, float)) or not 0 <= amount <= 1e10:
+                errors["budget"] = "Budget max must be a number of 0 or more."
+            else:
+                budget = {"max": float(amount), "currency": currency}
+        elif budget not in config.BUDGETS:
+            errors["budget"] = f"Budget must be one of {list(config.BUDGETS)} or {{max, currency}}."
+        popular_in = body.get("popular_in")
+        if popular_in not in (None, "", "IN"):
+            errors["popular_in"] = "popular_in can only be 'IN' for now."
         if timeline not in config.TIMELINES:
             errors["timeline_months"] = f"Timeline must be one of {config.TIMELINES}."
         if errors:
@@ -464,7 +523,8 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
                 log.warning("keyword extraction failed: %s", exc)
             return err("Too many students are checking right now. Please try again in a minute.", 503)
 
-        matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues)
+        matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues, rates=rates,
+                                       popular_in=popular_in or None)
         venue_out = [venue_card(m["venue"], watchlist, m, issn_checker=issn_checker) for m in matches]
 
         try:
@@ -521,6 +581,9 @@ def venue_card(v, watchlist, match=None, issn_checker=None):
         "indexing": v.get("indexing", []),
         "deadline": matcher.deadline_label(v),
         "fees": _fee_label(v),
+        # Structured fee so the frontend can show it in the reader's currency. Amounts are approximate.
+        "fee": {"model": v.get("fee_model", "unknown"), "apc_usd": v.get("apc_usd"), "apc_inr": v.get("apc_inr")},
+        "popular_in": v.get("popular_in", []),
         "url": v.get("url"),
         "url_kind": v.get("url_kind", "official"),
         "notes": v.get("notes", ""),
@@ -536,6 +599,9 @@ def _fee_label(v):
     apc, model = v.get("apc_inr"), v.get("fee_model")
     if model == "free" or apc == 0:
         return "No charge (subscription route)"
+    usd = v.get("apc_usd")
+    if isinstance(usd, (int, float)):
+        return f"~US${int(usd):,} APC (approx., check site)"
     if isinstance(apc, (int, float)):
         return f"~₹{int(apc):,} APC (approx., check site)"
     if model == "registration":

@@ -15,14 +15,20 @@ Both stores expose the same methods:
   delete_paper(user_id, id) -> bool     only the owner's paper
   feed(filters, limit, offset) -> [dict]  accepted papers from public profiles, by year then newest added, each with
                                           a "student" dict (username, full_name, avatar_url, college,
-                                          branch, hide_college). Filters: college, branch, venue_id,
-                                          year, terms (title words), verified_only.
+                                          branch, hide_college). Filters: college (name), college_ror_id,
+                                          country, branch, venue_id, year, terms (title words), verified_only.
+
+Institution columns (college_ror_id, college_country) come from migration 0004. Until it has been run,
+SupabaseStore notices the missing columns and works without them (country/ROR filters match nothing).
 """
 FEED_PAPER_FIELDS = ["id", "title", "venue_id", "venue_other", "year", "doi", "link", "verification", "created_at"]
-FEED_STUDENT_FIELDS = ["username", "full_name", "avatar_url", "college", "branch", "hide_college", "is_private"]
+FEED_STUDENT_FIELDS = ["username", "full_name", "avatar_url", "college", "college_ror_id", "college_country",
+                       "branch", "hide_college", "is_private"]
+INSTITUTION_COLS = ("college_ror_id", "college_country")
 import logging
 import os
 import sqlite3
+import time
 from datetime import datetime, timezone
 
 import requests
@@ -32,14 +38,15 @@ import config
 log = logging.getLogger("nivaya.db")
 
 PROFILE_FIELDS = [
-    "id", "email", "username", "full_name", "avatar_url", "college", "branch", "grad_year",
+    "id", "email", "username", "full_name", "avatar_url", "college", "college_ror_id", "college_country",
+    "branch", "grad_year",
     "linkedin_url", "github_url", "is_private", "hide_college", "hide_rejected", "is_admin", "created_at",
 ]
 
 
 REPORT_FIELDS = [
     "id", "user_id", "venue_id", "venue_other", "year", "outcome", "review_weeks", "fee_inr", "college",
-    "doi", "link", "verified", "verification", "comment", "hidden", "created_at",
+    "college_ror_id", "college_country", "doi", "link", "verified", "verification", "comment", "hidden", "created_at",
 ]
 PAPER_FIELDS = ["id", "user_id", "title", "venue_id", "venue_other", "year", "outcome", "doi", "link",
                 "verified", "verification", "created_at"]
@@ -87,7 +94,61 @@ class SupabaseStore:
             resp = self.http.request(method, f"{self.rest}/{path}", timeout=self.timeout, **kw)
         except requests.RequestException as exc:
             raise StoreError(f"Supabase unreachable: {exc.__class__.__name__}") from exc
+        if resp.status_code == 400 and self._cols_present and self._mentions_institution_cols(resp):
+            # Migration 0004 hasn't been run yet: work without the new columns and retry once.
+            log.warning("college_ror_id/college_country missing: run supabase/migrations/0004_institutions.sql")
+            self._cols_present, self._cols_missing_since = False, time.monotonic()
+            return self._call(method, self._strip_path(path), **self._strip_kw(kw))
         return resp
+
+    # ------------------------------------------------------------ migration 0004 compatibility
+    _cols_present = True
+    _cols_missing_since = 0.0
+
+    @staticmethod
+    def _mentions_institution_cols(resp):
+        try:
+            text = resp.text or ""
+        except Exception:  # noqa: BLE001 - test doubles may not have .text
+            return False
+        return any(c in text for c in INSTITUTION_COLS)
+
+    def has_institution_cols(self):
+        """False after a request failed for lack of migration 0004; tried again after 5 minutes."""
+        if not self._cols_present and time.monotonic() - self._cols_missing_since > 300:
+            self._cols_present = True
+        return self._cols_present
+
+    @staticmethod
+    def _strip(select):
+        return ",".join(c for c in select.split(",") if c not in INSTITUTION_COLS)
+
+    def _strip_path(self, path):
+        if "select=" not in path:
+            return path
+        base, _, query = path.partition("?")
+        parts = [f"select={self._strip(p[7:])}" if p.startswith("select=") else p for p in query.split("&")]
+        return base + "?" + "&".join(parts)
+
+    def _strip_kw(self, kw):
+        kw = dict(kw)
+        if isinstance(kw.get("params"), dict):
+            params = {k: v for k, v in kw["params"].items() if not any(c in k for c in INSTITUTION_COLS)}
+            if "select" in params:
+                params["select"] = self._strip(params["select"])
+            kw["params"] = params
+        if isinstance(kw.get("json"), dict):
+            kw["json"] = {k: v for k, v in kw["json"].items() if k not in INSTITUTION_COLS}
+        return kw
+
+    def _fields(self, fields):
+        select = ",".join(fields)
+        return select if self.has_institution_cols() else self._strip(select)
+
+    def _compat_row(self, row):
+        if self.has_institution_cols():
+            return row
+        return {k: v for k, v in row.items() if k not in INSTITUTION_COLS}
 
     def add_waitlist(self, email, source="landing"):
         resp = self._call("POST", "waitlist", json={"email": email, "source": source},
@@ -103,7 +164,7 @@ class SupabaseStore:
                           headers=self._headers("resolution=ignore-duplicates,return=minimal"))
         if resp.status_code not in (200, 201, 204):
             raise StoreError(f"profile upsert failed: HTTP {resp.status_code}")
-        resp = self._call("GET", f"profiles?id=eq.{user['sub']}&select={','.join(PROFILE_FIELDS)}",
+        resp = self._call("GET", f"profiles?id=eq.{user['sub']}&select={self._fields(PROFILE_FIELDS)}",
                           headers=self._headers())
         if resp.status_code != 200 or not resp.json():
             raise StoreError(f"profile read failed: HTTP {resp.status_code}")
@@ -111,7 +172,7 @@ class SupabaseStore:
 
     # ------------------------------------------------------------ profiles & papers
     def get_profile_by_username(self, username):
-        params = {"username": f"eq.{username}", "select": ",".join(PROFILE_FIELDS)}
+        params = {"username": f"eq.{username}", "select": self._fields(PROFILE_FIELDS)}
         resp = self._call("GET", "profiles", params=params, headers=self._headers())
         if resp.status_code != 200:
             raise StoreError(f"profile lookup failed: HTTP {resp.status_code}")
@@ -119,8 +180,8 @@ class SupabaseStore:
         return rows[0] if rows else None
 
     def update_profile(self, user_id, fields):
-        params = {"id": f"eq.{user_id}", "select": ",".join(PROFILE_FIELDS)}
-        resp = self._call("PATCH", "profiles", params=params, json=fields,
+        params = {"id": f"eq.{user_id}", "select": self._fields(PROFILE_FIELDS)}
+        resp = self._call("PATCH", "profiles", params=params, json=self._compat_row(fields),
                           headers=self._headers("return=representation"))
         if resp.status_code == 409:
             raise DuplicateError("username taken")
@@ -164,6 +225,15 @@ class SupabaseStore:
         if filters.get("college"):
             params["profiles.college"] = f"eq.{filters['college']}"
             params["profiles.hide_college"] = "is.false"
+        for key in ("college_ror_id", "country"):
+            if filters.get(key):
+                if not self.has_institution_cols():
+                    return []  # pre-0004 database: nothing can match yet
+                col = "college_country" if key == "country" else key
+                params[f"profiles.{col}"] = f"eq.{filters[key]}"
+                params["profiles.hide_college"] = "is.false"
+        if not self.has_institution_cols():
+            params["select"] = self._strip(params["select"])
         if filters.get("branch"):
             params["profiles.branch"] = f"eq.{filters['branch']}"
         if filters.get("venue_id"):
@@ -176,6 +246,8 @@ class SupabaseStore:
             # terms are [a-z0-9]+ only (explore.keyword_terms), so they are safe inside and=(...)
             params["and"] = "(" + ",".join(f"title.ilike.*{t}*" for t in filters["terms"]) + ")"
         resp = self._call("GET", "papers", params=params, headers=self._headers())
+        if (filters.get("country") or filters.get("college_ror_id")) and not self.has_institution_cols():
+            return []  # the filter was dropped on retry; nothing can match before migration 0004
         if resp.status_code != 200:
             raise StoreError(f"feed read failed: HTTP {resp.status_code}")
         rows = resp.json()
@@ -185,7 +257,8 @@ class SupabaseStore:
 
     # ------------------------------------------------------------ reports
     def add_report(self, row):
-        resp = self._call("POST", "outcome_reports", json=row, headers=self._headers("return=representation"))
+        resp = self._call("POST", "outcome_reports", json=self._compat_row(row),
+                          headers=self._headers("return=representation"))
         if resp.status_code == 409:
             raise DuplicateError("already reported")
         if resp.status_code not in (200, 201):
@@ -204,7 +277,7 @@ class SupabaseStore:
         return resp.json()
 
     def admin_list_reports(self, limit=100):
-        params = {"select": ",".join(REPORT_FIELDS) + ",profiles(email,full_name)",
+        params = {"select": self._fields(REPORT_FIELDS) + ",profiles(email,full_name)",
                   "order": "created_at.desc", "limit": str(limit)}
         resp = self._call("GET", "outcome_reports", params=params, headers=self._headers())
         if resp.status_code != 200:
@@ -272,6 +345,12 @@ class SqliteStore:
         )
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS papers_one_doi_per_user ON papers (user_id, doi)"
                      " WHERE doi IS NOT NULL")
+        for table in ("profiles", "outcome_reports"):  # mirrors migration 0004
+            cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+            for col in INSTITUTION_COLS:
+                if col not in cols:
+                    conn.execute(f"ALTER TABLE {table} ADD COLUMN {col} TEXT")
+        conn.commit()
         return conn
 
     def add_waitlist(self, email, source="landing"):
@@ -381,6 +460,12 @@ class SqliteStore:
         if filters.get("college"):
             where += ["pr.college = ?", "pr.hide_college = 0"]
             args.append(filters["college"])
+        if filters.get("college_ror_id"):
+            where += ["pr.college_ror_id = ?", "pr.hide_college = 0"]
+            args.append(filters["college_ror_id"])
+        if filters.get("country"):
+            where += ["pr.college_country = ?", "pr.hide_college = 0"]
+            args.append(filters["country"])
         if filters.get("branch"):
             where.append("pr.branch = ?")
             args.append(filters["branch"])

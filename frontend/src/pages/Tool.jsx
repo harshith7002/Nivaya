@@ -3,6 +3,8 @@ import { Check, Copy, Megaphone, Send } from "lucide-react";
 import { analyze, getVenueStats } from "../api.js";
 import { useAuth } from "@/auth/AuthProvider.jsx";
 import { Button } from "@/components/ui/button.jsx";
+import { Switch } from "@/components/ui/switch.jsx";
+import { CurrencySelect, LOW_BUDGET, formatMoney, useCurrency } from "@/lib/currency.jsx";
 import { PENDING_REPORT_KEY } from "@/components/reportKeys.js";
 
 // The report form (and its pickers) loads the first time someone opens it.
@@ -20,9 +22,10 @@ const FIELDS = [
   ["Civil", "Civil"],
   ["Other", "Other"],
 ];
-const BUDGETS = [
+// "low" is a ceiling in the reader's currency (LOW_BUDGET), sent as {max, currency}.
+const budgetOptions = (currency) => [
   ["free", "Free only"],
-  ["5k", "Up to ₹5k"],
+  ["low", `Up to ${formatMoney(LOW_BUDGET[currency], currency, true)}`],
   ["any", "Any"],
 ];
 const TIMELINES = [
@@ -136,7 +139,9 @@ export default function Tool() {
   const [saved] = useState(() => readSession(LAST_RESULT_KEY));
   const [idea, setIdea] = useState(saved?.idea ?? "");
   const [field, setField] = useState(saved?.field ?? "CS");
-  const [budget, setBudget] = useState(saved?.budget ?? "any");
+  const [budget, setBudget] = useState(saved?.budget === "5k" ? "low" : saved?.budget ?? "any");
+  const [popularIndia, setPopularIndia] = useState(saved?.popularIndia ?? false);
+  const { currency } = useCurrency();
   const [timeline, setTimeline] = useState(saved?.timeline ?? 3);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -158,9 +163,15 @@ export default function Tool() {
     setError(null);
     setResult(null);
     try {
-      const data = await analyze({ idea: idea.trim(), field, budget, timeline_months: timeline });
+      const data = await analyze({
+        idea: idea.trim(),
+        field,
+        budget: budget === "low" ? { max: LOW_BUDGET[currency], currency } : budget,
+        timeline_months: timeline,
+        ...(popularIndia ? { popular_in: "IN" } : {}),
+      });
       setResult(data);
-      writeSession(LAST_RESULT_KEY, { result: data, idea, field, budget, timeline });
+      writeSession(LAST_RESULT_KEY, { result: data, idea, field, budget, timeline, popularIndia });
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     } catch (err) {
       const fieldMsgs = err.fields ? Object.values(err.fields).join(" ") : "";
@@ -244,8 +255,9 @@ export default function Tool() {
           <fieldset>
             <legend className="label-caps text-ink">Budget for fees</legend>
             <div className="mt-2">
-              <Pills name="Budget" options={BUDGETS} value={budget} onChange={setBudget} />
+              <Pills name="Budget" options={budgetOptions(currency)} value={budget} onChange={setBudget} />
             </div>
+            <CurrencySelect id="tool-currency" className="mt-3" label="Show fees in" />
           </fieldset>
           <fieldset>
             <legend className="label-caps text-ink">Need a deadline within</legend>
@@ -253,6 +265,16 @@ export default function Tool() {
               <Pills name="Deadline" options={TIMELINES} value={timeline} onChange={setTimeline} />
             </div>
           </fieldset>
+        </div>
+
+        <div className="flex items-start gap-3">
+          <Switch id="popular-india" checked={popularIndia} onCheckedChange={setPopularIndia} className="mt-0.5" />
+          <label htmlFor="popular-india" className="cursor-pointer text-sm">
+            <span className="font-medium text-ink">Popular in India</span>
+            <span className="block text-ink-3">
+              Only venues that Indian students commonly publish in. Leave off to include international venues too.
+            </span>
+          </label>
         </div>
 
         <div className="flex flex-col gap-3 border-t border-rule pt-5 sm:flex-row sm:items-center">

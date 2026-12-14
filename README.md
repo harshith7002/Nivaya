@@ -40,6 +40,13 @@ Data lives in **Supabase**, which gives Postgres and Auth on a free plan:
      doesn't match, that's a yellow flag. Lookups run in a background thread and are cached for 7 days in
      `ISSN_CACHE_PATH`, so `/api/analyze` never waits on them; a cold cache just means no ISSN signal yet.
      Set `ISSN_LOOKUPS=0` to turn lookups off.
+   - **Institutions** come from [ROR](https://ror.org): `/api/institutions?q=` searches it (cached a day) and
+     saved picks are re-checked against it. Set `ROR_LOOKUPS=0` to turn this off; people can still type a name
+     and country. Old dropdown names are mapped to ROR ids in `data/college_ror.json`
+     (`scripts/map_colleges_ror.py`, reviewed by hand).
+   - **Currencies**: fees are stored in USD (`apc_usd`) and INR (`apc_inr`); `data/fx.json` holds approximate
+     rates for USD, INR, EUR, GBP, IDR, NGN, BDT, LKR and NPR, served at `/api/fx`. Refresh them with
+     `python scripts/update_fx.py`.
    - **Red**: watchlist publisher or domain, guaranteed or fast-acceptance claims, fake-metric providers, or a high fee with no indexing.
    - **Yellow**: unverified details, missing indexing, unknown publisher, or a link that only shows past editions.
    - **Green**: verified, indexed and from a known publisher.
@@ -146,6 +153,7 @@ Without Supabase settings the app runs fine: the "Sign in" button is hidden, and
 2. **Create the tables.** Open **SQL Editor**, paste all of [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql), and click **Run**. It creates `profiles`, `waitlist`, `outcome_reports` and `papers`, all with RLS on.
    Then run [`0002_report_verification.sql`](supabase/migrations/0002_report_verification.sql) the same way. It adds the `verification` column, and it must run **before** you deploy a backend that writes to that column. Existing reports marked `verified` become `doi_found`, because the old check only confirmed that the DOI exists.
    Then run [`0003_profiles.sql`](supabase/migrations/0003_profiles.sql), again **before** deploying the Phase 2 backend. It adds `papers.verification`, a one-DOI-per-profile unique index and an index for Phase 3.
+   Then run [`0004_institutions.sql`](supabase/migrations/0004_institutions.sql). It adds `college_ror_id` and `college_country` to `profiles` and `outcome_reports`, and backfills rows that used the old college list (country `IN`, plus the ROR id where there's an exact match). The backend works without it until then (no country or ROR data), so the order doesn't matter.
 3. **Copy the keys** from **Project Settings → API Keys**:
    - The Project URL goes in `SUPABASE_URL` (Render) and `VITE_SUPABASE_URL` (Cloudflare).
    - The publishable (or legacy anon) key goes in `VITE_SUPABASE_ANON_KEY` (Cloudflare).
