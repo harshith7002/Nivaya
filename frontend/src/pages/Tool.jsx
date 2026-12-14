@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Megaphone } from "lucide-react";
+import { Check, Copy, Megaphone, Send } from "lucide-react";
 import { analyze, getVenueStats } from "../api.js";
 import { useAuth } from "@/auth/AuthProvider.jsx";
 import { Button } from "@/components/ui/button.jsx";
@@ -49,25 +49,24 @@ function writeSession(key, value) {
 }
 
 function Pills({ name, options, value, onChange }) {
+  // Real radio inputs: arrow keys move between options, and screen readers announce the group.
   return (
     <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-2">
-      {options.map(([val, label]) => {
-        const active = value === val;
-        return (
-          <button
-            type="button"
-            role="radio"
-            aria-checked={active}
-            key={val}
-            onClick={() => onChange(val)}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition ${
-              active ? "bg-accent-600 text-white ring-accent-600" : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50"
-            }`}
-          >
+      {options.map(([val, label]) => (
+        <label key={val} className="cursor-pointer">
+          <input
+            type="radio"
+            name={name}
+            value={val}
+            checked={value === val}
+            onChange={() => onChange(val)}
+            className="peer sr-only"
+          />
+          <span className="flex min-h-11 items-center rounded-md border border-rule-strong bg-surface px-3.5 text-sm font-medium text-ink-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-500 hover:border-ink sm:min-h-9">
             {label}
-          </button>
-        );
-      })}
+          </span>
+        </label>
+      ))}
     </div>
   );
 }
@@ -90,6 +89,22 @@ function buildSummary(result) {
   return lines.join("\n");
 }
 
+function SkeletonRecord() {
+  return (
+    <div className="rounded-md border-t-2 border-rule-strong bg-surface px-4 pt-3 pb-5 shadow-record sm:px-6" aria-hidden="true">
+      <div className="flex justify-between border-b border-rule pb-3">
+        <div className="h-3 w-40 animate-pulse rounded-sm bg-paper-deep" />
+        <div className="h-3 w-20 animate-pulse rounded-sm bg-paper-deep" />
+      </div>
+      <div className="mt-4 h-5 w-3/4 animate-pulse rounded-sm bg-paper-deep" />
+      <div className="mt-2 h-3 w-1/2 animate-pulse rounded-sm bg-paper-deep" />
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="mt-4 h-3 w-full animate-pulse rounded-sm bg-paper-deep" />
+      ))}
+    </div>
+  );
+}
+
 function Loading() {
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -97,15 +112,20 @@ function Loading() {
     return () => clearTimeout(t);
   }, []);
   return (
-    <div className="mt-10 flex flex-col items-center gap-3 text-center" role="status">
-      <span className="h-8 w-8 animate-spin rounded-full border-2 border-accent-100 border-t-accent-600" />
-      <p className="text-sm text-slate-600">Waking up the server / analyzing… (can take up to a minute)</p>
-      {slow && (
-        <p className="max-w-sm text-xs text-slate-500">
-          Still working — our free server wakes from sleep on the first request.
-        </p>
-      )}
-    </div>
+    <section className="mt-12" aria-busy="true">
+      <p role="status" className="text-sm text-ink-2">
+        Reading your abstract and checking it against 118 venues…
+        {slow && (
+          <span className="mt-1 block text-ink-3">
+            Still going. Our free server sleeps when nobody's using it, so the first search can take up to a minute.
+          </span>
+        )}
+      </p>
+      <div className="mt-5 grid gap-5">
+        <SkeletonRecord />
+        <SkeletonRecord />
+      </div>
+    </section>
   );
 }
 
@@ -129,7 +149,7 @@ export default function Tool() {
   const valid = len >= MIN && len <= MAX;
 
   async function submit(e) {
-    e.preventDefault();
+    e?.preventDefault();
     if (!valid) return;
     setLoading(true);
     setError(null);
@@ -178,144 +198,166 @@ export default function Tool() {
   const summary = result ? buildSummary({ ...result, venues: displayedVenues }) : "";
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Find venues for your paper</h1>
-      <p className="mt-1.5 text-sm text-slate-600">
-        Describe your project in a few lines, or paste your abstract.
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <p className="label-caps">Find a venue</p>
+      <h1 className="mt-3 text-xl">Where should this project be published?</h1>
+      <p className="mt-3 text-base text-ink-2">
+        Paste your abstract or describe the project in a few lines: what you built, how, and what you found. We'll
+        match it to conferences and journals we've checked, and tell you which ones to avoid.
       </p>
 
-      <form onSubmit={submit} className="mt-6 space-y-6">
+      <form onSubmit={submit} className="mt-8 space-y-7">
         <div>
-          <label htmlFor="idea" className="text-sm font-medium text-slate-800">
-            Project idea or abstract
-          </label>
+          <div className="flex items-baseline justify-between gap-3">
+            <label htmlFor="idea" className="label-caps text-ink">
+              Your abstract or project idea
+            </label>
+            <span
+              className={`data shrink-0 whitespace-nowrap text-xs ${len > 0 && len < MIN ? "text-warn" : "text-ink-3"}`}
+              aria-live="polite"
+            >
+              {len > 0 && len < MIN ? `${MIN - len} more chars` : `${len} / ${MAX}`}
+            </span>
+          </div>
           <textarea
             id="idea"
-            rows={6}
+            rows={7}
             maxLength={MAX}
             value={idea}
             onChange={(e) => setIdea(e.target.value)}
-            placeholder="Example: We built a low-cost IoT system using soil-moisture sensors and an ESP32 that predicts irrigation needs with a random forest model, tested on three farms near Nashik."
-            className="mt-2 w-full rounded-xl border border-slate-300 p-3 text-sm leading-relaxed focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-100"
+            placeholder="Example: A low-cost soil-moisture network on ESP32 boards that predicts irrigation needs with a random forest, tested on three farms near Nashik. It cut water use by about 18%."
+            className="mt-2 w-full rounded-md border border-rule-strong bg-surface p-3.5 text-base leading-relaxed placeholder:text-ink-3 focus:border-accent-500 focus:outline-2 focus:outline-offset-0 focus:outline-accent-500/30"
           />
-          <p className={`mt-1 text-right text-xs ${len > 0 && len < MIN ? "text-amber-700" : "text-slate-500"}`}>
-            {len < MIN ? `${MIN - len} more characters needed` : `${len}/${MAX}`}
-          </p>
         </div>
 
         <fieldset>
-          <legend className="text-sm font-medium text-slate-800">Branch</legend>
+          <legend className="label-caps text-ink">Branch</legend>
           <div className="mt-2">
             <Pills name="Branch" options={FIELDS} value={field} onChange={setField} />
           </div>
         </fieldset>
 
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-7 sm:grid-cols-2">
           <fieldset>
-            <legend className="text-sm font-medium text-slate-800">Publication budget</legend>
+            <legend className="label-caps text-ink">Budget for fees</legend>
             <div className="mt-2">
               <Pills name="Budget" options={BUDGETS} value={budget} onChange={setBudget} />
             </div>
           </fieldset>
           <fieldset>
-            <legend className="text-sm font-medium text-slate-800">Deadline within</legend>
+            <legend className="label-caps text-ink">Need a deadline within</legend>
             <div className="mt-2">
               <Pills name="Deadline" options={TIMELINES} value={timeline} onChange={setTimeline} />
             </div>
           </fieldset>
         </div>
 
-        <button
-          disabled={!valid || loading}
-          className="w-full rounded-xl bg-saffron-400 px-5 py-3 text-sm font-semibold text-ink shadow-sm hover:bg-saffron-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-        >
-          {loading ? "Analysing…" : "Find venues"}
-        </button>
+        <div className="flex flex-col gap-3 border-t border-rule pt-5 sm:flex-row sm:items-center">
+          <Button type="submit" size="lg" disabled={!valid || loading} className="w-full sm:w-auto sm:px-6">
+            {loading ? "Checking…" : "Check my abstract"}
+          </Button>
+          <p className="text-sm text-ink-3">Free, no sign-in needed. We don't store your abstract.</p>
+        </div>
       </form>
 
       {error && (
-        <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          {error}
-        </p>
+        <div role="alert" className="mt-8 border-l-2 border-bad bg-bad-soft px-4 py-3">
+          <p className="font-semibold text-ink">We couldn't check your abstract.</p>
+          <p className="mt-1 text-sm text-ink-2">{error}</p>
+          <Button variant="outline" size="sm" className="mt-3" onClick={submit} disabled={!valid}>
+            Try again
+          </Button>
+        </div>
       )}
 
       {loading && <Loading />}
 
+      {!result && !loading && !error && (
+        <aside className="mt-12 border-t border-rule pt-6 text-sm text-ink-2">
+          <p className="label-caps">What you'll get</p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-6">
+            <li>
+              <span className="data text-ink">Up to 8</span> venues that fit your topic, budget and deadline.
+            </li>
+            <li>A risk rating for each, with the reasons written out, not hidden.</li>
+            <li>A section-by-section outline you can start writing from.</li>
+          </ul>
+        </aside>
+      )}
+
       {result && (
-        <section ref={resultsRef} className="mt-12 scroll-mt-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-semibold text-slate-900">Matched venues</h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Domain: <span className="font-medium text-slate-800">{result.domain}</span>
-                {result.subdomains.length > 0 && ` · ${result.subdomains.join(", ")}`}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={() => copy(summary, "sum")}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-              >
-                {copied === "sum" ? "Copied ✓" : "Copy summary"}
-              </button>
-              <a
-                href={`https://wa.me/?text=${encodeURIComponent(summary)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-emerald-700"
-              >
-                Share on WhatsApp
-              </a>
-            </div>
+        <section ref={resultsRef} className="mt-14 scroll-mt-6" aria-labelledby="results-heading">
+          <div className="border-t-2 border-ink pt-4">
+            <p className="label-caps">
+              <span className="data">{displayedVenues.length}</span> matches · {result.domain}
+              {result.subdomains.length > 0 && ` · ${result.subdomains.join(", ")}`}
+            </p>
+            <h2 id="results-heading" className="mt-2 text-xl">
+              Venues for your project
+            </h2>
+            <p className="mt-2 text-sm text-ink-3">
+              Keywords we picked up: <span className="text-ink-2">{result.keywords.join(", ")}</span>
+            </p>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {result.keywords.map((k) => (
-              <span key={k} className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
-                {k}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{result.disclaimer}</p>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700 select-none">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-ink-2 select-none sm:min-h-9">
               <input
                 type="checkbox"
                 checked={realisticFirst}
                 onChange={(e) => setRealisticFirst(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-accent-600 focus:ring-accent-500"
+                className="size-4 accent-ink"
               />
-              Show realistic options first
+              Realistic options first
             </label>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" onClick={() => copy(summary, "sum")}>
+                {copied === "sum" ? <Check className="text-ok" aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                <span aria-live="polite">{copied === "sum" ? "Copied" : "Copy summary"}</span>
+              </Button>
+              <Button variant="outline" size="sm" asChild>
+                <a href={`https://wa.me/?text=${encodeURIComponent(summary)}`} target="_blank" rel="noopener noreferrer">
+                  <Send aria-hidden="true" />
+                  Send on WhatsApp
+                </a>
+              </Button>
+            </div>
           </div>
 
           {displayedVenues.length ? (
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <ol className="mt-6 grid gap-6">
               {displayedVenues.map((v, i) => (
-                <VenueCard key={v.id} v={v} rank={i + 1} stats={stats[v.id]} onReport={openReport} />
+                <li key={v.id}>
+                  <VenueCard v={v} rank={i + 1} stats={stats[v.id]} onReport={openReport} />
+                </li>
               ))}
-            </div>
+            </ol>
           ) : (
-            <p className="mt-5 text-sm text-slate-600">
-              No venues in our list match these filters. Try a larger budget or a longer timeline.
-            </p>
-          )}
-
-          <div className="mt-6 flex flex-col items-start gap-3 rounded-xl border border-dashed border-slate-300 p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-medium text-slate-900">Published somewhere already?</p>
-              <p className="text-sm text-slate-600">
-                Report your result, accepted or not. It helps the next student pick a venue with real numbers.
+            <div className="mt-6 border-l-2 border-saffron bg-surface px-4 py-4">
+              <p className="font-semibold text-ink">Nothing in our list fits these filters.</p>
+              <p className="mt-1 text-sm text-ink-2">
+                Most indexed venues charge a registration fee and run on a 3–6 month cycle. Try "Any" budget or a
+                longer deadline.
               </p>
             </div>
-            <Button variant="outline" size="lg" onClick={() => openReport(null)} className="shrink-0">
-              <Megaphone />
-              Report your result
+          )}
+
+          <p className="mt-6 font-serif text-sm italic text-ink-3">{result.disclaimer}</p>
+
+          <div className="mt-8 flex flex-col items-start gap-3 border-y border-rule py-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-serif text-lg font-semibold text-ink">Already published, or rejected?</p>
+              <p className="mt-1 text-sm text-ink-2">
+                Tell us how it went. Your seniors' numbers are how the next batch avoids a bad venue.
+              </p>
+            </div>
+            <Button variant="outline" onClick={() => openReport(null)} className="shrink-0">
+              <Megaphone aria-hidden="true" />
+              Add your result
             </Button>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <OutlineView outline={result.outline} markdown={result.outline_markdown} />
           </div>
         </section>

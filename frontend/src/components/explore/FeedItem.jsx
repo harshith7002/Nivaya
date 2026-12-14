@@ -18,21 +18,21 @@ export default function FeedItem({ paper, showVenue = true }) {
           href={paper.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group font-medium leading-snug text-slate-900 hover:text-accent-600"
+          className="group font-serif text-base font-semibold leading-snug text-ink decoration-saffron decoration-2 underline-offset-4 hover:underline"
         >
           {paper.title}
-          <ExternalLink className="ml-1 inline size-3.5 align-baseline text-slate-400 group-hover:text-accent-600" aria-hidden="true" />
+          <ExternalLink className="ml-1 inline size-3.5 align-baseline text-ink-3" aria-hidden="true" />
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ) : (
-        <p className="font-medium leading-snug text-slate-900">{paper.title}</p>
+        <p className="font-serif text-base font-semibold leading-snug text-ink">{paper.title}</p>
       )}
 
-      <p className="mt-1 text-sm text-slate-600">
+      <p className="mt-1 text-sm text-ink-2">
         {showVenue && paper.venue_name && (
           <>
             {paper.venue_id ? (
-              <Link to={`/venues/${paper.venue_id}`} className="text-slate-700 underline-offset-2 hover:text-accent-700 hover:underline">
+              <Link to={`/venues/${paper.venue_id}`} className="text-ink-2 underline-offset-2 hover:text-accent-700 hover:underline">
                 {paper.venue_name}
               </Link>
             ) : (
@@ -41,21 +41,21 @@ export default function FeedItem({ paper, showVenue = true }) {
             {" · "}
           </>
         )}
-        {paper.year}
+        <span className="data">{paper.year}</span>
       </p>
 
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Link to={`/u/${s.username}`} className="flex min-w-0 items-center gap-2 text-sm hover:underline">
+        <Link to={`/u/${s.username}`} className="flex min-h-11 min-w-0 items-center gap-2 text-sm hover:underline sm:min-h-8">
           <Avatar className="size-6">
             {s.avatar_url && <AvatarImage src={s.avatar_url} alt="" referrerPolicy="no-referrer" />}
-            <AvatarFallback className="bg-accent-50 text-[10px] font-semibold text-accent-700">
+            <AvatarFallback className="bg-accent-50 text-xs font-semibold text-accent-700">
               {initials(s.full_name, s.username)}
             </AvatarFallback>
           </Avatar>
           <span className="truncate">
-            <span className="font-medium text-slate-900">{s.full_name || s.username}</span>
+            <span className="font-medium text-ink">{s.full_name || s.username}</span>
             {(s.college || s.branch) && (
-              <span className="text-slate-500"> · {[s.college, s.branch].filter(Boolean).join(" · ")}</span>
+              <span className="text-ink-3"> · {[s.college, s.branch].filter(Boolean).join(" · ")}</span>
             )}
           </span>
         </Link>

@@ -32,11 +32,11 @@ function initials(name, email) {
 export default function UserMenu() {
   const { enabled, loading, user, profile, signIn, signOut } = useAuth();
   if (!enabled) return null;
-  if (loading) return <div className="size-8 animate-pulse rounded-full bg-muted" aria-hidden="true" />;
+  if (loading) return <div className="m-1.5 size-8 animate-pulse rounded-full bg-muted" aria-hidden="true" />;
 
   if (!user) {
     return (
-      <Button variant="ghost" size="lg" onClick={signIn} className="text-slate-700">
+      <Button variant="ghost" onClick={signIn} className="px-2.5 text-ink-2">
         <GoogleMark />
         <span className="sm:hidden">Sign in</span>
         <span className="hidden sm:inline">Sign in with Google</span>
@@ -49,10 +49,10 @@ export default function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Account menu">
+        <button className="grid size-11 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Account menu">
           <Avatar>
             {avatar && <AvatarImage src={avatar} alt="" referrerPolicy="no-referrer" />}
-            <AvatarFallback>{initials(name, user.email)}</AvatarFallback>
+            <AvatarFallback className="bg-accent-50 text-xs font-semibold text-accent-700">{initials(name, user.email)}</AvatarFallback>
           </Avatar>
         </button>
       </DropdownMenuTrigger>

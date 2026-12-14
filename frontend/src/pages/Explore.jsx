@@ -33,6 +33,7 @@ export default function Explore() {
   const [opts, setOpts] = useState(null);
   const [q, setQ] = useState(filters.q);
   const [state, setState] = useState({ status: "loading", data: null, error: "" });
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     document.title = "Explore student publications · Nivaya";
@@ -68,7 +69,7 @@ export default function Explore() {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, retry]);
 
   const thisYear = new Date().getFullYear();
   const options = useMemo(() => {
@@ -93,14 +94,18 @@ export default function Explore() {
 
   const papers = state.data?.papers || [];
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-5 sm:py-14">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Explore student publications</h1>
-          <p className="mt-1 text-slate-600">Accepted papers from students on Nivaya, latest year first.</p>
+          <p className="label-caps">Student papers</p>
+          <h1 className="mt-2 text-xl">What students like you got published</h1>
+          <p className="mt-2 text-base text-ink-2">
+            Accepted papers added by students on Nivaya, newest first. Filter by your college or branch to see where
+            your seniors published.
+          </p>
         </div>
-        <a href="#leaderboard" className="text-sm font-medium text-accent-600 hover:underline lg:hidden">
-          College leaderboard ↓
+        <a href="#leaderboard" className="flex min-h-11 items-center text-sm font-medium text-accent-600 hover:underline lg:hidden">
+          College leaderboard
         </a>
       </div>
 
@@ -136,7 +141,7 @@ export default function Explore() {
                     placeholder={options[k][0].label}
                     searchPlaceholder={search}
                     emptyText="No match."
-                    className={filters[k] ? "border-accent-300 bg-accent-50/50" : ""}
+                    className={filters[k] ? "border-ink" : ""}
                   />
                 ))}
               </div>
@@ -146,7 +151,7 @@ export default function Explore() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="-ml-2 text-slate-600"
+                  className="-ml-2 text-ink-2"
                   onClick={() => {
                     setQ("");
                     setParams(new URLSearchParams());
@@ -163,11 +168,17 @@ export default function Explore() {
               {state.status === "loading" && !state.data ? (
                 <FeedSkeleton />
               ) : state.status === "error" ? (
-                <p className="text-sm text-destructive">{state.error}</p>
+                <div role="alert" className="py-4">
+                  <p className="font-semibold text-ink">We couldn't load papers.</p>
+                  <p className="mt-1 text-sm text-ink-2">{state.error}</p>
+                  <Button variant="outline" size="sm" className="mt-3" onClick={() => setRetry((n) => n + 1)}>
+                    Try again
+                  </Button>
+                </div>
               ) : papers.length === 0 ? (
                 <div className="py-6 text-center">
-                  <p className="font-medium text-slate-900">{active ? "No papers match these filters." : "No papers yet."}</p>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="font-medium text-ink">{active ? "No papers match these filters." : "No papers yet."}</p>
+                  <p className="mt-1 text-sm text-ink-2">
                     Published something?{" "}
                     <Link to="/settings#papers" className="font-medium text-accent-600 underline">
                       Add it to your profile
@@ -176,7 +187,7 @@ export default function Explore() {
                   </p>
                 </div>
               ) : (
-                <ul className={`divide-y divide-slate-100 ${state.status === "loading" ? "opacity-60" : ""}`}>
+                <ul className={`divide-y divide-rule ${state.status === "loading" ? "opacity-60" : ""}`}>
                   {papers.map((p) => (
                     <FeedItem key={p.id} paper={p} />
                   ))}
@@ -190,7 +201,7 @@ export default function Explore() {
               <Button variant="outline" disabled={page <= 1} onClick={() => goPage(page - 1)}>
                 <ChevronLeft /> Previous
               </Button>
-              <span className="text-sm text-slate-600">Page {page}</span>
+              <span className="data text-sm text-ink-2">Page {page}</span>
               <Button variant="outline" disabled={!state.data?.has_more} onClick={() => goPage(page + 1)}>
                 Next <ChevronRight />
               </Button>

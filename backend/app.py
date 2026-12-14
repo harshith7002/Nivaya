@@ -62,6 +62,8 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         return jsonify({
             "status": "ok",
             "venues": len(venues),
+            # For the landing page's stats row: how many venues list each index.
+            "indexed": {k: sum(1 for v in venues if k in v.get("indexing", [])) for k in ("Scopus", "WoS")},
             "llm_configured": bool(config.groq_keys()) or config.FAKE_LLM,
             "storage": store.kind,
             "auth_configured": bool(config.SUPABASE_URL),
@@ -452,7 +454,7 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
                 log.error("Groq model not found: %s", exc)
             else:
                 log.warning("keyword extraction failed: %s", exc)
-            return err("Our AI service is busy. Please try again in a minute.", 503)
+            return err("Too many students are checking right now. Please try again in a minute.", 503)
 
         matches = matcher.match_venues(extraction, field, budget, timeline, venues=venues)
         venue_out = [venue_card(m["venue"], watchlist, m) for m in matches]

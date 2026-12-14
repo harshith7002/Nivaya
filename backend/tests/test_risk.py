@@ -20,7 +20,7 @@ def v(**kw):
 def test_green_for_verified_known_indexed():
     r = risk.assess(v(), WATCHLIST)
     assert r["level"] == "green"
-    assert any("Known publisher" in x for x in r["reasons"])
+    assert any("a publisher we recognise" in x for x in r["reasons"])
     assert "verify" in r["disclaimer"].lower()
 
 

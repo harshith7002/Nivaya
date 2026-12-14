@@ -1,3 +1,5 @@
+import { Skeleton } from "@/components/ui/skeleton.jsx";
+import PageSkeleton from "@/components/PageSkeleton.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Check, ExternalLink, Plus, Trash2 } from "lucide-react";
@@ -133,7 +135,7 @@ function ProfileForm({ opts }) {
           />
           {nameCheck?.available && (
             <InputGroupAddon align="inline-end">
-              <Check className="text-emerald-600" aria-label="Available" />
+              <Check className="text-ok" aria-label="Available" />
             </InputGroupAddon>
           )}
         </InputGroup>
@@ -195,7 +197,7 @@ function ProfileForm({ opts }) {
           {status.state === "saving" ? "Saving…" : "Save profile"}
         </Button>
         {status.state === "saved" && (
-          <p className="text-sm text-emerald-700" role="status">
+          <p className="text-sm text-ok" role="status">
             Saved.
           </p>
         )}
@@ -285,22 +287,28 @@ function PapersSection() {
         </Button>
       </div>
       {notice && (
-        <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900" role="status">
+        <p className="rounded-lg bg-ok-soft px-3 py-2 text-sm text-ok" role="status">
           {notice}
         </p>
       )}
       {error && <p className="text-sm text-destructive">{error}</p>}
       {!papers ? (
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <div className="grid gap-2" aria-busy="true" aria-label="Loading papers">
+          <Skeleton className="h-5 w-4/5" />
+          <Skeleton className="h-3 w-1/3" />
+        </div>
       ) : papers.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No papers yet. Add one with its DOI to get the Verified author badge.</p>
+        <div className="border-l-2 border-saffron py-1 pl-3 text-sm text-ink-2">
+          <p className="font-semibold text-ink">No papers yet.</p>
+          <p className="mt-0.5">Add one with its DOI. If Crossref lists you as an author, it gets the Verified author mark.</p>
+        </div>
       ) : (
         <PaperList
           papers={papers}
           renderAction={(p) => (
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label={`Remove ${p.title}`} className="shrink-0 text-slate-500">
+                <Button variant="ghost" size="icon" aria-label={`Remove ${p.title}`} className="shrink-0 text-ink-3">
                   <Trash2 />
                 </Button>
               </AlertDialogTrigger>
@@ -342,14 +350,16 @@ export default function Settings() {
   }, [hash, profile, opts]);
 
   let body;
-  if (!enabled) body = <p className="text-sm text-slate-600">Sign-in isn't set up on this server.</p>;
-  else if (loading || (user && !profile && !error)) body = <p className="text-sm text-slate-600">Loading…</p>;
+  if (!enabled) body = <p className="text-sm text-ink-2">Sign-in isn't set up on this server.</p>;
+  else if (loading || (user && !profile && !error)) body = <PageSkeleton blocks={3} />;
   else if (!user) {
     body = (
       <Card>
         <CardHeader>
           <CardTitle>Sign in to build your profile</CardTitle>
-          <CardDescription>List your papers with DOI links and share one page on LinkedIn.</CardDescription>
+          <CardDescription>
+            One page with your papers and DOI links, ready to put on LinkedIn or your placement resume.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <Button size="lg" onClick={signIn}>
@@ -358,7 +368,20 @@ export default function Settings() {
         </CardContent>
       </Card>
     );
-  } else if (!profile || !opts) body = <p className="text-sm text-destructive">{error || optsError || "Loading…"}</p>;
+  } else if (!profile || !opts) {
+    body =
+      error || optsError ? (
+        <div role="alert" className="border-l-2 border-bad bg-bad-soft px-4 py-3">
+          <p className="font-semibold text-ink">We couldn't load your profile.</p>
+          <p className="mt-1 text-sm text-ink-2">{error || optsError}</p>
+          <Button variant="outline" size="sm" className="mt-3" onClick={() => window.location.reload()}>
+            Try again
+          </Button>
+        </div>
+      ) : (
+        <PageSkeleton blocks={3} />
+      );
+  }
   else {
     body = (
       <div className="grid gap-6">
@@ -405,7 +428,8 @@ export default function Settings() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight text-slate-900">Your profile</h1>
+      <p className="label-caps">Settings</p>
+      <h1 className="mt-2 mb-6 text-xl">Your profile</h1>
       {body}
     </div>
   );

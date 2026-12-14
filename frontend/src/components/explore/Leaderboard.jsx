@@ -5,7 +5,7 @@ import { getLeaderboard } from "@/api.js";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card.jsx";
 import { Skeleton } from "@/components/ui/skeleton.jsx";
 
-const MEDAL = ["bg-amber-100 text-amber-800", "bg-slate-200 text-slate-700", "bg-orange-100 text-orange-800"];
+const MEDAL = ["bg-saffron text-ink", "bg-paper-deep text-ink", "bg-saffron-soft text-saffron-ink"];
 
 export default function Leaderboard({ onPickCollege, activeCollege }) {
   const [data, setData] = useState(null);
@@ -19,14 +19,16 @@ export default function Leaderboard({ onPickCollege, activeCollege }) {
     <Card id="leaderboard" className="scroll-mt-4">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Trophy className="size-4 text-amber-600" aria-hidden="true" />
-          Top colleges {data ? data.year : ""}
+          <Trophy className="size-4 text-saffron-ink" aria-hidden="true" />
+          Top colleges {data ? <span className="data text-base font-normal text-ink-3">{data.year}</span> : ""}
         </CardTitle>
         <CardDescription>Verified-author publications this year. A co-authored paper counts once per college.</CardDescription>
       </CardHeader>
       <CardContent>
         {error ? (
-          <p className="text-sm text-destructive">{error}</p>
+          <p role="alert" className="text-sm text-ink-2">
+            The leaderboard didn't load. <span className="text-ink-3">{error}</span>
+          </p>
         ) : !data ? (
           <div className="grid gap-2" aria-busy="true">
             {[0, 1, 2].map((i) => (
@@ -34,7 +36,7 @@ export default function Leaderboard({ onPickCollege, activeCollege }) {
             ))}
           </div>
         ) : data.colleges.length === 0 ? (
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-2">
             No verified publications yet this year.{" "}
             <Link to="/settings#papers" className="font-medium text-accent-600 underline">
               Add yours with a DOI
@@ -49,27 +51,27 @@ export default function Leaderboard({ onPickCollege, activeCollege }) {
                   type="button"
                   onClick={() => onPickCollege?.(c.college)}
                   aria-pressed={activeCollege === c.college}
-                  className={`flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left hover:bg-slate-50 ${
-                    activeCollege === c.college ? "bg-accent-50" : ""
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-paper-deep ${
+                    activeCollege === c.college ? "bg-paper-deep ring-1 ring-ink" : ""
                   }`}
                   title={`Show papers from ${c.college}`}
                 >
                   <span
-                    className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
-                      MEDAL[c.rank - 1] || "bg-slate-100 text-slate-600"
+                    className={`data grid size-7 shrink-0 place-items-center rounded-sm text-xs font-medium ${
+                      MEDAL[c.rank - 1] || "bg-paper-deep text-ink-2"
                     }`}
                   >
                     {c.rank}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-sm font-medium leading-snug text-slate-900">{c.college}</span>
-                    <span className="block text-xs text-slate-500">
+                    <span className="line-clamp-2 text-sm font-medium leading-snug text-ink">{c.college}</span>
+                    <span className="block text-xs text-ink-3">
                       {c.students} student{c.students === 1 ? "" : "s"}
                     </span>
                   </span>
                   <span className="text-right">
-                    <span className="block text-sm font-semibold text-slate-900">{c.papers}</span>
-                    <span className="block text-[11px] text-slate-500">paper{c.papers === 1 ? "" : "s"}</span>
+                    <span className="data block text-sm font-medium text-ink">{c.papers}</span>
+                    <span className="block text-xs text-ink-3">paper{c.papers === 1 ? "" : "s"}</span>
                   </span>
                 </button>
               </li>

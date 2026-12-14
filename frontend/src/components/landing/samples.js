@@ -11,39 +11,17 @@ export const SAMPLE_GOOD = {
   fees: "Registration fee (check site)",
   url: "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=INDICON",
   url_kind: "search",
-  notes: "Flagship IEEE event. Confirm the current edition's IEEE sponsorship on its official site.",
+  notes: "",
   selectivity: "realistic",
   match_score: 68,
   matched_keywords: ["machine learning", "smart grid"],
   fit_notes: [],
   risk: {
     level: "green",
-    reasons: ["Known publisher: IEEE", "Indexing on record: IEEE, Scopus"],
-  },
-};
-
-// Made up on purpose (not a real journal): the reasons are the ones our rules produce (backend/risk.py).
-export const SAMPLE_BAD = {
-  id: "example-predatory",
-  name: "International Journal of Rapid Engineering Research",
-  type: "journal",
-  publisher: "Unknown publisher",
-  indexing: [],
-  deadline: "Rolling: “decision in 3 days”",
-  fees: "~₹8,500 APC, pay after acceptance",
-  url: null,
-  notes: "",
-  selectivity: "safe",
-  match_score: 74,
-  matched_keywords: ["machine learning", "smart grid"],
-  fit_notes: [],
-  risk: {
-    level: "red",
     reasons: [
-      "Promises a decision within 3 days; real peer review takes weeks",
-      "Advertises a metric from 'International Impact Index', which is not a recognised impact factor",
-      "High fee (about ₹8,500) with no verified indexing",
-      "Publisher 'Unknown publisher' is not on our known-publisher list",
+      "Published by IEEE, a publisher we recognise.",
+      "Indexed in IEEE Xplore and Scopus.",
+      "Our link shows past editions. Find this year's call for papers before submitting.",
     ],
   },
 };

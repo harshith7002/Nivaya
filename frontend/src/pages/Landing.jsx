@@ -1,71 +1,73 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { joinWaitlist } from "../api.js";
+import { getHealth, joinWaitlist } from "../api.js";
 import { Button } from "@/components/ui/button.jsx";
-import HeroPreview from "@/components/landing/HeroPreview.jsx";
-import TrustStrip from "@/components/landing/TrustStrip.jsx";
+import { Input } from "@/components/ui/input.jsx";
+import VenueCard from "@/components/VenueCard.jsx";
 import RedFlags from "@/components/landing/RedFlags.jsx";
+import { SAMPLE_GOOD } from "@/components/landing/samples.js";
 
-const STEPS = [
-  {
-    title: "Paste your idea",
-    body: "A few lines about your project or your draft abstract. Pick your branch, budget and deadline.",
-  },
-  {
-    title: "Get matched venues",
-    body: "We match your keywords against a curated list of IEEE, Springer, Elsevier and other venues popular with Indian students. Nothing is made up by AI.",
-  },
-  {
-    title: "Check the risk, start writing",
-    body: "Every venue shows risk signals with reasons. You also get a paper outline and Google Scholar queries for your literature review.",
-  },
-];
-
-const BADGES = [
-  {
-    dot: "bg-emerald-500",
-    label: "Green",
-    text: "Known publisher and indexing we've checked. Still confirm on the official site.",
-  },
-  {
-    dot: "bg-amber-400",
-    label: "Yellow",
-    text: "Something is missing or unverified. Check before you pay anything.",
-  },
-  {
-    dot: "bg-red-500",
-    label: "Red",
-    text: "Predatory signals, such as guaranteed acceptance in days, fake impact factors, or high fees with no indexing.",
-  },
+const RATINGS = [
+  ["bg-ok", "Low risk", "Known publisher and indexing we could confirm. Still check this year's fees and deadline."],
+  ["bg-saffron", "Check first", "Something we couldn't confirm. Read the reasons before you pay anything."],
+  ["bg-bad", "Predatory signals", "Warning signs like the ones in that email. We'd avoid it."],
 ];
 
 const FAQ = [
   {
-    q: "Is Nivaya free?",
-    a: "Yes, the venue finder and outline are free while we're in early access.",
+    q: "Is it free?",
+    a: "Yes. The venue finder and the outline are free while we're in early access, and you don't need to sign in to use them.",
   },
   {
     q: "Where do the venues come from?",
-    a: "From a hand-curated list of real conferences, proceedings series and journals. The AI only reads your idea and pulls out keywords and writes your outline. It never suggests venues, so it can't invent fake ones.",
+    a: "From a list we put together and check by hand: IEEE, Springer, Elsevier and other conferences, proceedings and journals that Indian students actually publish in. A language model reads your abstract to pull out keywords and draft your outline, but it never suggests venues, so it can't invent a fake one.",
   },
   {
-    q: "Does a green badge mean my paper will be indexed in Scopus?",
-    a: "No. A badge is a set of risk signals, not a guarantee or a legal verdict. Indexing can change year to year, and conferences can lose sponsorship. Always confirm on the official site and, for Scopus, on Scopus's own source list.",
+    q: "Does “Low risk” mean my paper will be in Scopus?",
+    a: "No. It's a set of signals, not a promise or a legal verdict. Indexing changes year to year and conferences can lose sponsorship. Confirm on the official site and, for Scopus, on Scopus's own source list.",
   },
   {
-    q: "What is a predatory journal or conference?",
-    a: "A venue that charges fees but skips real peer review. Common signs are acceptance in 24 to 72 hours, guaranteed publication, impact factors from unrecognised agencies, and fees with no real indexing. Papers there can hurt your profile and are often rejected by universities.",
+    q: "Why does the deadline often say “check site”?",
+    a: "We only show a date once we've confirmed it. A guessed date could make you miss the real one.",
   },
   {
-    q: "Why does it say 'Check site' for deadlines?",
-    a: "We only show a deadline when we've confirmed it. Guessing a date could make you miss the real one.",
-  },
-  {
-    q: "Do you store my project idea?",
-    a: "No. Your idea is sent to our AI provider (Groq) to extract keywords and write the outline, and it isn't saved in our database. We store waitlist emails and, if you sign in with Google, your name, email and profile picture.",
+    q: "Do you keep my abstract?",
+    a: "No. It's sent to our model provider (Groq) to extract keywords and write the outline, and it isn't saved in our database. If you sign in with Google we store your name, email and photo. The privacy page has the details.",
   },
 ];
+
+/** Live numbers from /api/health. Skeleton while the free server wakes up; hidden if it never answers. */
+function Stats() {
+  const [h, setH] = useState(undefined);
+  useEffect(() => {
+    let alive = true;
+    getHealth().then(
+      (d) => alive && setH(Number.isInteger(d.venues) && d.venues > 0 ? d : null),
+      () => alive && setH(null)
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (h === null) return null;
+  const items = [
+    [h?.venues, "venues checked by hand"],
+    [h?.indexed?.Scopus, "indexed in Scopus"],
+    [h?.indexed?.WoS, "in Web of Science"],
+  ];
+  return (
+    <dl className="mt-10 grid max-w-lg grid-cols-3 border-y border-rule-strong" aria-busy={h === undefined}>
+      {items.map(([n, label], i) => (
+        <div key={label} className={`py-3 ${i ? "border-l border-rule pl-3 sm:pl-4" : "pr-3"}`}>
+          <dd className="data text-xl text-ink">
+            {n ?? <span className="block h-8 w-12 animate-pulse rounded-sm bg-paper-deep" aria-hidden="true" />}
+          </dd>
+          <dt className="mt-0.5 text-xs text-ink-3">{label}</dt>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function Waitlist() {
   const [email, setEmail] = useState("");
@@ -78,9 +80,7 @@ function Waitlist() {
       const res = await joinWaitlist(email);
       setState({
         status: "done",
-        msg: res.already
-          ? "You're already on the list. We'll be in touch."
-          : "You're on the list. We'll email you when new features land.",
+        msg: res.already ? "You're already on the list. We'll be in touch." : "Done. We'll email you when these land.",
       });
       setEmail("");
     } catch (err) {
@@ -94,26 +94,20 @@ function Waitlist() {
         <label htmlFor="wl-email" className="sr-only">
           Email address
         </label>
-        <input
+        <Input
           id="wl-email"
           type="email"
           required
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@college.ac.in"
-          className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-100"
         />
-        <button
-          disabled={state.status === "loading"}
-          className="shrink-0 rounded-lg bg-saffron-400 px-4 py-2.5 text-sm font-semibold text-ink hover:bg-saffron-500 disabled:opacity-60"
-        >
-          {state.status === "loading" ? "Joining…" : "Join waitlist"}
-        </button>
+        <Button type="submit" disabled={state.status === "loading"} className="shrink-0">
+          {state.status === "loading" ? "Adding you…" : "Tell me when it's ready"}
+        </Button>
       </form>
-      <p
-        role="status"
-        className={`mt-2 min-h-5 text-sm ${state.status === "error" ? "text-red-600" : "text-emerald-700"}`}
-      >
+      <p role="status" className={`mt-2 min-h-5 text-sm ${state.status === "error" ? "text-bad" : "text-ok"}`}>
         {state.msg}
       </p>
     </div>
@@ -123,117 +117,94 @@ function Waitlist() {
 export default function Landing() {
   return (
     <>
-      <section className="overflow-x-clip bg-gradient-to-b from-accent-50/70 to-white">
-        <div className="mx-auto grid max-w-5xl gap-10 px-4 pb-14 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
-          <div>
-            <p className="text-sm font-medium text-accent-600">
-              For B.Tech and M.Tech students in India
-            </p>
-            <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl lg:text-[2.85rem]">
-              Find a legit place to publish your paper in 2 minutes
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-slate-600 sm:text-lg">
-              Paste your project idea. Get matching conferences and journals
-              with clear risk signals, plus a ready paper outline. No predatory
-              traps, no guesswork.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild className="h-11 px-5 text-sm shadow-sm">
-                <Link to="/app">
-                  Find venues for my idea <ArrowRight />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="h-11 px-5 text-sm font-semibold text-slate-700"
-              >
-                <a href="#how">How it works</a>
-              </Button>
-            </div>
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 pt-10 pb-16 sm:px-5 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:pb-24">
+        <div>
+          <p className="label-caps text-saffron-ink">For B.Tech and M.Tech students in India</p>
+          <h1 className="mt-4 text-2xl">Publish your project somewhere that actually counts.</h1>
+          <p className="mt-6 max-w-xl text-base text-ink-2">
+            Your college wants an indexed paper before placements, and your inbox is full of journals promising
+            acceptance in 3 days. Paste your abstract and we'll match it to real IEEE, Springer and Elsevier venues,
+            with the warning signs spelled out, so you don't pay ₹8,000 to a journal nobody indexes.
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <Button asChild size="lg" className="px-6">
+              <Link to="/app">Check my abstract</Link>
+            </Button>
+            <a
+              href="#sample"
+              className="flex min-h-11 items-center justify-center font-medium text-ink underline decoration-rule-strong decoration-1 underline-offset-4 hover:decoration-ink sm:justify-start"
+            >
+              See a sample result
+            </a>
           </div>
-          <HeroPreview />
+          <p className="mt-3 text-sm text-ink-3">Free while in early access. Sign in only if you want to save results.</p>
+          <Stats />
         </div>
-      </section>
 
-      <TrustStrip />
-
-      <section id="how" className="border-y border-slate-100 bg-slate-50/60">
-        <div className="mx-auto max-w-5xl px-4 py-14">
-          <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">
-            How it works
-          </h2>
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {STEPS.map((s, i) => (
-              <li
-                key={s.title}
-                className="rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-50 text-sm font-semibold text-accent-700">
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 font-semibold text-slate-900">{s.title}</h3>
-                <p className="mt-1.5 text-sm text-slate-600">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-
-          <h3 className="mt-12 font-semibold text-slate-900">
-            What the badges mean
-          </h3>
-          <ul className="mt-3 space-y-2">
-            {BADGES.map((b) => (
-              <li
-                key={b.label}
-                className="flex items-start gap-3 text-sm text-slate-600"
-              >
-                <span
-                  className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${b.dot}`}
-                />
-                <span>
-                  <strong className="text-slate-800">{b.label}:</strong>{" "}
-                  {b.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <figure id="sample" className="min-w-0 scroll-mt-6 lg:pt-1">
+          <figcaption className="label-caps mb-3">A sample result, for an IoT smart-grid abstract</figcaption>
+          <VenueCard v={SAMPLE_GOOD} rank={1} sample />
+        </figure>
       </section>
 
       <RedFlags />
 
-      <section className="border-t border-slate-100">
-        <div className="mx-auto max-w-5xl px-4 py-14">
-          <div className="max-w-xl">
-            <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">
-              Get early access to what's next
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-5 sm:py-20" aria-labelledby="ratings-heading">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
+          <div>
+            <p className="label-caps">How to read a result</p>
+            <h2 id="ratings-heading" className="mt-3 text-xl">
+              Three ratings, and the reasons are always shown.
             </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Deadline alerts, formatting checks and reviewer-style feedback are
-              on the way. Join the waitlist and we'll tell you when they're
-              ready.
+            <p className="mt-3 text-base text-ink-2">
+              We don't hide the logic behind a score. Every venue lists what we checked, where the data came from, and
+              what students who submitted there reported.
             </p>
-            <Waitlist />
           </div>
+          <dl className="border-t-2 border-ink">
+            {RATINGS.map(([mark, label, text]) => (
+              <div key={label} className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <dt className="flex items-center gap-2 font-semibold text-ink">
+                  <span className={`size-2.5 ${mark}`} aria-hidden="true" />
+                  {label}
+                </dt>
+                <dd className="text-sm text-ink-2">{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 pb-6 pt-4">
-        <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">
-          Questions
-        </h2>
-        <div className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
-          {FAQ.map((f) => (
-            <details key={f.q} className="group py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-slate-900">
-                {f.q}
-                <span className="text-slate-400 transition group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="mt-2 text-sm text-slate-600">{f.a}</p>
-            </details>
-          ))}
+      <section className="mx-auto max-w-6xl px-4 sm:px-5" aria-labelledby="faq-heading">
+        <div className="grid gap-10 border-t border-rule pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-14">
+          <div>
+            <h2 id="faq-heading" className="text-xl">
+              Questions students ask us
+            </h2>
+            <div className="mt-8 max-w-md border-l-2 border-saffron pl-4">
+              <p className="font-serif text-lg font-semibold text-ink">Coming next</p>
+              <p className="mt-1 text-sm text-ink-2">
+                Deadline alerts, IEEE formatting checks and reviewer-style feedback on your draft.
+              </p>
+              <Waitlist />
+            </div>
+          </div>
+          <div className="border-t-2 border-ink">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group border-b border-rule">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-serif text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span
+                    className="data shrink-0 text-lg text-ink-3 transition-transform group-open:rotate-45"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-5 text-base text-ink-2">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </>

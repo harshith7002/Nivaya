@@ -13,15 +13,15 @@ export function Mail({ subject }) {
 
 export function Section({ title, children }) {
   return (
-    <section className="mt-8">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <div className="mt-2 space-y-3 text-[15px] leading-relaxed text-slate-700">{children}</div>
+    <section className="mt-10 border-t border-rule pt-6">
+      <h2 className="text-lg">{title}</h2>
+      <div className="mt-3 space-y-3 text-base text-ink-2">{children}</div>
     </section>
   );
 }
 
 export function List({ children }) {
-  return <ul className="list-disc space-y-1.5 pl-5">{children}</ul>;
+  return <ul className="list-disc space-y-2 pl-5 marker:text-ink-3">{children}</ul>;
 }
 
 export default function LegalPage({ title, updated, intro, children }) {
@@ -34,10 +34,10 @@ export default function LegalPage({ title, updated, intro, children }) {
   }, [title]);
 
   return (
-    <article className="mx-auto max-w-2xl px-4 py-10 sm:py-14">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{title}</h1>
-      <p className="mt-1 text-sm text-slate-500">Last updated: {updated}</p>
-      <p className="mt-5 text-[15px] leading-relaxed text-slate-700">{intro}</p>
+    <article className="mx-auto max-w-2xl px-4 py-12 sm:py-16">
+      <p className="label-caps">Last updated {updated}</p>
+      <h1 className="mt-3 text-xl sm:text-2xl">{title}</h1>
+      <p className="mt-6 font-serif text-lg font-normal leading-snug text-ink">{intro}</p>
       {children}
     </article>
   );

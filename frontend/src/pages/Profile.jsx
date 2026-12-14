@@ -18,9 +18,9 @@ function initials(name, username) {
 
 function Stat({ n, label }) {
   return (
-    <div className="rounded-lg bg-slate-50 px-3 py-2 text-center">
-      <p className="text-lg font-semibold text-slate-900">{n}</p>
-      <p className="text-xs text-slate-600">{label}</p>
+    <div className="rounded-lg bg-paper-deep px-3 py-2 text-center">
+      <p className="text-lg font-semibold text-ink">{n}</p>
+      <p className="text-xs text-ink-2">{label}</p>
     </div>
   );
 }
@@ -67,22 +67,33 @@ export default function Profile() {
   if (state.status === "loading") body = <LoadingState />;
   else if (state.status === "missing") {
     body = (
-      <div className="py-16 text-center">
-        <h1 className="text-xl font-semibold text-slate-900">Profile not found</h1>
-        <p className="mt-2 text-sm text-slate-600">This profile doesn't exist or is private.</p>
+      <div className="py-12">
+        <p className="label-caps">Profile</p>
+        <h1 className="mt-2 text-xl">Nobody here, or it's private.</h1>
+        <p className="mt-3 text-base text-ink-2">
+          Students can make their profile private from settings. Check the link with whoever shared it.
+        </p>
         <Button asChild variant="outline" className="mt-6">
-          <Link to="/">Go home</Link>
+          <Link to="/explore">Browse student papers</Link>
         </Button>
       </div>
     );
   } else if (state.status === "error") {
-    body = <p className="py-16 text-center text-sm text-destructive">{state.error}</p>;
+    body = (
+      <div role="alert" className="border-l-2 border-bad bg-bad-soft px-4 py-3">
+        <p className="font-semibold text-ink">We couldn't load this profile.</p>
+        <p className="mt-1 text-sm text-ink-2">{state.error}</p>
+        <Button variant="outline" size="sm" className="mt-3" onClick={() => window.location.reload()}>
+          Try again
+        </Button>
+      </div>
+    );
   } else {
     const sub = [p.college, p.branch, p.grad_year && `Class of ${p.grad_year}`].filter(Boolean);
     body = (
       <div className="grid gap-6">
         {p.is_owner && p.is_private && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
+          <div className="flex items-start gap-2 rounded-lg border border-warn/30 bg-warn-soft px-3 py-2.5 text-sm text-warn">
             <Lock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             <p>
               Your profile is private. Only you can see this page.{" "}
@@ -94,23 +105,23 @@ export default function Profile() {
         )}
 
         <section className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <Avatar className="size-20 text-2xl">
+          <Avatar className="size-20">
             {p.avatar_url && <AvatarImage src={p.avatar_url} alt="" referrerPolicy="no-referrer" />}
-            <AvatarFallback className="bg-accent-50 text-2xl font-semibold text-accent-700">{initials(p.full_name, p.username)}</AvatarFallback>
+            <AvatarFallback className="bg-accent-50 font-serif text-xl font-semibold text-accent-700">{initials(p.full_name, p.username)}</AvatarFallback>
           </Avatar>
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{p.full_name || p.username}</h1>
-            <p className="text-sm text-slate-500">@{p.username}</p>
-            {sub.length > 0 && <p className="mt-1 text-slate-700">{sub.join(" · ")}</p>}
+            <h1 className="text-xl">{p.full_name || p.username}</h1>
+            <p className="text-sm text-ink-3">@{p.username}</p>
+            {sub.length > 0 && <p className="mt-1 text-ink-2">{sub.join(" · ")}</p>}
             {(p.linkedin_url || p.github_url) && (
               <div className="mt-2 flex gap-3">
                 {p.linkedin_url && (
-                  <a href={p.linkedin_url} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-[#0a66c2]">
+                  <a href={p.linkedin_url} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-linkedin">
                     <LinkedInIcon className="size-4" /> LinkedIn
                   </a>
                 )}
                 {p.github_url && (
-                  <a href={p.github_url} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900">
+                  <a href={p.github_url} target="_blank" rel="noopener noreferrer me" className="inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink">
                     <GitHubIcon className="size-4" /> GitHub
                   </a>
                 )}
@@ -142,7 +153,7 @@ export default function Profile() {
             {p.papers.length ? (
               <PaperList papers={p.papers} />
             ) : (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-2">
                 No papers listed yet.
                 {p.is_owner && (
                   <>
@@ -154,7 +165,7 @@ export default function Profile() {
                 )}
               </p>
             )}
-            <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+            <p className="mt-4 border-t border-rule pt-3 text-xs text-ink-3">
               Links only, no PDFs. "Verified author" means Crossref lists this student as an author of the DOI.
             </p>
           </CardContent>

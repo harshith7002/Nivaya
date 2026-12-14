@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton.jsx";
 import { useEffect, useMemo, useState } from "react";
 import { BadgeCheck, CircleCheck } from "lucide-react";
 import { useAuth } from "@/auth/AuthProvider.jsx";
@@ -121,8 +122,20 @@ function ReportForm({ initialVenueId, onDone }) {
     }
   }
 
-  if (loadError) return <p className="text-sm text-destructive">{loadError}</p>;
-  if (!opts) return <p className="py-6 text-center text-sm text-muted-foreground">Loading…</p>;
+  if (loadError)
+    return (
+      <p role="alert" className="border-l-2 border-bad bg-bad-soft px-3 py-2 text-sm text-ink-2">
+        We couldn't load the form. {loadError}
+      </p>
+    );
+  if (!opts)
+    return (
+      <div className="grid gap-3" aria-busy="true" aria-label="Loading form">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-11 w-full sm:h-9" />
+        ))}
+      </div>
+    );
 
   return (
     <form onSubmit={submit} className="grid min-w-0 gap-4" noValidate>
@@ -269,12 +282,12 @@ function ReportForm({ initialVenueId, onDone }) {
 function Thanks({ report, onClose }) {
   return (
     <div className="grid gap-4 py-2 text-center">
-      <CircleCheck className="mx-auto size-10 text-emerald-600" />
+      <CircleCheck className="mx-auto size-10 text-ok" />
       <div>
         <p className="font-medium text-foreground">Thanks, your report is saved.</p>
         <p className="mt-1 text-sm text-muted-foreground">
           {report.verification === "verified_author" ? (
-            <span className="inline-flex items-center gap-1 text-emerald-700">
+            <span className="inline-flex items-center gap-1 text-ok">
               <BadgeCheck className="size-4" /> Verified author: Crossref lists you on this DOI.
             </span>
           ) : report.verification === "doi_found" ? (
@@ -302,7 +315,7 @@ export default function ReportDialog({ open, onOpenChange, venueId, onReported }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-x-hidden overflow-y-auto sm:max-w-lg [&>*]:min-w-0">
+      <DialogContent className="overflow-x-hidden sm:max-w-lg [&>*]:min-w-0">
         <DialogHeader>
           <DialogTitle>Report your result</DialogTitle>
           <DialogDescription>

@@ -33,18 +33,39 @@ export default function Venue() {
 
   let body;
   if (state.status === "loading") {
-    body = <Skeleton className="h-72 w-full" />;
+    body = (
+      <div className="grid gap-3 rounded-md border-t-2 border-rule-strong bg-surface p-5 shadow-record" aria-busy="true" aria-label="Loading venue">
+        <Skeleton className="h-3 w-40" />
+        <Skeleton className="h-7 w-4/5" />
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-full" />
+        <Skeleton className="h-3 w-2/3" />
+      </div>
+    );
   } else if (state.status === "missing") {
     body = (
-      <div className="py-16 text-center">
-        <h1 className="text-xl font-semibold text-slate-900">Venue not found</h1>
-        <Button asChild variant="outline" className="mt-6">
-          <Link to="/explore">Explore papers</Link>
+      <div className="py-12">
+        <p className="label-caps">Not in our list</p>
+        <h1 className="mt-2 text-xl">We don't have this venue.</h1>
+        <p className="mt-3 text-base text-ink-2">
+          It may have been removed after a recheck, or the link is wrong. Paste your abstract to find venues we have
+          checked.
+        </p>
+        <Button asChild className="mt-6">
+          <Link to="/app">Find a venue</Link>
         </Button>
       </div>
     );
   } else if (state.status === "error") {
-    body = <p className="py-16 text-center text-sm text-destructive">{state.error}</p>;
+    body = (
+      <div role="alert" className="border-l-2 border-bad bg-bad-soft px-4 py-3">
+        <p className="font-semibold text-ink">We couldn't load this venue.</p>
+        <p className="mt-1 text-sm text-ink-2">{state.error}</p>
+        <Button variant="outline" size="sm" className="mt-3" onClick={() => setReload((n) => n + 1)}>
+          Try again
+        </Button>
+      </div>
+    );
   } else {
     body = (
       <div className="grid gap-6">
@@ -56,7 +77,7 @@ export default function Venue() {
           <CardContent>
             {d.papers.length ? (
               <>
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-rule">
                   {d.papers.map((p) => (
                     <FeedItem key={p.id} paper={p} showVenue={false} />
                   ))}
@@ -68,7 +89,7 @@ export default function Venue() {
                 </Button>
               </>
             ) : (
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-2">
                 No student papers listed here yet.{" "}
                 <Link to="/settings#papers" className="font-medium text-accent-600 underline">
                   Published here? Add it to your profile
@@ -89,9 +110,9 @@ export default function Venue() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:py-12">
-      <Link to="/explore" className="mb-4 inline-block text-sm text-slate-600 hover:underline">
-        ← Explore
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
+      <Link to="/explore" className="mb-3 inline-flex min-h-11 items-center text-sm text-ink-2 hover:underline">
+        ← Student papers
       </Link>
       {body}
     </div>

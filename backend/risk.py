@@ -17,6 +17,13 @@ HIGH_FEE_NO_INDEX_INR = 15000
 FAST_ACCEPT_DAYS = 7
 
 
+INDEX_NAMES = {"IEEE": "IEEE Xplore", "WoS": "Web of Science"}
+
+
+def _and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
 def load_watchlist(path=None):
     path = path or (config.DATA_DIR / "watchlist.json")
     with open(path, encoding="utf-8") as f:
@@ -81,15 +88,15 @@ def assess(venue, watchlist):
     if not _known_publisher(publisher):
         yellow.append(f"Publisher '{publisher or 'unknown'}' is not on our known-publisher list")
     if not venue.get("url"):
-        yellow.append("No official URL on record")
+        yellow.append("We don't have an official website on record for it.")
     if venue.get("url_kind") == "search":
-        yellow.append("Link shows past editions; find this year's official call for papers")
+        yellow.append("Our link shows past editions. Find this year's call for papers before submitting.")
 
     # --- green signals ---
     if _known_publisher(publisher):
-        green.append(f"Known publisher: {publisher}")
+        green.append(f"Published by {publisher}, a publisher we recognise.")
     if indexing and venue.get("verified"):
-        green.append("Indexing on record: " + ", ".join(indexing))
+        green.append("Indexed in " + _and_list(INDEX_NAMES.get(i, i) for i in indexing) + ".")
 
     if red:
         level, reasons = "red", red + yellow

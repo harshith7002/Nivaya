@@ -28,6 +28,8 @@ def body(**kw):
 def test_health(client):
     r = client.get("/api/health")
     assert r.status_code == 200 and r.json["status"] == "ok"
+    idx = r.json["indexed"]
+    assert set(idx) == {"Scopus", "WoS"} and 0 < idx["WoS"] <= idx["Scopus"] <= r.json["venues"]
 
 
 def test_analyze_shape(client):

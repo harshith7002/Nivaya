@@ -36,7 +36,7 @@ export default function Combobox({
           role="combobox"
           aria-expanded={open}
           aria-invalid={invalid || undefined}
-          className={cn("h-8 w-full min-w-0 justify-between font-normal", className)}
+          className={cn("h-11 w-full min-w-0 justify-between bg-surface font-normal sm:h-9", className)}
         >
           <span className={cn("truncate", !selected && "text-muted-foreground")}>
             {selected ? selected.label : placeholder}

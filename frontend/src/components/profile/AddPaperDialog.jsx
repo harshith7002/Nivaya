@@ -61,7 +61,7 @@ export default function AddPaperDialog({ open, onOpenChange, onAdded }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-x-hidden overflow-y-auto sm:max-w-lg [&>*]:min-w-0">
+      <DialogContent className="overflow-x-hidden sm:max-w-lg [&>*]:min-w-0">
         <DialogHeader>
           <DialogTitle>Add a paper</DialogTitle>
           <DialogDescription>Links only, no PDFs. Your profile shows the title, venue, year and outcome.</DialogDescription>

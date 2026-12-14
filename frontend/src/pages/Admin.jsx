@@ -1,3 +1,4 @@
+import PageSkeleton from "@/components/PageSkeleton.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { BadgeCheck, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/auth/AuthProvider.jsx";
@@ -6,27 +7,27 @@ import { Badge } from "@/components/ui/badge.jsx";
 import { Button } from "@/components/ui/button.jsx";
 
 const OUTCOME_CLS = {
-  accepted: "bg-emerald-50 text-emerald-800",
-  rejected: "bg-red-50 text-red-800",
-  withdrawn: "bg-slate-100 text-slate-700",
+  accepted: "bg-ok-soft text-ok",
+  rejected: "bg-bad-soft text-bad",
+  withdrawn: "bg-paper-deep text-ink-2",
 };
 
 function ReportRow({ r, onToggle, busy }) {
   return (
-    <li className={`rounded-xl border p-4 ${r.hidden ? "border-dashed border-slate-300 bg-slate-50 opacity-75" : "border-slate-200 bg-white"}`}>
+    <li className={`rounded-lg border p-4 ${r.hidden ? "border-dashed border-rule-strong bg-paper-deep opacity-75" : "border-rule bg-surface"}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="font-medium text-slate-900">
-            {r.venue_name || "Unknown venue"} <span className="font-normal text-slate-500">· {r.year}</span>
+          <p className="font-medium text-ink">
+            {r.venue_name || "Unknown venue"} <span className="font-normal text-ink-3">· {r.year}</span>
           </p>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <Badge className={OUTCOME_CLS[r.outcome]}>{r.outcome}</Badge>
             {r.verification === "verified_author" ? (
-              <Badge variant="outline" className="text-emerald-700">
+              <Badge variant="outline" className="text-ok">
                 <BadgeCheck /> Verified author
               </Badge>
             ) : r.verification === "doi_found" ? (
-              <Badge variant="outline" className="text-amber-700">DOI found</Badge>
+              <Badge variant="outline" className="text-warn">DOI found</Badge>
             ) : (
               <Badge variant="outline">Self-reported</Badge>
             )}
@@ -40,20 +41,20 @@ function ReportRow({ r, onToggle, busy }) {
       </div>
       <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
         <div>
-          <dt className="text-xs text-slate-500">Review</dt>
+          <dt className="text-xs text-ink-3">Review</dt>
           <dd>{r.review_weeks != null ? `${r.review_weeks} wk` : "–"}</dd>
         </div>
         <div>
-          <dt className="text-xs text-slate-500">Fee</dt>
+          <dt className="text-xs text-ink-3">Fee</dt>
           <dd>{r.fee_inr != null ? `₹${r.fee_inr.toLocaleString("en-IN")}` : "–"}</dd>
         </div>
         <div className="col-span-2">
-          <dt className="text-xs text-slate-500">College</dt>
+          <dt className="text-xs text-ink-3">College</dt>
           <dd className="truncate">{r.college || "–"}</dd>
         </div>
       </dl>
-      {r.comment && <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700">“{r.comment}”</p>}
-      <p className="mt-2 break-all text-xs text-slate-500">
+      {r.comment && <p className="mt-2 rounded-lg bg-paper-deep px-3 py-2 text-sm text-ink-2">“{r.comment}”</p>}
+      <p className="mt-2 break-all text-xs text-ink-3">
         #{r.id} · {r.reporter_email || r.user_id} · {new Date(r.created_at).toLocaleString("en-IN")}
         {r.link && (
           <>
@@ -96,19 +97,19 @@ export default function Admin() {
   }
 
   let body;
-  if (loading || (user && !profile && !error)) body = <p className="text-sm text-slate-600">Loading…</p>;
-  else if (!user) body = <p className="text-sm text-slate-600">Sign in with an admin account to moderate reports.</p>;
-  else if (!profile?.is_admin) body = <p className="text-sm text-slate-600">This page is for Nivaya admins only.</p>;
-  else if (!rows) body = <p className="text-sm text-slate-600">{error || "Loading reports…"}</p>;
+  if (loading || (user && !profile && !error)) body = <PageSkeleton />;
+  else if (!user) body = <p className="text-sm text-ink-2">Sign in with an admin account to moderate reports.</p>;
+  else if (!profile?.is_admin) body = <p className="text-sm text-ink-2">This page is for Nivaya admins only.</p>;
+  else if (!rows) body = <p className="text-sm text-ink-2">{error || "Loading reports…"}</p>;
   else {
     const visible = showHidden ? rows : rows.filter((r) => !r.hidden);
     body = (
       <>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-2">
             {rows.length} reports · {rows.filter((r) => r.hidden).length} hidden
           </p>
-          <label className="inline-flex items-center gap-2 text-sm text-slate-700">
+          <label className="inline-flex items-center gap-2 text-sm text-ink-2">
             <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} />
             Show hidden
           </label>
@@ -121,7 +122,7 @@ export default function Admin() {
             ))}
           </ul>
         ) : (
-          <p className="mt-4 text-sm text-slate-600">No reports yet.</p>
+          <p className="mt-4 text-sm text-ink-2">No reports yet.</p>
         )}
       </>
     );
@@ -129,8 +130,8 @@ export default function Admin() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">Moderate reports</h1>
-      <p className="mt-1 mb-6 text-sm text-slate-600">
+      <h1 className="text-xl">Moderate reports</h1>
+      <p className="mt-1 mb-6 text-sm text-ink-2">
         Hidden reports are excluded from venue stats immediately. Nothing is deleted.
       </p>
       {body}
