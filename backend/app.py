@@ -582,7 +582,8 @@ def venue_card(v, watchlist, match=None, issn_checker=None):
         "deadline": matcher.deadline_label(v),
         "fees": _fee_label(v),
         # Structured fee so the frontend can show it in the reader's currency. Amounts are approximate.
-        "fee": {"model": v.get("fee_model", "unknown"), "apc_usd": v.get("apc_usd"), "apc_inr": v.get("apc_inr")},
+        "fee": {"model": v.get("fee_model", "unknown"), "apc_usd": v.get("apc_usd"), "apc_inr": v.get("apc_inr"),
+                "up_to": bool(v.get("apc_upto")), "source": v.get("fee_source"), "checked": v.get("fee_checked")},
         "popular_in": v.get("popular_in", []),
         "url": v.get("url"),
         "url_kind": v.get("url_kind", "official"),
@@ -601,6 +602,8 @@ def _fee_label(v):
         return "No charge (subscription route)"
     usd = v.get("apc_usd")
     if isinstance(usd, (int, float)):
+        if v.get("apc_upto"):
+            return f"Up to US${int(usd):,} APC (check site)"
         return f"~US${int(usd):,} APC (approx., check site)"
     if isinstance(apc, (int, float)):
         return f"~₹{int(apc):,} APC (approx., check site)"

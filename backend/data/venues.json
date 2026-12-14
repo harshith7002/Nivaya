@@ -1,5 +1,5 @@
 {
-  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate. issn/eissn are the journal's print and electronic ISSNs, taken from Crossref and cross-checked with OpenAlex; issn_verified=false means only one source confirmed them. apc_usd is the fee in US dollars (approximate); apc_inr is kept in step using data/fx.json. popular_in lists ISO country codes where the venue is a common choice for students (the original catalogue is ['IN']); international additions have [] and verified=false unless their indexing was checked.",
+  "_readme": "Seed venue list for Nivaya. verified=true means indexing and publisher were checked against well-known sources; verified=false means unconfirmed. Deadlines are never stored unless confirmed; typical_deadline_months=[] shows 'Check site'. url_kind=search means the link lists past editions, not this year's CFP. apc_inr: 0 = free route, null = unknown, number = approximate. issn/eissn are the journal's print and electronic ISSNs, taken from Crossref and cross-checked with OpenAlex; issn_verified=false means only one source confirmed them. apc_usd is the fee in US dollars (approximate); apc_inr is kept in step using data/fx.json. popular_in lists ISO country codes where the venue is a common choice for students (the original catalogue is ['IN']); international additions have [] and verified=false unless their indexing was checked. apc_upto=true means the publisher lists a maximum (\"up to\"), not a fixed fee. fee_source says where the fee came from and fee_checked when (YYYY-MM or YYYY-MM-DD; null = not recorded).",
   "venues": [
     {
       "id": "ieee-indicon",
@@ -60,7 +60,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tencon",
@@ -121,7 +124,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tensymp",
@@ -175,7 +181,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-conecct",
@@ -236,7 +245,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-indiscon",
@@ -290,7 +302,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ncc",
@@ -333,7 +348,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-spcom",
@@ -370,7 +388,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-ants",
@@ -410,7 +431,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-hipc",
@@ -448,7 +472,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "vlsid",
@@ -486,7 +513,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-pedes",
@@ -523,7 +553,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "npsc",
@@ -558,7 +591,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-incap",
@@ -590,7 +626,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-mapcon",
@@ -622,7 +661,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icccnt",
@@ -675,7 +717,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-i2ct",
@@ -729,7 +774,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-icaccs",
@@ -777,7 +825,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-icoei",
@@ -830,7 +881,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-iciccs",
@@ -871,7 +925,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-iccmc",
@@ -919,7 +976,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-icesc",
@@ -966,7 +1026,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-icirca",
@@ -1013,7 +1076,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-asiancon",
@@ -1063,7 +1129,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-gcat",
@@ -1116,7 +1185,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-mysurucon",
@@ -1170,7 +1242,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-punecon",
@@ -1224,7 +1299,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-delcon",
@@ -1278,7 +1356,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-upcon",
@@ -1338,7 +1419,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-calcon",
@@ -1392,7 +1476,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-silcon",
@@ -1446,7 +1533,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-ocit",
@@ -1497,7 +1587,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-wiecon",
@@ -1551,7 +1644,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-ises",
@@ -1591,7 +1687,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icacci",
@@ -1647,7 +1746,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icvgip",
@@ -1682,7 +1784,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cods-comad",
@@ -1719,7 +1824,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "acm-compute",
@@ -1750,7 +1858,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ncvpripg",
@@ -1783,7 +1894,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cvip",
@@ -1817,7 +1931,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "premi",
@@ -1857,7 +1974,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icdcit",
@@ -1895,7 +2015,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iciss",
@@ -1932,7 +2055,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-lncs",
@@ -1982,7 +2108,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-lnns",
@@ -2041,7 +2170,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-lnee",
@@ -2094,7 +2226,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-ccis",
@@ -2146,7 +2281,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-sist",
@@ -2193,7 +2331,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-aisc",
@@ -2233,7 +2374,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-ais",
@@ -2272,7 +2416,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-lndect",
@@ -2314,7 +2461,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "springer-lnme",
@@ -2350,7 +2500,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "procedia-cs",
@@ -2400,7 +2553,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "aip-cp",
@@ -2435,7 +2591,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iop-mse",
@@ -2468,7 +2627,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mtp",
@@ -2501,7 +2663,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-access",
@@ -2568,14 +2733,17 @@
       "url_kind": "official",
       "typical_deadline_months": [],
       "fee_model": "apc",
-      "apc_inr": 185000,
+      "apc_inr": 200000,
       "verified": true,
-      "notes": "Gold open access, fast review. APC is approximate (US$ list price; INR at the current rate); check site.",
+      "notes": "Gold open access, fast review. APC in US$ from the journal's APC page; INR is converted at the current rate. Check site.",
       "selectivity": "realistic",
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 1995
+      "apc_usd": 2160,
+      "apc_upto": false,
+      "fee_source": "IEEE Access APC page (ieeeaccess.ieee.org)",
+      "fee_checked": "2026-10"
     },
     {
       "id": "ieee-sensors-j",
@@ -2613,7 +2781,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-iotj",
@@ -2650,7 +2821,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "sadhana",
@@ -2711,7 +2885,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iete-jr",
@@ -2775,7 +2952,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iete-tr",
@@ -2828,7 +3008,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "dsj",
@@ -2871,7 +3054,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "jie-b",
@@ -2935,7 +3121,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "jie-c",
@@ -2974,7 +3163,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ijit",
@@ -3029,7 +3221,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "sncs",
@@ -3085,7 +3280,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "nca",
@@ -3129,7 +3327,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "soft-computing",
@@ -3173,7 +3374,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mtap",
@@ -3212,7 +3416,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "wpc",
@@ -3257,7 +3464,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cssp",
@@ -3302,7 +3512,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cluster",
@@ -3343,7 +3556,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "supercomputing",
@@ -3383,7 +3599,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "eswa",
@@ -3426,7 +3645,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "asoc",
@@ -3469,7 +3691,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "compeleceng",
@@ -3533,7 +3758,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "prl",
@@ -3569,7 +3797,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "eaai",
@@ -3614,7 +3845,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "bspc",
@@ -3653,7 +3887,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "aeu",
@@ -3696,7 +3933,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iot-elsevier",
@@ -3731,7 +3971,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "measurement-sensors",
@@ -3764,7 +4007,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "eprime",
@@ -3804,7 +4050,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "array",
@@ -3846,7 +4095,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "sci-reports",
@@ -3893,14 +4145,17 @@
       "url_kind": "official",
       "typical_deadline_months": [],
       "fee_model": "apc",
-      "apc_inr": 249000,
+      "apc_inr": 264000,
       "verified": true,
-      "notes": "Multidisciplinary open access. APC is approximate (US$ list price; INR at the current rate); check site.",
+      "notes": "Multidisciplinary open access. DOAJ lists the APC as up to the amount shown (US$); INR is converted at the current rate. Check site.",
       "selectivity": "reach",
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 2690
+      "apc_usd": 2850,
+      "apc_upto": true,
+      "fee_source": "DOAJ journal record",
+      "fee_checked": null
     },
     {
       "id": "peerj-cs",
@@ -3949,7 +4204,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "current-science",
@@ -3983,7 +4241,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": 0
+      "apc_usd": 0,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "jbd",
@@ -4025,7 +4286,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "stoten",
@@ -4065,7 +4329,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "j-env-mgmt",
@@ -4103,7 +4370,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ema-springer",
@@ -4144,7 +4414,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "espr-springer",
@@ -4182,7 +4455,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "eco-informatics",
@@ -4220,7 +4496,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "jbi-elsevier",
@@ -4259,7 +4538,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "aiim-elsevier",
@@ -4297,7 +4579,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cbm-elsevier",
@@ -4337,7 +4622,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-jbhi",
@@ -4377,7 +4665,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "bmc-midm",
@@ -4414,7 +4705,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "imu-elsevier",
@@ -4450,7 +4744,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "compag-elsevier",
@@ -4492,7 +4789,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "smart-ag-tech",
@@ -4532,7 +4832,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "precision-ag",
@@ -4572,7 +4875,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ipa-elsevier",
@@ -4610,7 +4916,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ai-in-ag",
@@ -4645,7 +4954,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "scs-elsevier",
@@ -4684,7 +4996,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cities-elsevier",
@@ -4721,7 +5036,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-isc2",
@@ -4758,7 +5076,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "suscom-elsevier",
@@ -4796,7 +5117,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-wfiot",
@@ -4834,7 +5158,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "adhoc-elsevier",
@@ -4872,7 +5199,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "pmc-elsevier",
@@ -4909,7 +5239,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ppna-springer",
@@ -4946,7 +5279,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "itl-wiley",
@@ -4983,7 +5319,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ren-energy",
@@ -5021,7 +5360,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "applied-energy",
@@ -5059,7 +5401,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "solar-energy",
@@ -5097,7 +5442,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tse",
@@ -5136,7 +5484,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "energy-reports",
@@ -5174,7 +5525,10 @@
       "popular_in": [
         "IN"
       ],
-      "apc_usd": null
+      "apc_usd": null,
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "neurips",
@@ -5205,7 +5559,10 @@
       "verified": false,
       "notes": "Top machine-learning conference; papers are free to read on the NeurIPS proceedings site.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icml",
@@ -5234,7 +5591,10 @@
       "verified": false,
       "notes": "Top machine-learning conference; proceedings published in PMLR (open access).",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iclr",
@@ -5263,7 +5623,10 @@
       "verified": false,
       "notes": "Open peer review on OpenReview; reviews are public.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "aaai",
@@ -5294,7 +5657,10 @@
       "verified": false,
       "notes": "Broad AI conference run by the Association for the Advancement of Artificial Intelligence.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ijcai",
@@ -5324,7 +5690,10 @@
       "verified": false,
       "notes": "Long-running general AI conference; proceedings free on ijcai.org.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "cvpr",
@@ -5357,7 +5726,10 @@
       "verified": false,
       "notes": "Top computer-vision conference; papers also free on the CVF open-access site.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iccv",
@@ -5389,7 +5761,10 @@
       "verified": false,
       "notes": "Held every two years (odd years).",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "eccv",
@@ -5420,7 +5795,10 @@
       "verified": false,
       "notes": "Held every two years (even years); proceedings in Springer LNCS.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "acl",
@@ -5448,7 +5826,10 @@
       "verified": false,
       "notes": "Top NLP conference; all papers free in the ACL Anthology.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "emnlp",
@@ -5475,7 +5856,10 @@
       "verified": false,
       "notes": "Top NLP conference; all papers free in the ACL Anthology.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "kdd",
@@ -5506,7 +5890,10 @@
       "verified": false,
       "notes": "Leading data-mining conference with research and applied tracks.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "chi",
@@ -5536,7 +5923,10 @@
       "verified": false,
       "notes": "Top HCI conference; also has posters (late-breaking work).",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icse",
@@ -5566,7 +5956,10 @@
       "verified": false,
       "notes": "Flagship software-engineering conference; has student research competition tracks.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icassp",
@@ -5598,7 +5991,10 @@
       "verified": false,
       "notes": "Flagship IEEE Signal Processing Society conference.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icip",
@@ -5630,7 +6026,10 @@
       "verified": false,
       "notes": "IEEE Signal Processing Society's image-processing conference.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-icc",
@@ -5661,7 +6060,10 @@
       "verified": false,
       "notes": "IEEE Communications Society flagship; many workshops suit student work.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-globecom",
@@ -5692,7 +6094,10 @@
       "verified": false,
       "notes": "IEEE Communications Society flagship, held each December.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-infocom",
@@ -5724,7 +6129,10 @@
       "verified": false,
       "notes": "Top networking conference; selective.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "icra",
@@ -5757,7 +6165,10 @@
       "verified": false,
       "notes": "Flagship IEEE Robotics and Automation Society conference.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iros",
@@ -5790,7 +6201,10 @@
       "verified": false,
       "notes": "Major robotics conference, co-sponsored by IEEE and the Robotics Society of Japan.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "iscas",
@@ -5822,7 +6236,10 @@
       "verified": false,
       "notes": "Flagship IEEE Circuits and Systems Society conference.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-pesgm",
@@ -5853,7 +6270,10 @@
       "verified": false,
       "notes": "Largest IEEE power-engineering meeting; held in North America.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "miccai",
@@ -5885,7 +6305,10 @@
       "verified": false,
       "notes": "Top medical-imaging conference; proceedings in Springer LNCS.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "plos-one",
@@ -5917,7 +6340,10 @@
       "verified": true,
       "notes": "Multidisciplinary open access; judges soundness rather than novelty. Charges an APC; fee waivers exist.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mdpi-sensors",
@@ -5953,7 +6379,10 @@
       "verified": true,
       "notes": "Open access with fast review; check this year's APC and special-issue fit.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mdpi-electronics",
@@ -5986,7 +6415,10 @@
       "verified": true,
       "notes": "Open access; broad electronics and computing scope.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mdpi-applsci",
@@ -6017,7 +6449,10 @@
       "verified": true,
       "notes": "Open access, very broad scope.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "mdpi-energies",
@@ -6049,7 +6484,10 @@
       "verified": true,
       "notes": "Open access energy journal.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "heliyon",
@@ -6078,7 +6516,10 @@
       "verified": false,
       "notes": "Open access, all disciplines. Clarivate put its Web of Science indexing on hold in 2024; check current status.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "frontiers-ai",
@@ -6107,7 +6548,10 @@
       "verified": false,
       "notes": "Open access; publishes article types including brief research reports.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tpami",
@@ -6139,7 +6583,10 @@
       "verified": true,
       "notes": "Among the most selective journals in vision and ML.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tnnls",
@@ -6171,7 +6618,10 @@
       "verified": true,
       "notes": "Selective IEEE Computational Intelligence Society journal.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tie",
@@ -6205,7 +6655,10 @@
       "verified": true,
       "notes": "Selective; strong experimental results expected.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tsg",
@@ -6236,7 +6689,10 @@
       "verified": true,
       "notes": "Selective IEEE Power & Energy Society journal.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ieee-tpwrs",
@@ -6267,7 +6723,10 @@
       "verified": true,
       "notes": "Core IEEE Power & Energy Society journal.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "pattern-recognition",
@@ -6299,7 +6758,10 @@
       "verified": true,
       "notes": "Long-running Elsevier journal; selective.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "neural-networks",
@@ -6329,7 +6791,10 @@
       "verified": true,
       "notes": "Official journal of the International Neural Network Society.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "knosys",
@@ -6360,7 +6825,10 @@
       "verified": true,
       "notes": "Applied AI journal; selective.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "comnet",
@@ -6393,7 +6861,10 @@
       "verified": true,
       "notes": "Broad networking journal.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "jmlr",
@@ -6423,7 +6894,10 @@
       "verified": true,
       "notes": "Free to publish and free to read. Expects strong theory or methods.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "acm-csur",
@@ -6456,7 +6930,10 @@
       "verified": true,
       "notes": "Survey articles only; a thorough literature review can fit here.",
       "selectivity": "reach",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     },
     {
       "id": "ijcnn",
@@ -6488,7 +6965,10 @@
       "verified": false,
       "notes": "Part of the IEEE World Congress on Computational Intelligence in even years.",
       "selectivity": "realistic",
-      "popular_in": []
+      "popular_in": [],
+      "apc_upto": false,
+      "fee_source": null,
+      "fee_checked": null
     }
   ]
 }

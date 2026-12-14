@@ -15,12 +15,23 @@ const SELECTIVITY = {
 
 const INDEX_NAME = { WoS: "Web of Science", IEEE: "IEEE Xplore" };
 
+// "2026-10" -> "Oct 2026"; "2026-10-05" -> "5 Oct 2026".
+function feeDate(s) {
+  const [y, m, d] = s.split("-").map(Number);
+  const month = new Date(Date.UTC(y, (m || 1) - 1, 1)).toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
+  return d ? `${d} ${month} ${y}` : `${month} ${y}`;
+}
+
 /** Fee line in the reader's currency when we have an amount; otherwise the server's wording. */
 function feeText(v, money) {
   const f = v.fee;
   if (!f) return v.fees;
   if (f.model === "free" || f.apc_usd === 0 || f.apc_inr === 0) return v.fees;
-  if (typeof f.apc_usd === "number") return `~${money(f.apc_usd, "USD")} APC (approx., check site)`;
+  if (typeof f.apc_usd === "number") {
+    return f.up_to
+      ? `Up to ${money(f.apc_usd, "USD")} APC (check site)`
+      : `~${money(f.apc_usd, "USD")} APC (approx., check site)`;
+  }
   if (typeof f.apc_inr === "number") return `~${money(f.apc_inr, "INR")} APC (approx., check site)`;
   return v.fees;
 }
@@ -43,7 +54,18 @@ export default function VenueCard({ v, rank, stats, onReport, isPage = false, sa
         "No indexing on record"
       ),
     ],
-    ["Fees", <span className="data">{feeText(v, money)}</span>],
+    [
+      "Fees",
+      <>
+        <span className="data">{feeText(v, money)}</span>
+        {v.fee?.source && (
+          <span className="block text-xs text-ink-3">
+            Source: {v.fee.source}
+            {v.fee.checked ? `, checked ${feeDate(v.fee.checked)}` : ""}
+          </span>
+        )}
+      </>,
+    ],
     ["Deadline", v.deadline],
     ["Selectivity", SELECTIVITY[v.selectivity] || SELECTIVITY.realistic],
   ];

@@ -1,5 +1,6 @@
 """Global readiness: currencies and budgets, ROR institutions, country filters, migration-0004 fallback."""
 import json
+import re
 import time
 from datetime import date
 
@@ -319,7 +320,8 @@ def test_analyze_accepts_budget_in_any_currency(client):
     assert ids(analyze(client, popular_in="IN")) == ["ieee-access"]
     v = analyze(client).json["venues"]
     card = next(x for x in v if x["id"] == "ieee-access")
-    assert card["fee"] == {"model": "apc", "apc_usd": 1995, "apc_inr": 185000}
+    assert card["fee"] == {"model": "apc", "apc_usd": 1995, "apc_inr": 185000, "up_to": False,
+                           "source": None, "checked": None}
     assert card["popular_in"] == ["IN"] and "US$1,995" in card["fees"]
 
 
@@ -464,3 +466,25 @@ def test_supabase_rechecks_columns_after_a_while(monkeypatch):
     store = db.SupabaseStore(URL, "sb_secret_x", session=FakeSession([]))
     store._cols_present, store._cols_missing_since = False, time.monotonic() - 301
     assert store.has_institution_cols()
+
+
+def test_recorded_apcs_have_a_source():
+    vs = {v["id"]: v for v in matcher.load_venues()}
+    rates = fx.load_rates()["rates"]
+    ieee, sr = vs["ieee-access"], vs["sci-reports"]
+    assert (ieee["apc_usd"], ieee["apc_upto"], ieee["fee_checked"]) == (2160, False, "2026-10")
+    assert (sr["apc_usd"], sr["apc_upto"]) == (2850, True) and "DOAJ" in sr["fee_source"]
+    for v in vs.values():
+        assert {"apc_upto", "fee_source", "fee_checked"} <= set(v)
+        if isinstance(v["apc_usd"], (int, float)) and v["apc_usd"] > 0:
+            assert v["fee_source"], v["id"]  # every amount we show says where it came from
+            assert v["apc_inr"] == round(v["apc_usd"] * rates["INR"], -3)
+        if v["fee_checked"]:
+            assert re.match(r"^\d{4}-\d{2}(-\d{2})?$", v["fee_checked"])
+
+
+def test_up_to_fee_label():
+    assert app_module._fee_label({"fee_model": "apc", "apc_usd": 2850, "apc_inr": 264000, "apc_upto": True}) == \
+        "Up to US$2,850 APC (check site)"
+    assert app_module._fee_label({"fee_model": "apc", "apc_usd": 2160, "apc_inr": 200000}) == \
+        "~US$2,160 APC (approx., check site)"
