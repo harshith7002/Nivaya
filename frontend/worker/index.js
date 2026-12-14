@@ -3,7 +3,8 @@
 // Link-preview crawlers (LinkedIn, WhatsApp, X) don't run JavaScript, so for /u/<username> we put the
 // profile's Open Graph tags into index.html here. /og/* proxies the PNG from the backend and caches it at
 // the edge, so previews still load while the Render free instance is asleep.
-// Everything else is served straight from ./dist by the assets binding (wrangler.jsonc).
+// /api/* is proxied to the backend, so the site calls its own origin (no CORS) and the backend learns the
+// visitor's country and IP from Cloudflare. Everything else is served from ./dist (wrangler.jsonc).
 
 const PROFILE_RE = /^\/u\/([a-z0-9_]{3,30})\/?$/i;
 const OG_RE = /^\/og\/(u\/[a-z0-9_]{3,30}|default)\.png$/i;
@@ -109,9 +110,45 @@ async function ogImage(request, env, ctx, path) {
   return out;
 }
 
+// Never forwarded from the browser: we set our own copies below.
+const STRIP = ["host", "x-proxy-secret", "x-client-ip", "x-client-country", "x-forwarded-for", "x-real-ip"];
+
+/**
+ * Proxy /api/* to the backend. Adds the visitor's IP and country, signed with PROXY_SECRET so the backend
+ * trusts them only from this worker (anyone can call the backend directly and send made-up headers).
+ */
+export async function apiProxy(request, env) {
+  if (!env.API_URL) return Response.json({ error: "API not configured." }, { status: 503 });
+  const url = new URL(request.url);
+  const target = `${env.API_URL.replace(/\/$/, "")}${url.pathname}${url.search}`;
+  const headers = new Headers(request.headers);
+  for (const h of STRIP) headers.delete(h);
+  const ip = request.headers.get("cf-connecting-ip");
+  const country = request.cf?.country || request.headers.get("cf-ipcountry");
+  if (env.PROXY_SECRET) {
+    headers.set("x-proxy-secret", env.PROXY_SECRET);
+    if (ip) headers.set("x-client-ip", ip);
+    if (country) headers.set("x-client-country", country);
+  }
+  const init = { method: request.method, headers, redirect: "manual" };
+  if (!["GET", "HEAD"].includes(request.method)) init.body = request.body;
+  try {
+    const res = await fetch(target, init);
+    const out = new Response(res.body, res);
+    out.headers.set("x-nivaya-proxy", "1");
+    return out;
+  } catch {
+    return Response.json(
+      { error: "Our server didn't answer. It may be waking up; please try again in a minute." },
+      { status: 502 }
+    );
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/")) return apiProxy(request, env);
     const og = pathname.match(OG_RE);
     if (og) return ogImage(request, env, ctx, og[1]);
     const profile = pathname.match(PROFILE_RE);

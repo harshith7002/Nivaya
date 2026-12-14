@@ -1,3 +1,5 @@
+// Same origin by default: in production the Cloudflare Worker proxies /api/* to the backend (adding the
+// visitor's country), and in dev Vite proxies it. VITE_API_URL is only an override to call a backend directly.
 const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 async function post(path, body, timeoutMs = 90000, token = null) {

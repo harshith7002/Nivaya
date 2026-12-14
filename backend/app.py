@@ -22,6 +22,7 @@ import institutions
 import issn
 import risk
 import usage
+import proxy
 from ratelimit import RateLimiter
 
 STATS_TTL_SECONDS = 300
@@ -34,7 +35,9 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[A-Za-z]{2,}$")
 def create_app(venues=None, watchlist=None, rate_limit=None, store=None, colleges=None, clock=time.monotonic,
                issn_checker=None, ror=None, usage_background=True):
     app = Flask(__name__)
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)  # Render sits behind one proxy
+    # Render sits behind one proxy (ProxyFix). Inside that, requests signed by our Cloudflare Worker may
+    # carry the visitor's real IP and country (proxy.TrustedProxy).
+    app.wsgi_app = ProxyFix(proxy.TrustedProxy(app.wsgi_app, config.PROXY_SECRET), x_for=1)
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024
     CORS(app, resources={r"/api/*": {"origins": config.ALLOWED_ORIGINS}})
 
@@ -445,7 +448,8 @@ def create_app(venues=None, watchlist=None, rate_limit=None, store=None, college
         user = auth.optional_user() if auth.bearer_token() else None
         if user and is_admin_user(user):
             return
-        usage.record(store, usage.build_event(request.headers, signed_in=bool(user), ok=ok),
+        usage.record(store, usage.build_event(request.headers, signed_in=bool(user), ok=ok,
+                                              country=proxy.client_country(request)),
                      background=usage_background)
 
     @app.get("/api/admin/stats")

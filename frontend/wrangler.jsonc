@@ -1,17 +1,19 @@
 {
   "name": "nivaya",
   "compatibility_date": "2026-12-01",
-  // Small worker for link previews: injects Open Graph tags on /u/<username> and proxies /og/*.png
-  // from the backend with edge caching. Every other path is served directly from ./dist.
+  // Small worker: proxies /api/* to the backend (adding the visitor's country and IP, signed with the
+  // PROXY_SECRET secret), injects Open Graph tags on /u/<username> and proxies /og/*.png with edge caching.
+  // Every other path is served directly from ./dist.
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/u/*", "/og/*"]
+    "run_worker_first": ["/api/*", "/u/*", "/og/*"]
   },
   "vars": {
-    // Public backend URL (same value as the VITE_API_URL build variable). Not a secret.
+    // Public backend URL. Not a secret. PROXY_SECRET is a secret: set it with `npx wrangler secret put
+    // PROXY_SECRET` (or the dashboard), with the same value as PROXY_SECRET on Render.
     "API_URL": "https://nivaya-api.onrender.com"
   }
 }

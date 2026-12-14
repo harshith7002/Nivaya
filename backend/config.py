@@ -32,6 +32,9 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_EXTRACT_MODEL = os.getenv("GROQ_EXTRACT_MODEL", "openai/gpt-oss-20b")
 GROQ_OUTLINE_MODEL = os.getenv("GROQ_OUTLINE_MODEL", GROQ_MODEL)
 ALLOWED_ORIGINS = DEFAULT_ORIGINS + _split(os.getenv("ALLOWED_ORIGINS"))
+# Shared with the Cloudflare Worker (wrangler secret PROXY_SECRET). Only requests carrying it may set the
+# visitor's IP and country via X-Client-IP / X-Client-Country. Empty = never trust those headers.
+PROXY_SECRET = os.getenv("PROXY_SECRET", "").strip()
 RATE_LIMIT_PER_HOUR = int(os.getenv("RATE_LIMIT_PER_HOUR", "10"))
 DB_PATH = os.getenv("DB_PATH", str(BASE_DIR / "nivaya.db"))  # local-dev fallback only
 

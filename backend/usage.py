@@ -48,12 +48,17 @@ def country_from(headers):
     return countries.clean(headers.get("CF-IPCountry"))
 
 
-def build_event(headers, signed_in, ok=True):
-    """The row to log, or None when the request comes from a bot."""
+_HEADER = object()
+
+
+def build_event(headers, signed_in, ok=True, country=_HEADER):
+    """The row to log, or None when the request comes from a bot. country: already resolved (proxy.client_country)."""
     agent = headers.get("User-Agent", "")
     if is_bot(agent):
         return None
-    return {"event": "analyze", "country": country_from(headers), "signed_in": bool(signed_in),
+    if country is _HEADER:
+        country = country_from(headers)
+    return {"event": "analyze", "country": countries.clean(country), "signed_in": bool(signed_in),
             "ua_family": ua_family(agent), "ok": bool(ok)}
 
 

@@ -27,3 +27,6 @@ Thumbs.db
 
 # ISSN lookup cache (DOAJ/OpenAlex)
 backend/.cache/
+
+# Local wrangler dev state
+frontend/.wrangler/

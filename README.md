@@ -216,7 +216,7 @@ On the free plan the service sleeps when idle, so the first request after a slee
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
    - Build variables:
-     - `VITE_API_URL=https://<service>.onrender.com`
+     - Don't set `VITE_API_URL`: the site calls `/api` on its own origin and the worker proxies it.
      - `VITE_SUPABASE_URL`
      - `VITE_SUPABASE_ANON_KEY` (the publishable key)
      - `NODE_VERSION=20`
@@ -228,7 +228,13 @@ On the free plan the service sleeps when idle, so the first request after a slee
 - **`/u/<username>`**: LinkedIn, WhatsApp and X don't run JavaScript. The worker fetches the profile from the backend (2.5 s timeout) and writes its Open Graph tags into `index.html`. If the backend is asleep or the profile is private, the page is served unchanged with the default tags.
 - **`/og/*.png`**: proxies the share image from the backend and caches it at Cloudflare's edge for an hour. Previews then keep loading while the Render free instance sleeps.
 
-The worker reads the backend URL from `vars.API_URL` in `wrangler.jsonc`. It isn't a secret. Set it to the same value as `VITE_API_URL`. `wrangler deploy` uses the value in the file, so change it there, not in the dashboard.
+- **`/api/*`**: proxied to the backend, so the site only ever calls its own origin (no CORS, and it works the same on `nivaya.xyz` and `*.workers.dev`). The worker adds the visitor's IP (`X-Client-IP`) and country (`X-Client-Country`, from Cloudflare) and signs them with `X-Proxy-Secret`. The backend trusts those headers only when the secret matches its own `PROXY_SECRET`, because anyone can call Render directly and send made-up headers. Without a matching secret, every visitor appears to come from Cloudflare's IPs, so rate limits are shared and the country is Unknown.
+
+The worker reads the backend URL from `vars.API_URL` in `wrangler.jsonc`. It isn't a secret. `wrangler deploy` uses the value in the file, so change it there, not in the dashboard.
+
+**Proxy secret.** Generate a long random value (for example `python -c "import secrets; print(secrets.token_urlsafe(32))"`), then set it in both places:
+- Render → your service → **Environment** → `PROXY_SECRET`
+- Cloudflare → the worker → **Settings → Variables and Secrets** → add a **Secret** named `PROXY_SECRET` (or `npx wrangler secret put PROXY_SECRET` from `frontend/`)
 
 To check how a profile link will look, paste it into LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/). That also refreshes LinkedIn's cache.
 
